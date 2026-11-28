@@ -12,9 +12,23 @@ Benchmark+ was designed and developed by Dario Di Francesco as an academic proje
 
 This author attribution applies exclusively to Benchmark+. MARTe2 Core, MARTe2 Components and MARTe Debug retain their existing attributions and applicable terms. See [Attribution and redistribution status](docs/R4_NOTICES.md).
 
+## Licence
+
+Benchmark+-specific original code and documentation are licensed under the
+European Union Public Licence, version 1.2 (EUPL-1.2). See [LICENSE](LICENSE).
+This licence notice applies only to original Benchmark+ material for which
+permission to license has been granted. Third-party components retain their
+own copyright, attribution, and applicable licence terms. No MARTe Debug
+authorship or ownership is attributed to the Benchmark+ author. See
+[Third-party notices](docs/R4_NOTICES.md) and the [original EUPL 1.1 text](licenses/EUPL-1.1-EN.pdf).
+
+The repository and intended release assets are hosted at
+https://git.ferrarinas.it/dario/BenchmarkPlus. The corresponding source
+companions must be made accessible with the distribution once cleared.
+
 ## Current status
 
-**Functionally frozen PATH-002; distribution preparation candidate.** The reference platform is Ubuntu 22.04.5 amd64. Local native functional testing on one Ubuntu PC was reported successful on 27 November 2026. Independent second-machine qualification and public redistribution clearance have not been established. Real-time measurement eligibility is **NO**. Known MARTe2 shutdown anomalies remain open. Historical integration notes below describe their respective checkpoints, not new release approval.
+**Functionally frozen PATH-002; distribution preparation candidate.** The reference platform is Ubuntu 22.04.5 amd64. Local native functional testing on one Ubuntu PC was reported successful on 27 November 2026; the owner also reported successful end-to-end student-experience testing on 28 November 2026. Independent second-machine qualification and public redistribution clearance have not been established. Real-time measurement eligibility is **NO**. Known MARTe2 shutdown anomalies remain open. Historical integration notes below describe their respective checkpoints, not new release approval.
 
 ## Current menu
 
@@ -104,9 +118,10 @@ and DIAGNOSTIC campaigns; this is not a clean second-machine qualification.
 Known MARTe2 shutdown warnings remain open, and real-time performance is NOT
 qualified. The menu word ACCEPTANCE is a preset, not release approval.
 
-Redistribution licensing and exact corresponding source/build provenance for the
-bundled runtime are still unresolved; read `docs/R4_NOTICES.md`. Do not distribute
-this candidate to students or the public before these gates are closed.
+All 45 bundled ELF files have documented source/artifact traceability, but
+historical builds were not independently reproduced. Full third-party notice
+review, source availability and MARTe Debug redistribution permission remain
+pending; see `docs/R4_NOTICES.md`. Keep this candidate private until cleared.
 
 ## Campaign names and H4 Statistics (local direct-read candidate)
 
