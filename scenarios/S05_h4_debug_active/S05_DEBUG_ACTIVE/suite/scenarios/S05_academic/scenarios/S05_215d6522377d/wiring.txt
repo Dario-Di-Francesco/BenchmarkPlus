@@ -1,0 +1,54 @@
+S05 wiring: N=5 M=5 P=5
+Roots (produced by ConstantGAM in DDB_0):
+  R_1 -> DDB_0; class=1; value=223
+  R_2 -> DDB_0; class=2; value=224
+  R_3 -> DDB_0; class=3; value=225
+  R_4 -> DDB_0; class=4; value=226
+  R_5 -> DDB_0; class=5; value=227
+G_1:
+  DDB_0/R_1 -> G_1 -> DDB_1/S_1; class=1; value=223
+  DDB_0/R_2 -> G_1 -> DDB_2/S_2; class=2; value=224
+  DDB_0/R_3 -> G_1 -> DDB_3/S_3; class=3; value=225
+  DDB_0/R_4 -> G_1 -> DDB_4/S_4; class=4; value=226
+  DDB_0/R_5 -> G_1 -> DDB_1/S_5; class=5; value=227
+G_2:
+  DDB_0/R_1 -> G_2 -> DDB_2/S_6; class=1; value=223
+  DDB_0/R_4 -> G_2 -> DDB_3/S_7; class=4; value=226
+  DDB_1/S_1 -> G_2 -> DDB_4/S_8; class=1; value=223
+  DDB_3/S_3 -> G_2 -> DDB_1/S_9; class=3; value=225
+  DDB_4/S_4 -> G_2 -> DDB_2/S_10; class=4; value=226
+G_3:
+  DDB_0/R_1 -> G_3 -> DDB_3/S_11; class=1; value=223
+  DDB_0/R_2 -> G_3 -> DDB_4/S_12; class=2; value=224
+  DDB_3/S_3 -> G_3 -> DDB_1/S_13; class=3; value=225
+  DDB_3/S_7 -> G_3 -> DDB_2/S_14; class=4; value=226
+  DDB_1/S_9 -> G_3 -> DDB_3/S_15; class=3; value=225
+G_4:
+  DDB_0/R_3 -> G_4 -> DDB_4/S_16; class=3; value=225
+  DDB_0/R_4 -> G_4 -> DDB_1/S_17; class=4; value=226
+  DDB_2/S_2 -> G_4 -> DDB_2/S_18; class=2; value=224
+  DDB_1/S_9 -> G_4 -> DDB_3/S_19; class=3; value=225
+  DDB_3/S_11 -> G_4 -> DDB_4/S_20; class=1; value=223
+G_5:
+  DDB_3/S_3 -> G_5 -> DDB_1/S_21; class=3; value=225
+  DDB_2/S_6 -> G_5 -> DDB_2/S_22; class=1; value=223
+  DDB_3/S_7 -> G_5 -> DDB_3/S_23; class=4; value=226
+  DDB_4/S_12 -> G_5 -> DDB_4/S_24; class=2; value=224
+  DDB_2/S_18 -> G_5 -> DDB_1/S_25; class=2; value=224
+Copy outputs without a later copy-IOGAM consumer (still captured by FileWriter):
+  S_5
+  S_8
+  S_10
+  S_13
+  S_14
+  S_15
+  S_16
+  S_17
+  S_19
+  S_20
+  S_21
+  S_22
+  S_23
+  S_24
+  S_25
+FileWriter order: Counter, Time, State1_Thread1_CycleTime, R_1, R_2, R_3, R_4, R_5, S_1, S_2, S_3, S_4, S_5, S_6, S_7, S_8, S_9, S_10, S_11, S_12, S_13, S_14, S_15, S_16, S_17, S_18, S_19, S_20, S_21, S_22, S_23, S_24, S_25

@@ -1,0 +1,17 @@
+{
+  "authorized_s05_manifest_sha256": "6e758e78bb781a082120f3c6a69fed97cf4c3da43164777b38415867f4bffae8",
+  "authorized_s05_sha256": "d860c6e18ef9a818ff0a24caddab727197cfc050ce0805fc322f1246ab98538f",
+  "candidate": "S06_ACTIVE_SEMANTIC_R1_2_0_20261126",
+  "changed_s05": [
+    "SHA256SUMS.txt",
+    "s05_general_run.py"
+  ],
+  "disposition": "OFFLINE_INTEGRATED_REVIEW_REQUIRED",
+  "integrated_s05_manifest_sha256": "789c034a676e82cc6bb277427c25624c93c6c0749354b4f32bc1cb8813c78d60",
+  "native_executed": false,
+  "official_active_pass": false,
+  "prior_s06_sha256": "e2c394fb60ed6fd842e18b2339244a1a6df1e2b0859f3840d5b27f0d5d163ec5",
+  "rt_qualified": false,
+  "runtime_manifest_sha256": "6cd59d260f73fd34366477b374b6d6094ae0a8b4dc972caf5847e3e47277ba54",
+  "schema": "S06_SEMANTIC_LINEAGE_1"
+}

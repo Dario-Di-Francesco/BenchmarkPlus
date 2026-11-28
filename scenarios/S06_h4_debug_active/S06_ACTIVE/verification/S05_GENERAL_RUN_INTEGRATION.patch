@@ -1,0 +1,195 @@
+--- S05_SEMANTIC/s05_general_run.py
++++ S06_R120/S05_DEBUG_ACTIVE/s05_general_run.py
+@@ -12,6 +12,8 @@
+ from pathlib import Path
+ import shutil
+ import subprocess
++import stat
++import re
+ import sys
+ 
+ sys.path.insert(0, str(Path(__file__).absolute().parent))  # isolated Python worker import root
+@@ -27,6 +29,37 @@
+ MAX_ACTIVE_S = 180
+ MAX_NATIVE_S = 4294
+ CONFIRM = 'RUN S05 PRIVATE ONCE'
++S06_CONFIRM = 'RUN S06 ACTIVE CAMPAIGN'
++
++
++def _s06_grant(approval, request_bytes, plan):
++    """Bind an explicitly approved serial run to the exact private request."""
++    if (type(approval) is not dict or set(approval) != {'confirmation','plan_sha256','campaign','index','count'}
++            or approval['confirmation'] != S06_CONFIRM or approval['plan_sha256'] != plan['plan_sha256']
++            or type(approval['index']) is not int or type(approval['count']) is not int
++            or not 1 <= approval['index'] <= approval['count'] <= 10
++            or not isinstance(approval['campaign'], str)
++            or not re.fullmatch(r'S06_ACTIVE_[0-9]{8}T[0-9]{6}Z_[0-9a-f]{8}',approval['campaign'])):
++        raise ValueError('Invalid explicit S06 campaign approval')
++    return dict(approval, request_sha256=hashlib.sha256(request_bytes).hexdigest())
++
++
++def _consume_s06_grant(fd, request_bytes, plan):
++    """One-use pipe from the S06 parent, not an authority stored in a plan."""
++    try:
++        if fd < 3 or not stat.S_ISFIFO(os.fstat(fd).st_mode):
++            raise ValueError('S06 approval requires an inherited pipe')
++        os.set_blocking(fd, False)
++        raw = os.read(fd,4097)
++        if not raw or len(raw) > 4096 or os.read(fd,1):
++            raise ValueError('Missing or oversized S06 approval')
++    finally:
++        if fd >= 3:
++            os.close(fd)
++    obj = json.loads(raw)
++    if not isinstance(obj,dict) or obj != _s06_grant({k:v for k,v in obj.items() if k!='request_sha256'},request_bytes,plan):
++        raise ValueError('S06 approval does not bind the private request')
++    return obj
+ 
+ 
+ def _features(plan):
+@@ -141,10 +174,14 @@
+         stream.write('\n')
+ 
+ 
+-def launch(s05, runs_root, plan, catalog, scope, *, prepare_only, display_mode="concise", scenario_name=None):
++def launch(s05, runs_root, plan, catalog, scope, *, prepare_only, display_mode="concise", scenario_name=None, campaign_approval=None):
+     """One isolated child after consent. No native invocation in prepare mode."""
+     if eligibility(s05, plan, catalog) != scope or display_mode not in ('concise','verbose'):
+         raise ValueError('Reviewed timing or display changed')
++    if campaign_approval is not None:
++        if prepare_only:
++            raise ValueError('S06 campaign approval is not used for preparation')
++        _s06_grant(campaign_approval, b'', plan)
+     if not prepare_only:
+         from s05_student_runtime import _require_local_terminal
+         _require_local_terminal()
+@@ -161,7 +198,22 @@
+     if prepare_only:
+         command.append('--prepare-only')
+     print('Private experiment directory: '+str(work), flush=True)
+-    child = subprocess.Popen(command, cwd=work, env=env)
++    if campaign_approval is None:
++        child = subprocess.Popen(command, cwd=work, env=env)
++    else:
++        grant = _s06_grant(campaign_approval, (work/'request.json').read_bytes(), plan)
++        read_fd, write_fd = os.pipe()
++        try:
++            raw = json.dumps(grant,sort_keys=True).encode('ascii')
++            if len(raw)>4096 or os.write(write_fd,raw)!=len(raw):
++                raise ValueError('Could not deliver bounded S06 approval')
++            os.close(write_fd); write_fd = None
++            command += ['--s06-campaign-fd',str(read_fd)]
++            child = subprocess.Popen(command,cwd=work,env=env,pass_fds=(read_fd,))
++        finally:
++            os.close(read_fd)
++            if write_fd is not None:
++                os.close(write_fd)
+     interrupted = False
+     while True:
+         try:
+@@ -173,7 +225,12 @@
+     print('Evidence directory: '+str(work))
+     if interrupted or rc:
+         print('STOP: preserve evidence; no automatic retry.')
+-    return 4 if interrupted else rc
++    final_rc = 4 if interrupted else rc
++    if campaign_approval is not None:
++        return dict(launcher_rc=final_rc,run_dir=str(work),interrupted=interrupted,
++                    plan_sha256=plan['plan_sha256'],campaign=campaign_approval['campaign'],
++                    index=campaign_approval['index'],count=campaign_approval['count'])
++    return final_rc
+ 
+ 
+ def _diagnostics(work):
+@@ -181,13 +238,15 @@
+     return assets.materialize_diagnostics(work)
+ 
+ 
+-def _worker(work, prepare_only):
++def _worker(work, prepare_only, s06_campaign_fd=None):
+     work = assets.physical(work)
+     root = _registered_root(work.parent)
+     if (work.parent != root or not work.name.startswith(names.PREFIX + '_') or not work.is_dir()
+             or work.stat().st_uid != os.getuid() or work.stat().st_mode & 0o077
+             or {p.name for p in work.iterdir()} != {'request.json'}):
+         raise ValueError('Expected fresh owner-private experiment directory')
++    if s06_campaign_fd is not None and prepare_only:
++        raise ValueError('S06 approval cannot be used in preparation mode')
+     if prepare_only:
+         assets._offline_guard(work)
+     else:
+@@ -199,9 +258,11 @@
+     request_path = assets.physical(work/'request.json')
+     if not request_path.is_file() or request_path.stat().st_size > REQUEST_MAX:
+         raise ValueError('Invalid experiment request')
+-    request = json.loads(request_path.read_bytes())
++    request_bytes = request_path.read_bytes()
++    request = json.loads(request_bytes)
+     if set(request) != {'params','plan','scope','display_mode','scenario_name'} or request['display_mode'] not in ('concise','verbose'):
+         raise ValueError('Unexpected request fields')
++    grant = None if s06_campaign_fd is None else _consume_s06_grant(s06_campaign_fd,request_bytes,request['plan'])
+     private = assets.materialize_runtime(work)
+     diagnostic = _diagnostics(work)
+     # Original generator and all native dependencies come from the authenticated
+@@ -273,9 +334,14 @@
+     estimate = s05.file_size_estimate(dict(params,DURATION=scope['native_s']))
+     if shutil.disk_usage(work).free < 2*estimate + 64*1024*1024:
+         raise ValueError('Insufficient disk for private run and evidence')
+-    if input('Type '+CONFIRM+' to launch (anything else cancels): ').strip() != CONFIRM:
++    if grant is None and input('Type '+CONFIRM+' to launch (anything else cancels): ').strip() != CONFIRM:
+         print('CANCELLED=YES; NATIVE_EXECUTION=NO')
+         return 2
++    if grant is not None:
++        if request_path.read_bytes() != request_bytes:
++            raise ValueError('S06 private request changed after approval')
++        _save(evidence/'s06_campaign_grant.json',grant)
++        api['s06_campaign_display'] = True
+     # Repeat static/plan/derivative checks after the local human decision.
+     assets.verify_runtime(private)
+     assets.verify_diagnostics(diagnostic)
+@@ -325,6 +391,7 @@
+     proc = session = sampler = control = udp = capture = watcher = continuous = journal = None
+     launch_time = None
+     watch_stop = threading.Event()
++    mirror_stop = threading.Event(); mirror = None
+     try:
+         import s05
+         phase_catalog, oracle = build_phase_catalog(s05, plan, catalog)
+@@ -342,6 +409,16 @@
+         launch_time = time.monotonic()
+         result['native_started'] = True
+         session = h4.i12_record_private_session(proc)
++        if api.get('s06_campaign_display') and display_mode == 'verbose':
++            # Presentation cannot change the original native decision.
++            try:
++                from s05_student_private_launch import _mirror_student_log
++                mirror = threading.Thread(target=_mirror_student_log,
++                           args=(evidence/'native_launcher.log',mirror_stop,'verbose'),daemon=True)
++                mirror.start()
++            except (OSError, RuntimeError, ImportError) as exc:
++                mirror = None
++                print('S06 live display unavailable: '+str(exc),flush=True)
+         sampler = ResourceSampler(session, members=h4.i12_session_members, interval_s=.5,
+                                   max_duration_s=min(scope['outer_s'], 90.0))
+         sampler.start()
+@@ -455,6 +532,9 @@
+                 result['resource_sampling_cap_s'] = 90
+             except Exception as exc: result['errors'].append('Resource sampler: '+str(exc))
+         if capture is not None: capture.close()
++        mirror_stop.set()
++        if mirror is not None:
++            mirror.join(timeout=1)
+         if journal is not None:
+             try:
+                 _save(evidence/'force_counter_journal.json', journal.evidence())
+@@ -521,8 +601,9 @@
+     parser=argparse.ArgumentParser(description=__doc__)
+     parser.add_argument('--worker',required=True,type=Path)
+     parser.add_argument('--prepare-only',action='store_true')
++    parser.add_argument('--s06-campaign-fd',type=int,help=argparse.SUPPRESS)
+     args=parser.parse_args()
+-    try: sys.exit(_worker(args.worker,args.prepare_only))
++    try: sys.exit(_worker(args.worker,args.prepare_only,args.s06_campaign_fd))
+     except KeyboardInterrupt:
+         print('CANCELLED_OR_INTERRUPTED; preserve private evidence; no retry',file=sys.stderr);sys.exit(4)
+     except Exception as exc:

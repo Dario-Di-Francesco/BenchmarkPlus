@@ -1,0 +1,11 @@
+S05 wiring: N=2 M=1 P=2
+Roots (produced by ConstantGAM in DDB_0):
+  R_1 -> DDB_0; class=1; value=1001
+  R_2 -> DDB_0; class=2; value=1002
+G_1:
+  DDB_0/R_1 -> G_1 -> DDB_1/S_1; class=1; value=1001
+  DDB_0/R_2 -> G_1 -> DDB_1/S_2; class=2; value=1002
+Copy outputs without a later copy-IOGAM consumer (still captured by FileWriter):
+  S_1
+  S_2
+FileWriter order: Counter, Time, State1_Thread1_CycleTime, R_1, R_2, S_1, S_2

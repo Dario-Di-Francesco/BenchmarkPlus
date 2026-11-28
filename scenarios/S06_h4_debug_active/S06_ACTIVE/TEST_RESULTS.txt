@@ -1,0 +1,12 @@
+S05 authorized baseline: 153/153 PASS (this work session).
+S05 integrated application: 153/153 PASS, original suite, guarded offline.
+S06 integrated regression: 57/57 PASS (24 retained count/presentation tests,
+33 new integration tests; old engine-specific tests replaced, not relabeled).
+Integrated total: 210/210. Real isolated offline preparation: 7/7 PASS.
+R1.1.13 reference prior audit: 274/274 old S05 and 153/153 old S06 PASS.
+Initial additional baseline replay interrupted by container timeout; partial log
+retained. Subsequent guarded replay of the old S06 completed 153/153 PASS.
+Python 3.10 grammar: 61/61 PASS. Bash syntax: 7/7 PASS.
+Nine ELF objects byte-identical to both authorized baselines.
+All new native results in synthetic tests are explicitly synthetic, not observed.
+NATIVE_EXECUTED=NO; OFFICIAL_ACTIVE_PASS=NO; RT_QUALIFIED=NO.

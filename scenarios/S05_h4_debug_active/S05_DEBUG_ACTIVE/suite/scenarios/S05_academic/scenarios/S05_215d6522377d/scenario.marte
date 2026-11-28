@@ -1,0 +1,876 @@
+$HelloWorldApp = {
+    Class = RealTimeApplication
+    +Functions = {
+        Class = ReferenceContainer
+        +GAMTimer = {
+            Class = IOGAM
+            InputSignals = {
+                Counter = {
+                    DataSource = Timer
+                    Type = uint32
+                }
+                Time = {
+                    DataSource = Timer
+                    Type = uint32
+                    Frequency = 22
+                }
+            }
+            OutputSignals = {
+                Counter = {
+                    DataSource = DDB_0
+                    Type = uint32
+                }
+                Time = {
+                    DataSource = DDB_0
+                    Type = uint32
+                }
+            }
+        }
+        +ConstantGAM = {
+            Class = ConstantGAM
+            OutputSignals = {
+                R_1 = {
+                    DataSource = DDB_0
+                    Type = float64
+                    NumberOfElements = 1
+                    Default = 223
+                }
+                R_2 = {
+                    DataSource = DDB_0
+                    Type = float64
+                    NumberOfElements = 1
+                    Default = 224
+                }
+                R_3 = {
+                    DataSource = DDB_0
+                    Type = float64
+                    NumberOfElements = 1
+                    Default = 225
+                }
+                R_4 = {
+                    DataSource = DDB_0
+                    Type = float64
+                    NumberOfElements = 1
+                    Default = 226
+                }
+                R_5 = {
+                    DataSource = DDB_0
+                    Type = float64
+                    NumberOfElements = 1
+                    Default = 227
+                }
+            }
+        }
+        +G_1 = {
+            Class = IOGAM
+            InputSignals = {
+                R_1 = {
+                    DataSource = DDB_0
+                    Type = float64
+                    NumberOfElements = 1
+                }
+                R_2 = {
+                    DataSource = DDB_0
+                    Type = float64
+                    NumberOfElements = 1
+                }
+                R_3 = {
+                    DataSource = DDB_0
+                    Type = float64
+                    NumberOfElements = 1
+                }
+                R_4 = {
+                    DataSource = DDB_0
+                    Type = float64
+                    NumberOfElements = 1
+                }
+                R_5 = {
+                    DataSource = DDB_0
+                    Type = float64
+                    NumberOfElements = 1
+                }
+            }
+            OutputSignals = {
+                S_1 = {
+                    DataSource = DDB_1
+                    Type = float64
+                    NumberOfElements = 1
+                }
+                S_2 = {
+                    DataSource = DDB_2
+                    Type = float64
+                    NumberOfElements = 1
+                }
+                S_3 = {
+                    DataSource = DDB_3
+                    Type = float64
+                    NumberOfElements = 1
+                }
+                S_4 = {
+                    DataSource = DDB_4
+                    Type = float64
+                    NumberOfElements = 1
+                }
+                S_5 = {
+                    DataSource = DDB_1
+                    Type = float64
+                    NumberOfElements = 1
+                }
+            }
+        }
+        +G_2 = {
+            Class = IOGAM
+            InputSignals = {
+                R_1 = {
+                    DataSource = DDB_0
+                    Type = float64
+                    NumberOfElements = 1
+                }
+                R_4 = {
+                    DataSource = DDB_0
+                    Type = float64
+                    NumberOfElements = 1
+                }
+                S_1 = {
+                    DataSource = DDB_1
+                    Type = float64
+                    NumberOfElements = 1
+                }
+                S_3 = {
+                    DataSource = DDB_3
+                    Type = float64
+                    NumberOfElements = 1
+                }
+                S_4 = {
+                    DataSource = DDB_4
+                    Type = float64
+                    NumberOfElements = 1
+                }
+            }
+            OutputSignals = {
+                S_6 = {
+                    DataSource = DDB_2
+                    Type = float64
+                    NumberOfElements = 1
+                }
+                S_7 = {
+                    DataSource = DDB_3
+                    Type = float64
+                    NumberOfElements = 1
+                }
+                S_8 = {
+                    DataSource = DDB_4
+                    Type = float64
+                    NumberOfElements = 1
+                }
+                S_9 = {
+                    DataSource = DDB_1
+                    Type = float64
+                    NumberOfElements = 1
+                }
+                S_10 = {
+                    DataSource = DDB_2
+                    Type = float64
+                    NumberOfElements = 1
+                }
+            }
+        }
+        +G_3 = {
+            Class = IOGAM
+            InputSignals = {
+                R_1 = {
+                    DataSource = DDB_0
+                    Type = float64
+                    NumberOfElements = 1
+                }
+                R_2 = {
+                    DataSource = DDB_0
+                    Type = float64
+                    NumberOfElements = 1
+                }
+                S_3 = {
+                    DataSource = DDB_3
+                    Type = float64
+                    NumberOfElements = 1
+                }
+                S_7 = {
+                    DataSource = DDB_3
+                    Type = float64
+                    NumberOfElements = 1
+                }
+                S_9 = {
+                    DataSource = DDB_1
+                    Type = float64
+                    NumberOfElements = 1
+                }
+            }
+            OutputSignals = {
+                S_11 = {
+                    DataSource = DDB_3
+                    Type = float64
+                    NumberOfElements = 1
+                }
+                S_12 = {
+                    DataSource = DDB_4
+                    Type = float64
+                    NumberOfElements = 1
+                }
+                S_13 = {
+                    DataSource = DDB_1
+                    Type = float64
+                    NumberOfElements = 1
+                }
+                S_14 = {
+                    DataSource = DDB_2
+                    Type = float64
+                    NumberOfElements = 1
+                }
+                S_15 = {
+                    DataSource = DDB_3
+                    Type = float64
+                    NumberOfElements = 1
+                }
+            }
+        }
+        +G_4 = {
+            Class = IOGAM
+            InputSignals = {
+                R_3 = {
+                    DataSource = DDB_0
+                    Type = float64
+                    NumberOfElements = 1
+                }
+                R_4 = {
+                    DataSource = DDB_0
+                    Type = float64
+                    NumberOfElements = 1
+                }
+                S_2 = {
+                    DataSource = DDB_2
+                    Type = float64
+                    NumberOfElements = 1
+                }
+                S_9 = {
+                    DataSource = DDB_1
+                    Type = float64
+                    NumberOfElements = 1
+                }
+                S_11 = {
+                    DataSource = DDB_3
+                    Type = float64
+                    NumberOfElements = 1
+                }
+            }
+            OutputSignals = {
+                S_16 = {
+                    DataSource = DDB_4
+                    Type = float64
+                    NumberOfElements = 1
+                }
+                S_17 = {
+                    DataSource = DDB_1
+                    Type = float64
+                    NumberOfElements = 1
+                }
+                S_18 = {
+                    DataSource = DDB_2
+                    Type = float64
+                    NumberOfElements = 1
+                }
+                S_19 = {
+                    DataSource = DDB_3
+                    Type = float64
+                    NumberOfElements = 1
+                }
+                S_20 = {
+                    DataSource = DDB_4
+                    Type = float64
+                    NumberOfElements = 1
+                }
+            }
+        }
+        +G_5 = {
+            Class = IOGAM
+            InputSignals = {
+                S_3 = {
+                    DataSource = DDB_3
+                    Type = float64
+                    NumberOfElements = 1
+                }
+                S_6 = {
+                    DataSource = DDB_2
+                    Type = float64
+                    NumberOfElements = 1
+                }
+                S_7 = {
+                    DataSource = DDB_3
+                    Type = float64
+                    NumberOfElements = 1
+                }
+                S_12 = {
+                    DataSource = DDB_4
+                    Type = float64
+                    NumberOfElements = 1
+                }
+                S_18 = {
+                    DataSource = DDB_2
+                    Type = float64
+                    NumberOfElements = 1
+                }
+            }
+            OutputSignals = {
+                S_21 = {
+                    DataSource = DDB_1
+                    Type = float64
+                    NumberOfElements = 1
+                }
+                S_22 = {
+                    DataSource = DDB_2
+                    Type = float64
+                    NumberOfElements = 1
+                }
+                S_23 = {
+                    DataSource = DDB_3
+                    Type = float64
+                    NumberOfElements = 1
+                }
+                S_24 = {
+                    DataSource = DDB_4
+                    Type = float64
+                    NumberOfElements = 1
+                }
+                S_25 = {
+                    DataSource = DDB_1
+                    Type = float64
+                    NumberOfElements = 1
+                }
+            }
+        }
+        +IOGAM_Writer = {
+            Class = IOGAM
+            InputSignals = {
+                Counter = {
+                    DataSource = DDB_0
+                    Type = uint32
+                }
+                Time = {
+                    DataSource = DDB_0
+                    Type = uint32
+                }
+                State1_Thread1_CycleTime = {
+                    DataSource = Timings
+                    Type = uint32
+                    Alias = State1.Thread1_CycleTime
+                }
+                R_1 = {
+                    DataSource = DDB_0
+                    Type = float64
+                    NumberOfElements = 1
+                }
+                R_2 = {
+                    DataSource = DDB_0
+                    Type = float64
+                    NumberOfElements = 1
+                }
+                R_3 = {
+                    DataSource = DDB_0
+                    Type = float64
+                    NumberOfElements = 1
+                }
+                R_4 = {
+                    DataSource = DDB_0
+                    Type = float64
+                    NumberOfElements = 1
+                }
+                R_5 = {
+                    DataSource = DDB_0
+                    Type = float64
+                    NumberOfElements = 1
+                }
+                S_1 = {
+                    DataSource = DDB_1
+                    Type = float64
+                    NumberOfElements = 1
+                }
+                S_2 = {
+                    DataSource = DDB_2
+                    Type = float64
+                    NumberOfElements = 1
+                }
+                S_3 = {
+                    DataSource = DDB_3
+                    Type = float64
+                    NumberOfElements = 1
+                }
+                S_4 = {
+                    DataSource = DDB_4
+                    Type = float64
+                    NumberOfElements = 1
+                }
+                S_5 = {
+                    DataSource = DDB_1
+                    Type = float64
+                    NumberOfElements = 1
+                }
+                S_6 = {
+                    DataSource = DDB_2
+                    Type = float64
+                    NumberOfElements = 1
+                }
+                S_7 = {
+                    DataSource = DDB_3
+                    Type = float64
+                    NumberOfElements = 1
+                }
+                S_8 = {
+                    DataSource = DDB_4
+                    Type = float64
+                    NumberOfElements = 1
+                }
+                S_9 = {
+                    DataSource = DDB_1
+                    Type = float64
+                    NumberOfElements = 1
+                }
+                S_10 = {
+                    DataSource = DDB_2
+                    Type = float64
+                    NumberOfElements = 1
+                }
+                S_11 = {
+                    DataSource = DDB_3
+                    Type = float64
+                    NumberOfElements = 1
+                }
+                S_12 = {
+                    DataSource = DDB_4
+                    Type = float64
+                    NumberOfElements = 1
+                }
+                S_13 = {
+                    DataSource = DDB_1
+                    Type = float64
+                    NumberOfElements = 1
+                }
+                S_14 = {
+                    DataSource = DDB_2
+                    Type = float64
+                    NumberOfElements = 1
+                }
+                S_15 = {
+                    DataSource = DDB_3
+                    Type = float64
+                    NumberOfElements = 1
+                }
+                S_16 = {
+                    DataSource = DDB_4
+                    Type = float64
+                    NumberOfElements = 1
+                }
+                S_17 = {
+                    DataSource = DDB_1
+                    Type = float64
+                    NumberOfElements = 1
+                }
+                S_18 = {
+                    DataSource = DDB_2
+                    Type = float64
+                    NumberOfElements = 1
+                }
+                S_19 = {
+                    DataSource = DDB_3
+                    Type = float64
+                    NumberOfElements = 1
+                }
+                S_20 = {
+                    DataSource = DDB_4
+                    Type = float64
+                    NumberOfElements = 1
+                }
+                S_21 = {
+                    DataSource = DDB_1
+                    Type = float64
+                    NumberOfElements = 1
+                }
+                S_22 = {
+                    DataSource = DDB_2
+                    Type = float64
+                    NumberOfElements = 1
+                }
+                S_23 = {
+                    DataSource = DDB_3
+                    Type = float64
+                    NumberOfElements = 1
+                }
+                S_24 = {
+                    DataSource = DDB_4
+                    Type = float64
+                    NumberOfElements = 1
+                }
+                S_25 = {
+                    DataSource = DDB_1
+                    Type = float64
+                    NumberOfElements = 1
+                }
+            }
+            OutputSignals = {
+                Counter = {
+                    DataSource = FileWriter
+                    Type = uint32
+                }
+                Time = {
+                    DataSource = FileWriter
+                    Type = uint32
+                }
+                State1_Thread1_CycleTime = {
+                    DataSource = FileWriter
+                    Type = uint32
+                }
+                R_1 = {
+                    DataSource = FileWriter
+                    Type = float64
+                    NumberOfElements = 1
+                }
+                R_2 = {
+                    DataSource = FileWriter
+                    Type = float64
+                    NumberOfElements = 1
+                }
+                R_3 = {
+                    DataSource = FileWriter
+                    Type = float64
+                    NumberOfElements = 1
+                }
+                R_4 = {
+                    DataSource = FileWriter
+                    Type = float64
+                    NumberOfElements = 1
+                }
+                R_5 = {
+                    DataSource = FileWriter
+                    Type = float64
+                    NumberOfElements = 1
+                }
+                S_1 = {
+                    DataSource = FileWriter
+                    Type = float64
+                    NumberOfElements = 1
+                }
+                S_2 = {
+                    DataSource = FileWriter
+                    Type = float64
+                    NumberOfElements = 1
+                }
+                S_3 = {
+                    DataSource = FileWriter
+                    Type = float64
+                    NumberOfElements = 1
+                }
+                S_4 = {
+                    DataSource = FileWriter
+                    Type = float64
+                    NumberOfElements = 1
+                }
+                S_5 = {
+                    DataSource = FileWriter
+                    Type = float64
+                    NumberOfElements = 1
+                }
+                S_6 = {
+                    DataSource = FileWriter
+                    Type = float64
+                    NumberOfElements = 1
+                }
+                S_7 = {
+                    DataSource = FileWriter
+                    Type = float64
+                    NumberOfElements = 1
+                }
+                S_8 = {
+                    DataSource = FileWriter
+                    Type = float64
+                    NumberOfElements = 1
+                }
+                S_9 = {
+                    DataSource = FileWriter
+                    Type = float64
+                    NumberOfElements = 1
+                }
+                S_10 = {
+                    DataSource = FileWriter
+                    Type = float64
+                    NumberOfElements = 1
+                }
+                S_11 = {
+                    DataSource = FileWriter
+                    Type = float64
+                    NumberOfElements = 1
+                }
+                S_12 = {
+                    DataSource = FileWriter
+                    Type = float64
+                    NumberOfElements = 1
+                }
+                S_13 = {
+                    DataSource = FileWriter
+                    Type = float64
+                    NumberOfElements = 1
+                }
+                S_14 = {
+                    DataSource = FileWriter
+                    Type = float64
+                    NumberOfElements = 1
+                }
+                S_15 = {
+                    DataSource = FileWriter
+                    Type = float64
+                    NumberOfElements = 1
+                }
+                S_16 = {
+                    DataSource = FileWriter
+                    Type = float64
+                    NumberOfElements = 1
+                }
+                S_17 = {
+                    DataSource = FileWriter
+                    Type = float64
+                    NumberOfElements = 1
+                }
+                S_18 = {
+                    DataSource = FileWriter
+                    Type = float64
+                    NumberOfElements = 1
+                }
+                S_19 = {
+                    DataSource = FileWriter
+                    Type = float64
+                    NumberOfElements = 1
+                }
+                S_20 = {
+                    DataSource = FileWriter
+                    Type = float64
+                    NumberOfElements = 1
+                }
+                S_21 = {
+                    DataSource = FileWriter
+                    Type = float64
+                    NumberOfElements = 1
+                }
+                S_22 = {
+                    DataSource = FileWriter
+                    Type = float64
+                    NumberOfElements = 1
+                }
+                S_23 = {
+                    DataSource = FileWriter
+                    Type = float64
+                    NumberOfElements = 1
+                }
+                S_24 = {
+                    DataSource = FileWriter
+                    Type = float64
+                    NumberOfElements = 1
+                }
+                S_25 = {
+                    DataSource = FileWriter
+                    Type = float64
+                    NumberOfElements = 1
+                }
+            }
+        }
+    }
+    +Data = {
+        Class = ReferenceContainer
+        DefaultDataSource = DDB_0
+        +DDB_0 = {
+            Class = GAMDataSource
+        }
+        +DDB_1 = {
+            Class = GAMDataSource
+        }
+        +DDB_2 = {
+            Class = GAMDataSource
+        }
+        +DDB_3 = {
+            Class = GAMDataSource
+        }
+        +DDB_4 = {
+            Class = GAMDataSource
+        }
+        +Timings = {
+            Class = TimingDataSource
+        }
+        +Timer = {
+            Class = LinuxTimer
+            SleepNature = "Default"
+            Signals = {
+                Counter = {
+                    Type = uint32
+                }
+                Time = {
+                    Type = uint32
+                }
+            }
+        }
+        +FileWriter = {
+            Class = FileDataSource::FileWriter
+            NumberOfBuffers = 100
+            CPUMask = 0x1
+            StackSize = 10000000
+            Filename = "__MARTE_RUN_DIR__/s05_output.bin"
+            Overwrite = "yes"
+            FileFormat = "binary"
+            StoreOnTrigger = 0
+            RefreshContent = 0
+            Signals = {
+                Counter = {
+                    Type = uint32
+                }
+                Time = {
+                    Type = uint32
+                }
+                State1_Thread1_CycleTime = {
+                    Type = uint32
+                }
+                R_1 = {
+                    Type = float64
+                    NumberOfElements = 1
+                }
+                R_2 = {
+                    Type = float64
+                    NumberOfElements = 1
+                }
+                R_3 = {
+                    Type = float64
+                    NumberOfElements = 1
+                }
+                R_4 = {
+                    Type = float64
+                    NumberOfElements = 1
+                }
+                R_5 = {
+                    Type = float64
+                    NumberOfElements = 1
+                }
+                S_1 = {
+                    Type = float64
+                    NumberOfElements = 1
+                }
+                S_2 = {
+                    Type = float64
+                    NumberOfElements = 1
+                }
+                S_3 = {
+                    Type = float64
+                    NumberOfElements = 1
+                }
+                S_4 = {
+                    Type = float64
+                    NumberOfElements = 1
+                }
+                S_5 = {
+                    Type = float64
+                    NumberOfElements = 1
+                }
+                S_6 = {
+                    Type = float64
+                    NumberOfElements = 1
+                }
+                S_7 = {
+                    Type = float64
+                    NumberOfElements = 1
+                }
+                S_8 = {
+                    Type = float64
+                    NumberOfElements = 1
+                }
+                S_9 = {
+                    Type = float64
+                    NumberOfElements = 1
+                }
+                S_10 = {
+                    Type = float64
+                    NumberOfElements = 1
+                }
+                S_11 = {
+                    Type = float64
+                    NumberOfElements = 1
+                }
+                S_12 = {
+                    Type = float64
+                    NumberOfElements = 1
+                }
+                S_13 = {
+                    Type = float64
+                    NumberOfElements = 1
+                }
+                S_14 = {
+                    Type = float64
+                    NumberOfElements = 1
+                }
+                S_15 = {
+                    Type = float64
+                    NumberOfElements = 1
+                }
+                S_16 = {
+                    Type = float64
+                    NumberOfElements = 1
+                }
+                S_17 = {
+                    Type = float64
+                    NumberOfElements = 1
+                }
+                S_18 = {
+                    Type = float64
+                    NumberOfElements = 1
+                }
+                S_19 = {
+                    Type = float64
+                    NumberOfElements = 1
+                }
+                S_20 = {
+                    Type = float64
+                    NumberOfElements = 1
+                }
+                S_21 = {
+                    Type = float64
+                    NumberOfElements = 1
+                }
+                S_22 = {
+                    Type = float64
+                    NumberOfElements = 1
+                }
+                S_23 = {
+                    Type = float64
+                    NumberOfElements = 1
+                }
+                S_24 = {
+                    Type = float64
+                    NumberOfElements = 1
+                }
+                S_25 = {
+                    Type = float64
+                    NumberOfElements = 1
+                }
+            }
+        }
+    }
+    +States = {
+        Class = ReferenceContainer
+        +State1 = {
+            Class = RealTimeState
+            +Threads = {
+                Class = ReferenceContainer
+                +Thread1 = {
+                    Class = RealTimeThread
+                    CPUs = 0x1
+                    Functions = {GAMTimer ConstantGAM G_1 G_2 G_3 G_4 G_5 IOGAM_Writer}
+                }
+            }
+        }
+    }
+    +Scheduler = {
+        Class = GAMScheduler
+        TimingDataSource = Timings
+    }
+}

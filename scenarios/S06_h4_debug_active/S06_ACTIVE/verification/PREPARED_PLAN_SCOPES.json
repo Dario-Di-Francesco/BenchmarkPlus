@@ -1,0 +1,268 @@
+[
+  {
+    "case": "01",
+    "native_execution": false,
+    "plan_sha256": "e71128baf148c74b4f267fce312685f42fc8b21ff76c294f902e419ce33acf04",
+    "preparation": "PASS_OFFLINE_ONLY",
+    "scope": {
+      "active_s": 20,
+      "budget": {
+        "available_command_s": 9.5,
+        "command_gap_ms": 30,
+        "control_window_s": 20.0,
+        "counts": {
+          "force": 0,
+          "monitor": 0,
+          "selected": 1,
+          "trace": 1,
+          "value": 1
+        },
+        "feasible": true,
+        "guaranteed_completion": false,
+        "margin_s": 9.41,
+        "native_execution_authorized": false,
+        "protocol": "exploratory",
+        "reserve_s": 10.5,
+        "status": "ESTIMATE_WITH_MARGIN",
+        "tcp_command_count": 4,
+        "tcp_minimum_s": 0.09
+      },
+      "counter_probe_count": 0,
+      "gap_s": 0.03,
+      "mode": "SEQUENTIAL_PHASES",
+      "native_s": 95,
+      "outer_s": 112,
+      "readback_s": 1.0,
+      "scenario_duration_s": 2,
+      "udp_drain_reserve_s": 2.0
+    }
+  },
+  {
+    "case": "02",
+    "native_execution": false,
+    "plan_sha256": "b231857172bb3882de36ee04877ae1fe310bafb1f8a4c538712121628c6b04b3",
+    "preparation": "PASS_OFFLINE_ONLY",
+    "scope": {
+      "active_s": 20,
+      "budget": {
+        "available_command_s": 7.9,
+        "command_gap_ms": 30,
+        "control_window_s": 20.0,
+        "counts": {
+          "force": 2,
+          "monitor": 6,
+          "selected": 9,
+          "trace": 9,
+          "value": 9
+        },
+        "feasible": true,
+        "guaranteed_completion": false,
+        "margin_s": 6.25,
+        "native_execution_authorized": false,
+        "protocol": "exploratory",
+        "reserve_s": 12.1,
+        "status": "ESTIMATE_WITH_MARGIN",
+        "tcp_command_count": 56,
+        "tcp_minimum_s": 1.65
+      },
+      "counter_probe_count": 8,
+      "gap_s": 0.03,
+      "mode": "SEQUENTIAL_PHASES",
+      "native_s": 95,
+      "outer_s": 112,
+      "readback_s": 0.05,
+      "scenario_duration_s": 20,
+      "udp_drain_reserve_s": 4.0
+    }
+  },
+  {
+    "case": "03",
+    "native_execution": false,
+    "plan_sha256": "0650135554a05563341d4acecf4b9df55520e9029a39b73d7b5820e4154fea69",
+    "preparation": "PASS_OFFLINE_ONLY",
+    "scope": {
+      "active_s": 24,
+      "budget": {
+        "available_command_s": 11.818,
+        "command_gap_ms": 30,
+        "control_window_s": 24.0,
+        "counts": {
+          "force": 10,
+          "monitor": 20,
+          "selected": 33,
+          "trace": 23,
+          "value": 33
+        },
+        "feasible": true,
+        "guaranteed_completion": false,
+        "margin_s": 5.848,
+        "native_execution_authorized": false,
+        "protocol": "exploratory",
+        "reserve_s": 12.181818181818182,
+        "status": "ESTIMATE_WITH_MARGIN",
+        "tcp_command_count": 200,
+        "tcp_minimum_s": 5.97
+      },
+      "counter_probe_count": 40,
+      "gap_s": 0.03,
+      "mode": "SEQUENTIAL_PHASES",
+      "native_s": 99,
+      "outer_s": 116,
+      "readback_s": 0.09090909090909091,
+      "scenario_duration_s": 20,
+      "udp_drain_reserve_s": 4.0
+    }
+  },
+  {
+    "case": "04",
+    "native_execution": false,
+    "plan_sha256": "d5a4c24d644615dfa57876c7f35ac971f593ad5c564927bf831d5e2298b3d5f4",
+    "preparation": "PASS_OFFLINE_ONLY",
+    "scope": {
+      "active_s": 30,
+      "budget": {
+        "available_command_s": 17.9,
+        "command_gap_ms": 30,
+        "control_window_s": 30.0,
+        "counts": {
+          "force": 29,
+          "monitor": 29,
+          "selected": 45,
+          "trace": 45,
+          "value": 45
+        },
+        "feasible": true,
+        "guaranteed_completion": false,
+        "margin_s": 5.15,
+        "native_execution_authorized": false,
+        "protocol": "exploratory",
+        "reserve_s": 12.1,
+        "status": "ESTIMATE_WITH_MARGIN",
+        "tcp_command_count": 426,
+        "tcp_minimum_s": 12.75
+      },
+      "counter_probe_count": 116,
+      "gap_s": 0.03,
+      "mode": "SEQUENTIAL_PHASES",
+      "native_s": 105,
+      "outer_s": 122,
+      "readback_s": 0.05,
+      "scenario_duration_s": 20,
+      "udp_drain_reserve_s": 4.0
+    }
+  },
+  {
+    "case": "05",
+    "native_execution": false,
+    "plan_sha256": "e9b9ce27eda068509f2687c71b70c89be5052ea8ea2bb08af232ebeadff3aa0f",
+    "preparation": "PASS_OFFLINE_ONLY",
+    "scope": {
+      "active_s": 33,
+      "budget": {
+        "available_command_s": 20.9,
+        "command_gap_ms": 30,
+        "control_window_s": 33.0,
+        "counts": {
+          "force": 37,
+          "monitor": 37,
+          "selected": 45,
+          "trace": 45,
+          "value": 45
+        },
+        "feasible": true,
+        "guaranteed_completion": false,
+        "margin_s": 5.75,
+        "native_execution_authorized": false,
+        "protocol": "exploratory",
+        "reserve_s": 12.1,
+        "status": "ESTIMATE_WITH_MARGIN",
+        "tcp_command_count": 506,
+        "tcp_minimum_s": 15.15
+      },
+      "counter_probe_count": 148,
+      "gap_s": 0.03,
+      "mode": "SEQUENTIAL_PHASES",
+      "native_s": 108,
+      "outer_s": 125,
+      "readback_s": 0.05,
+      "scenario_duration_s": 20,
+      "udp_drain_reserve_s": 4.0
+    }
+  },
+  {
+    "case": "06",
+    "native_execution": false,
+    "plan_sha256": "b9d648a5694fb227d365fb6df6d167f56854ec6f969b53c385459130de80c273",
+    "preparation": "PASS_OFFLINE_ONLY",
+    "scope": {
+      "active_s": 25,
+      "budget": {
+        "available_command_s": 18.4,
+        "command_gap_ms": 30,
+        "control_window_s": 25.0,
+        "counts": {
+          "force": 30,
+          "monitor": 30,
+          "selected": 63,
+          "trace": 33,
+          "value": 63
+        },
+        "feasible": true,
+        "guaranteed_completion": false,
+        "margin_s": 5.53,
+        "native_execution_authorized": false,
+        "protocol": "exploratory",
+        "reserve_s": 6.6,
+        "status": "ESTIMATE_WITH_MARGIN",
+        "tcp_command_count": 430,
+        "tcp_minimum_s": 12.87
+      },
+      "counter_probe_count": 120,
+      "gap_s": 0.03,
+      "mode": "SIMULTANEOUS_DISJOINT",
+      "native_s": 100,
+      "outer_s": 117,
+      "readback_s": 0.05,
+      "scenario_duration_s": 20,
+      "udp_drain_reserve_s": 0.0
+    }
+  },
+  {
+    "case": "S06_113",
+    "native_execution": false,
+    "plan_sha256": "451386d45f5de93488d693b5cdee4c55aae4649c5a7d635a9fbcb94ac335b183",
+    "preparation": "PASS_OFFLINE_ONLY",
+    "scope": {
+      "active_s": 42,
+      "budget": {
+        "available_command_s": 29.8,
+        "command_gap_ms": 30,
+        "control_window_s": 42.0,
+        "counts": {
+          "force": 48,
+          "monitor": 48,
+          "selected": 113,
+          "trace": 113,
+          "value": 113
+        },
+        "feasible": true,
+        "guaranteed_completion": false,
+        "margin_s": 5.23,
+        "native_execution_authorized": false,
+        "protocol": "exploratory",
+        "reserve_s": 12.2,
+        "status": "ESTIMATE_WITH_MARGIN",
+        "tcp_command_count": 820,
+        "tcp_minimum_s": 24.57
+      },
+      "counter_probe_count": 192,
+      "gap_s": 0.03,
+      "mode": "SEQUENTIAL_PHASES",
+      "native_s": 117,
+      "outer_s": 134,
+      "readback_s": 0.1,
+      "scenario_duration_s": 20,
+      "udp_drain_reserve_s": 4.0
+    }
+  }
+]

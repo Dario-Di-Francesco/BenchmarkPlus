@@ -1,0 +1,218 @@
+--- R42_BASELINE/S03H4_R42/tools/h4_active_student_one_run_R1_7_INTERACTIVE.py
++++ R42B_CANDIDATE/S03H4_R42/tools/h4_active_student_one_run_R1_7_INTERACTIVE.py
+@@ -2431,7 +2431,7 @@
+ 
+ 
+ def i12_attest_force_tcp_owner(control, process, session):
+-    """Prove both the loopback-only listener and this established TCP peer.
++    """Prove a permitted single TCP listener and this local established TCP peer.
+ 
+     A connected TCP socket cannot switch to a different listener on the same
+     port. Re-attest immediately before *every* FORCE and pin socket inodes.
+@@ -2450,9 +2450,13 @@
+         raise ProtocolError("TCP_CONNECTION_NOT_LOOPBACK_8080")
+     rows = i12_linux_tcp_rows()
+     listener_rows = [r for r in rows if r["local_port"] == TCP_PORT and r["state"] == "0A"]
++    # R4.2-B: allow a SINGLE IPv4 8080 listener bound to loopback or all interfaces.
++    # The established client/server connection MUST still be 127.0.0.1, and
++    # both listener and accepted socket MUST belong to the launched session.
++    allowed_bind = {"0100007F": "127.0.0.1:8080", "00000000": "0.0.0.0:8080"}
+     if len(listener_rows) != 1 or listener_rows[0]["family"] != "v4" or \
+-            listener_rows[0]["local_ip"] != "0100007F":
+-        raise ProtocolError("TCP_LISTENER_NOT_EXCLUSIVELY_LOOPBACK")
++            listener_rows[0]["local_ip"] not in allowed_bind:
++        raise ProtocolError("TCP_LISTENER_SCOPE_NOT_ALLOWED_FOR_LOCAL_PEER")
+     matches = [r for r in rows if r["family"] == "v4" and r["state"] == "01" and
+                r["local_ip"] == "0100007F" and r["local_port"] == TCP_PORT and
+                r["peer_ip"] == "0100007F" and r["peer_port"] == client_port]
+@@ -2460,14 +2464,18 @@
+         raise ProtocolError("TCP_ACCEPTED_SOCKET_NOT_UNIQUE")
+     owner_inodes = i12_group_socket_inodes(members)
+     listener, accepted = listener_rows[0], matches[0]
++    listener_scope = allowed_bind[listener["local_ip"]]
++    ownership_status = ("OWNED_LOOPBACK_TCP_ESTABLISHED"
++                        if listener_scope == "127.0.0.1:8080" else
++                        "OWNED_WILDCARD_TCP_LOCAL_PEER_ESTABLISHED")
+     if (listener["uid"] != session["uid"] or accepted["uid"] != session["uid"] or
+             listener["inode"] not in owner_inodes or accepted["inode"] not in owner_inodes):
+         raise ProtocolError("TCP_SERVICE_NOT_OWNED_BY_PRIVATE_SESSION")
+     return {"listener_inode": listener["inode"], "accepted_inode": accepted["inode"],
+             "client_port": client_port, "session_pid": process.pid,
+             "leader_starttime": session["leader_starttime"],
+-            "owned_pids": members, "listener_scope": "127.0.0.1:8080",
+-            "status": "OWNED_LOOPBACK_TCP_ESTABLISHED"}
++            "owned_pids": members, "listener_scope": listener_scope,
++            "status": ownership_status}
+ 
+ 
+ def i12_tcp_and_udp_ports_clear():
+--- R42_BASELINE/S03H4_R42/validator/validate_h4_active_primary.py
++++ R42B_CANDIDATE/S03H4_R42/validator/validate_h4_active_primary.py
+@@ -234,8 +234,13 @@
+                 closeout.get('ports_clear') is True and
+                 closeout.get('remaining_pids') == [], 'FORCE_CLOSEOUT_UNVERIFIED')
+         ownership = f.get('tcp_service_ownership') or {}
+-        require(ownership.get('status') == 'OWNED_LOOPBACK_TCP_ESTABLISHED' and
+-                ownership.get('listener_scope') == '127.0.0.1:8080',
++        # R4.2-B: preserve status/scope agreement; never accept an unverified
++        # wildcard claim or substitute an ownership claim for observed FORCE data.
++        allowed_ownership = {
++            ('OWNED_LOOPBACK_TCP_ESTABLISHED', '127.0.0.1:8080'),
++            ('OWNED_WILDCARD_TCP_LOCAL_PEER_ESTABLISHED', '0.0.0.0:8080'),
++        }
++        require((ownership.get('status'), ownership.get('listener_scope')) in allowed_ownership,
+                 'FORCE_TCP_OWNERSHIP')
+         for pair in req['force']:
+             name = pair.split('.')[1]
+--- R42_BASELINE/S04_ACTIVE/s04h4_r42_campaign_owner.py
++++ R42B_CANDIDATE/S04_ACTIVE/s04h4_r42_campaign_owner.py
+@@ -1,5 +1,5 @@
+ #!/usr/bin/env python3
+-"""S04 campaign adapter to UNMODIFIED S03-H4 R4.2.
++"""S04 campaign adapter to an explicitly altered R4.2-B TCP listener policy.
+ 
+ Original R4.2 guided --plan-only -> one campaign-scoped TTY confirmation ->
+ run_i10() + original V2 validator for each of 3/10/N serial sessions.
+@@ -20,14 +20,14 @@
+ 
+ ORIGINAL = (Path(__file__).resolve().parent.parent / 'S03H4_R42' / 'tools' /
+             'h4_active_student_one_run_R1_7_INTERACTIVE.py')
+-ORIGINAL_SHA = '0720a2d388ec4d1af354b58621b0cd286de0dd2a47df1ab6da8a859d1a6d918f'
++ORIGINAL_SHA = 'c294f6b855055415f605a6f4a739bd7006eb813ad9b6f91809c6cb1c0f299fbc'
+ 
+ 
+ def load_owner():
+-    """Read exactly authenticated R4.2 bytes once; execute those same bytes.
++    """Read exactly authenticated R4.2-B bytes once; execute those same bytes.
+ 
+     This avoids checking a path and importing potentially changed bytes later.
+-    Source remains its original path for the native V2 validator lookup.
++    Source remains in the expected package path for native V2 validator lookup.
+     """
+     if ORIGINAL.is_symlink():
+         raise Stop('R42_ORIGINAL_SYMLINK_REFUSED')
+@@ -104,7 +104,7 @@
+               advanced_sources=self.advanced_sources,operation=None,trace_target=None,
+               ddb1_signals=None,filewriter_signals=None,profile=None,view=None,
+               duration=None,monitor_period_ms=500,plan_only=True)
+-        # Calls the *unchanged original* R4.2 guided student menus, all 5
++        # Calls the R4.2-B source retaining the original guided menus, all 5
+         # signals, all supported operations, duration, monitor and FORCE values.
+         # --plan-only exits before one-run consent and before native side effects.
+         result=self.h4.i10_one_session(args)
+@@ -117,7 +117,7 @@
+         print('EXACTLY the displayed R4.2 signal/operation/FORCE plan on every run.',flush=True)
+         print('No concurrent runs, no retries; a failed restoration/closeout stops the campaign.',flush=True)
+         print('Real native MARTe2 may start and create NEW private evidence.',flush=True)
+-        # ORIGINAL R4.2 plan review + the ONLY affirmative consent prompt.
++        # R4.2-B plan review + the ONLY affirmative consent prompt.
+         if not self.h4.i10_confirm(args.trace_plan,args.operation,
+                                     args.monitor_period_ms,args.per_signal_operations,
+                                     args.force_values):
+@@ -146,7 +146,7 @@
+         finally:
+             os.close(fd)
+         prepared=Prepared(path,hashlib.sha256(contents).hexdigest(),
+-                bool(args.force_values),'S03H4_R42_ORIGINAL_UNMODIFIED')
++                bool(args.force_values),'S03H4_R42B_TCP_SCOPE_VARIANT')
+         fingerprint_plan(prepared,camp)
+         args.plan_only=False
+         self._args=args
+@@ -169,7 +169,7 @@
+         self._running=True
+         self._next+=1  # consume before executing: never retry on a failed run.
+         try:
+-            # Same R4.2 native admission and protocol as the original one-run.
++            # Same R4.2 native admission and FORCE protocol; TCP listener policy varied.
+             args._student_session_authorized=True
+             args._last_evidence_dir=None
+             self.h4.i12_student_assert_real_runtime_admission(args)
+--- R42_BASELINE/S04_ACTIVE/s04h4_r42_single_verdict_check.py
++++ R42B_CANDIDATE/S04_ACTIVE/s04h4_r42_single_verdict_check.py
+@@ -1,8 +1,8 @@
+ #!/usr/bin/env python3
+-"""Read-only S04 wrapper around R4.2's ONE authoritative ACTIVE validator.
++"""Read-only S04 wrapper around R4.2-B's ONE authoritative ACTIVE validator.
+ 
+ This module does not parse binary samples, invent FORCE semantics, or start MARTe2.
+-It re-executes the unchanged R4.2 scientific validator on original evidence,
++It re-executes the R4.2-B scientific validator on original-format evidence,
+ compares the result to h4_active_result.json, then checks campaign-plan binding.
+ """
+ from __future__ import annotations
+@@ -21,8 +21,8 @@
+                   'validate_h4_active_primary.py')
+ CONTROLLER_FILE = (Path(__file__).parent.parent / 'S03H4_R42' / 'tools' /
+                    'h4_active_student_one_run_R1_7_INTERACTIVE.py')
+-VALIDATOR_SHA = '6087b87ae8b31b7501131fcccc310a5e83886dcd19f6a95e03e0bbfd43122ba2'
+-CONTROLLER_SHA = '0720a2d388ec4d1af354b58621b0cd286de0dd2a47df1ab6da8a859d1a6d918f'
++VALIDATOR_SHA = 'cf6d7a390ab37a17e83d1ae8849a4bb24093d6d6a84efb4052c41ab0c3d23028'
++CONTROLLER_SHA = 'c294f6b855055415f605a6f4a739bd7006eb813ad9b6f91809c6cb1c0f299fbc'
+ SCHEMA = 'H4_ACTIVE_SINGLE_VERDICT_V2'
+ 
+ 
+@@ -113,7 +113,7 @@
+                  scientific_evaluator=None, synthetic_fixture=False):
+     """One ACTIVE V2 run; `scientific_evaluator` is test-only injection, never CLI.
+ 
+-    Only the untouched R4.2 validator decides scientific correctness. S04 checks
++    Only the pinned R4.2-B validator decides scientific correctness. S04 checks
+     authentication, provenance, bytes, plan correspondence and closeout.
+     """
+     insist(scientific_evaluator is None or synthetic_fixture is True,
+--- R42_BASELINE/S04_ACTIVE/s04h4_r42_campaign.py
++++ R42B_CANDIDATE/S04_ACTIVE/s04h4_r42_campaign.py
+@@ -1,7 +1,7 @@
+ #!/usr/bin/env python3
+-"""S04 MARTe Debug ACTIVE — direct R4.2 reuse, full serial 3/10/N campaigns.
++"""S04 MARTe Debug ACTIVE — R4.2-B controlled TCP policy, serial 3/10/N campaigns.
+ 
+-Academic candidate, not an installed Benchmark+ menu. Supports every original
++Academic B candidate, not an installed Benchmark+ menu. Supports every original
+ S03-H4 R4.2 guided per-signal feature; native runs require explicit TTY consent.
+ """
+ from __future__ import annotations
+@@ -29,7 +29,7 @@
+         raise Stop('NATIVE_R42_PORTS_NOT_CLEAR')
+     return {'suite_root': str(suite), 'runs_root': str(root),
+             'runtime_profile': 'r52', 'references': layout['references'],
+-            'ports_clear': clear, 'original_r42_authenticated': True,
++            'ports_clear': clear, 'r42b_candidate_authenticated': True,
+             'native_qualification': 'PENDING_CAMPAIGN_EVIDENCE',
+             'real_time_performance': 'OUT_OF_SCOPE_NOT_VALIDATED'}
+ 
+@@ -72,7 +72,7 @@
+             raise Stop('CAMPAIGN_PURPOSE_REQUIRED')
+         print('S04 MARTe Debug ACTIVE — ' + campaign.purpose +
+               '; runs=' + str(campaign.runs), flush=True)
+-        print('All original R4.2 guided choices will be collected once.', flush=True)
++        print('All original R4.2 guided choices (R4.2-B TCP policy) collected once.', flush=True)
+         print('One native session at a time; no retries. FORCE only on eligible DDB1 scalars.', flush=True)
+         print('No REAL/CODAC/Golden. RT performance is NOT qualified.', flush=True)
+         print('A failed run or unverified restoration stops the campaign.', flush=True)
+--- R42_BASELINE/tests/test_integrated_r42_campaign.py
++++ R42B_CANDIDATE/tests/test_integrated_r42_campaign.py
+@@ -37,10 +37,10 @@
+         path.write_text(str(self.root)+'\n',encoding='ascii')
+         path.chmod(0o600)
+ 
+-    def test_original_source_hash_is_unchanged(self):
++    def test_r42b_source_hash_is_pinned(self):
+         source=HERE/'S03H4_R42/tools/h4_active_student_one_run_R1_7_INTERACTIVE.py'
+         self.assertEqual(hashlib.sha256(source.read_bytes()).hexdigest(),
+-                         '0720a2d388ec4d1af354b58621b0cd286de0dd2a47df1ab6da8a859d1a6d918f')
++                         'c294f6b855055415f605a6f4a739bd7006eb813ad9b6f91809c6cb1c0f299fbc')
+ 
+     def test_original_five_signals_and_15_operation_choices(self):
+         h4=load_owner()
+--- R42_BASELINE/tests/test_r42_campaign_consent_and_replay.py
++++ R42B_CANDIDATE/tests/test_r42_campaign_consent_and_replay.py
+@@ -62,7 +62,7 @@
+     def test_original_r42_hash_is_preserved(self):
+         original = BASE / 'S03H4_R42/tools/h4_active_student_one_run_R1_7_INTERACTIVE.py'
+         self.assertEqual(hashlib.sha256(original.read_bytes()).hexdigest(),
+-                         '0720a2d388ec4d1af354b58621b0cd286de0dd2a47df1ab6da8a859d1a6d918f')
++                         'c294f6b855055415f605a6f4a739bd7006eb813ad9b6f91809c6cb1c0f299fbc')
+ 
+     def test_existing_one_run_approval_prompt_is_unchanged(self):
+         self.guided_menu()

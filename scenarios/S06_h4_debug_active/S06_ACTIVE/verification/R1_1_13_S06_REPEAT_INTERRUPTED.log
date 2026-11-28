@@ -1,0 +1,222 @@
+........S06_ACTIVE_DISPLAY_WARNING=DisplayError:UNSAFE_DISPLAY_FILE:run.log
+.......................................................
+=== Previous S06 ACTIVE campaigns (read-only) ===
+1) S06_ACTIVE_20261123T211720Z_11223344
+S06_ACTIVE_CAMPAIGN_DIR=/tmp/S06_ACTIVE_SERIAL_z47p_rgb/runs/.s06_active_r1/S06_ACTIVE_20261126T210517Z_c13f3986
+
+============ RUN 1/3 ============
+S06_ACTIVE_RUN=1/3 CLASSIFICATION=FUNCTIONAL_PASS_KNOWN_SHUTDOWN_ANOMALY OFFICIAL_S05_VERDICT=S05_ACTIVE_FAIL
+
+================================================================
+S06 MARTe DEBUG ACTIVE — RUN 1/3 — AUTHENTICATED
+================================================================
+===== S06 ACTIVE RUN 1/3 -- original S05 student_active.log -- START =====
+fixture only
+===== S06 ACTIVE RUN 1/3 -- original S05 student_active.log -- END =====
+===== S06 ACTIVE RUN 1/3 -- run.log -- NOT AVAILABLE =====
+===== S06 ACTIVE RUN 1/3 -- active_session.txt -- NOT AVAILABLE =====
+===== S06 ACTIVE RUN 1/3 -- original S05 validation.txt -- NOT AVAILABLE =====
+--- S05 SCIENCE / MARTe2 ---
+--- RUN VERDICTS ---
+  Original S05: S05_ACTIVE_FAIL
+  S06 functional: FUNCTIONAL_PASS_KNOWN_SHUTDOWN_ANOMALY
+  Official S05 (as retained by S06): S05_ACTIVE_FAIL
+===== S06 ACTIVE RUN 1/3 END =====
+
+============ RUN 2/3 ============
+S06_ACTIVE_RUN=2/3 CLASSIFICATION=FUNCTIONAL_PASS_KNOWN_SHUTDOWN_ANOMALY OFFICIAL_S05_VERDICT=S05_ACTIVE_FAIL
+
+================================================================
+S06 MARTe DEBUG ACTIVE — RUN 2/3 — AUTHENTICATED
+================================================================
+===== S06 ACTIVE RUN 2/3 -- original S05 student_active.log -- START =====
+fixture only
+===== S06 ACTIVE RUN 2/3 -- original S05 student_active.log -- END =====
+===== S06 ACTIVE RUN 2/3 -- run.log -- NOT AVAILABLE =====
+===== S06 ACTIVE RUN 2/3 -- active_session.txt -- NOT AVAILABLE =====
+===== S06 ACTIVE RUN 2/3 -- original S05 validation.txt -- NOT AVAILABLE =====
+--- S05 SCIENCE / MARTe2 ---
+--- RUN VERDICTS ---
+  Original S05: S05_ACTIVE_FAIL
+  S06 functional: FUNCTIONAL_PASS_KNOWN_SHUTDOWN_ANOMALY
+  Official S05 (as retained by S06): S05_ACTIVE_FAIL
+===== S06 ACTIVE RUN 2/3 END =====
+
+============ RUN 3/3 ============
+S06_ACTIVE_RUN=3/3 CLASSIFICATION=FUNCTIONAL_PASS_KNOWN_SHUTDOWN_ANOMALY OFFICIAL_S05_VERDICT=S05_ACTIVE_FAIL
+
+================================================================
+S06 MARTe DEBUG ACTIVE — RUN 3/3 — AUTHENTICATED
+================================================================
+===== S06 ACTIVE RUN 3/3 -- original S05 student_active.log -- START =====
+fixture only
+===== S06 ACTIVE RUN 3/3 -- original S05 student_active.log -- END =====
+===== S06 ACTIVE RUN 3/3 -- run.log -- NOT AVAILABLE =====
+===== S06 ACTIVE RUN 3/3 -- active_session.txt -- NOT AVAILABLE =====
+===== S06 ACTIVE RUN 3/3 -- original S05 validation.txt -- NOT AVAILABLE =====
+--- S05 SCIENCE / MARTe2 ---
+--- RUN VERDICTS ---
+  Original S05: S05_ACTIVE_FAIL
+  S06 functional: FUNCTIONAL_PASS_KNOWN_SHUTDOWN_ANOMALY
+  Official S05 (as retained by S06): S05_ACTIVE_FAIL
+===== S06 ACTIVE RUN 3/3 END =====
+
+================================================================
+S06 MARTe DEBUG ACTIVE — CAMPAIGN SUMMARY
+================================================================
+  Status: COMPLETED
+  Requested runs: 3
+  Functionally accepted: 3
+  Official S05 PASS: 0
+  Known MARTe2 shutdown anomalies: 3
+  S06 functional classification: FUNCTIONAL_PASS_KNOWN_SHUTDOWN_ANOMALY
+  Abort reason: NONE
+  Native-session qualification: NOT_CLAIMED
+  Timing: NOT_QUALIFIED
+  Measurement eligibility: NO
+  Campaign evidence: /tmp/S06_ACTIVE_SERIAL_z47p_rgb/runs/.s06_active_r1/S06_ACTIVE_20261126T210517Z_c13f3986
+================================================================
+......................................................................S06_ACTIVE_ORCHESTRATION=COMPLETED
+S06_ACTIVE_RUNS_FUNCTIONALLY_ACCEPTED=3/3
+S06_ACTIVE_RUNS_OFFICIALLY_PASSED=0/3
+S06_ACTIVE_KNOWN_SHUTDOWN_ANOMALIES=3
+S06_ACTIVE_FUNCTIONAL_CLASSIFICATION=FUNCTIONAL_PASS_KNOWN_SHUTDOWN_ANOMALY
+S06_ACTIVE_MANIFEST_SHA256=330c9ba74ef3920488639bdeb3a6e0d6708edbc8d320a3a8dc9c6e0db98ad3ee
+MEASUREMENT_ELIGIBILITY=NO
+
+=== S06 MARTe Debug ACTIVE — Run mode ===
+1) DEVELOPMENT — 3 runs
+2) ACCEPTANCE — 10 runs
+3) AD_HOC_TEST — Custom runs
+4) Back
+
+=== S06 MARTe Debug ACTIVE — Run mode ===
+1) DEVELOPMENT — 3 runs
+2) ACCEPTANCE — 10 runs
+3) AD_HOC_TEST — Custom runs
+4) Back
+
+=== S06 MARTe Debug ACTIVE — Run mode ===
+1) DEVELOPMENT — 3 runs
+2) ACCEPTANCE — 10 runs
+3) AD_HOC_TEST — Custom runs
+4) Back
+S06_ACTIVE_CAMPAIGN_DIR=/tmp/S06_ACTIVE_FIXTURE_7plrtpbh/runs/.s06_active_r1/S06_ACTIVE_20261126T210534Z_1a43604e
+
+============ RUN 1/3 ============
+S06_ACTIVE_ABORT=RUN_1:S05_POSTSEAL_VERDICT_CHANGED_OR_INCONSISTENT
+
+================================================================
+S06 MARTe DEBUG ACTIVE — RUN 1/3 — PARTIAL / UNVERIFIED
+================================================================
+===== S06 ACTIVE RUN 1/3 -- original S05 student_active.log -- START =====
+SYNTHETIC: no MARTe2 or FORCE
+===== S06 ACTIVE RUN 1/3 -- original S05 student_active.log -- END =====
+===== S06 ACTIVE RUN 1/3 -- run.log -- NOT AVAILABLE =====
+===== S06 ACTIVE RUN 1/3 -- active_session.txt -- NOT AVAILABLE =====
+===== S06 ACTIVE RUN 1/3 -- original S05 validation.txt -- NOT AVAILABLE =====
+--- S05 SCIENCE / MARTe2 ---
+--- S05 MARTe DEBUG ACTIVE ---
+--- RUN VERDICTS ---
+  Evidence is partial or unverified: NO functional PASS is inferred.
+===== S06 ACTIVE RUN 1/3 END =====
+
+================================================================
+S06 MARTe DEBUG ACTIVE — CAMPAIGN SUMMARY
+================================================================
+  Status: ABORTED
+  Requested runs: 3
+  Functionally accepted: 0
+  Official S05 PASS: 0
+  Known MARTe2 shutdown anomalies: 0
+  S06 functional classification: INCOMPLETE
+  Abort reason: RUN_1:S05_POSTSEAL_VERDICT_CHANGED_OR_INCONSISTENT
+  Native-session qualification: NOT_CLAIMED
+  Timing: NOT_QUALIFIED
+  Measurement eligibility: NO
+  Campaign evidence: /tmp/S06_ACTIVE_FIXTURE_7plrtpbh/runs/.s06_active_r1/S06_ACTIVE_20261126T210534Z_1a43604e
+================================================================
+.S06_ACTIVE_ORCHESTRATION=ABORTED
+S06_ACTIVE_RUNS_FUNCTIONALLY_ACCEPTED=0/3
+S06_ACTIVE_RUNS_OFFICIALLY_PASSED=0/3
+S06_ACTIVE_KNOWN_SHUTDOWN_ANOMALIES=0
+S06_ACTIVE_FUNCTIONAL_CLASSIFICATION=INCOMPLETE
+S06_ACTIVE_MANIFEST_SHA256=9c0d45fb59810bbcdaaa2b892a8a5fd70fc68097077da1a71ef0f8ecb246d61e
+MEASUREMENT_ELIGIBILITY=NO
+S06_ACTIVE_CAMPAIGN_DIR=/tmp/S06_ACTIVE_FIXTURE_r1sqg3lw/runs/.s06_active_r1/S06_ACTIVE_20261126T210534Z_88376b04
+
+============ RUN 1/3 ============
+S06_ACTIVE_ABORT=RUN_1:S05_POSTSEAL_VERDICT_CHANGED_OR_INCONSISTENT
+
+================================================================
+S06 MARTe DEBUG ACTIVE — RUN 1/3 — PARTIAL / UNVERIFIED
+================================================================
+===== S06 ACTIVE RUN 1/3 -- original S05 student_active.log -- START =====
+SYNTHETIC: no MARTe2 or FORCE
+===== S06 ACTIVE RUN 1/3 -- original S05 student_active.log -- END =====
+===== S06 ACTIVE RUN 1/3 -- run.log -- NOT AVAILABLE =====
+===== S06 ACTIVE RUN 1/3 -- active_session.txt -- NOT AVAILABLE =====
+===== S06 ACTIVE RUN 1/3 -- original S05 validation.txt -- NOT AVAILABLE =====
+--- S05 SCIENCE / MARTe2 ---
+--- S05 MARTe DEBUG ACTIVE ---
+--- RUN VERDICTS ---
+  Original S05: S05_ACTIVE_FAIL
+  Evidence is partial or unverified: NO functional PASS is inferred.
+===== S06 ACTIVE RUN 1/3 END =====
+
+================================================================
+S06 MARTe DEBUG ACTIVE — CAMPAIGN SUMMARY
+================================================================
+  Status: ABORTED
+  Requested runs: 3
+  Functionally accepted: 0
+  Official S05 PASS: 0
+  Known MARTe2 shutdown anomalies: 0
+  S06 functional classification: INCOMPLETE
+  Abort reason: RUN_1:S05_POSTSEAL_VERDICT_CHANGED_OR_INCONSISTENT
+  Native-session qualification: NOT_CLAIMED
+  Timing: NOT_QUALIFIED
+  Measurement eligibility: NO
+  Campaign evidence: /tmp/S06_ACTIVE_FIXTURE_r1sqg3lw/runs/.s06_active_r1/S06_ACTIVE_20261126T210534Z_88376b04
+================================================================
+.S06_ACTIVE_ORCHESTRATION=ABORTED
+S06_ACTIVE_RUNS_FUNCTIONALLY_ACCEPTED=0/3
+S06_ACTIVE_RUNS_OFFICIALLY_PASSED=0/3
+S06_ACTIVE_KNOWN_SHUTDOWN_ANOMALIES=0
+S06_ACTIVE_FUNCTIONAL_CLASSIFICATION=INCOMPLETE
+S06_ACTIVE_MANIFEST_SHA256=e34fdc06a0150dc1f8b380d4cda4dfe40afe7058f67be6b141b3c9284239c5fe
+MEASUREMENT_ELIGIBILITY=NO
+S06_ACTIVE_CAMPAIGN_DIR=/tmp/S06_ACTIVE_FIXTURE_uy3ql2lk/runs/.s06_active_r1/S06_ACTIVE_20261126T210534Z_4e5a987a
+
+============ RUN 1/3 ============
+S06_ACTIVE_ABORT=RUN_1:S05_LOG_NOT_ATTRIBUTED
+
+================================================================
+S06 MARTe DEBUG ACTIVE — RUN 1/3 — PARTIAL / UNVERIFIED
+================================================================
+===== S06 ACTIVE RUN 1/3 -- original S05 student_active.log -- NOT AVAILABLE =====
+===== S06 ACTIVE RUN 1/3 -- run.log -- NOT AVAILABLE =====
+===== S06 ACTIVE RUN 1/3 -- active_session.txt -- NOT AVAILABLE =====
+===== S06 ACTIVE RUN 1/3 -- original S05 validation.txt -- NOT AVAILABLE =====
+--- S05 SCIENCE / MARTe2 ---
+--- RUN VERDICTS ---
+  Original S05: S05_ACTIVE_FAIL
+  Evidence is partial or unverified: NO functional PASS is inferred.
+===== S06 ACTIVE RUN 1/3 END =====
+
+================================================================
+S06 MARTe DEBUG ACTIVE — CAMPAIGN SUMMARY
+================================================================
+  Status: ABORTED
+  Requested runs: 3
+  Functionally accepted: 0
+  Official S05 PASS: 0
+  Known MARTe2 shutdown anomalies: 0
+  S06 functional classification: INCOMPLETE
+  Abort reason: RUN_1:S05_LOG_NOT_ATTRIBUTED
+  Native-session qualification: NOT_CLAIMED
+  Timing: NOT_QUALIFIED
+  Measurement eligibility: NO
+  Campaign evidence: /tmp/S06_ACTIVE_FIXTURE_uy3ql2lk/runs/.s06_active_r1/S06_ACTIVE_20261126T210534Z_4e5a987a
+================================================================
+.........

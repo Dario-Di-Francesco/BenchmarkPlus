@@ -1,0 +1,12 @@
+# S06 MARTe Debug ACTIVE — private DEV R6 integration
+
+Base: Benchmark+ R5, SHA-256 `30ee90bb4d702d9f6bf9bf239cd4fc7c054c0c018a0b6778386732a3ee554fea`.
+Upstream candidate: R1.1.13, SHA-256 `e2c394fb60ed6fd842e18b2339244a1a6df1e2b0859f3840d5b27f0d5d163ec5`.
+
+Main-menu 15 opens the original four-option S06 ACTIVE console, 16 is Statistics and 17 is Change results directory. See the current quick start for the Statistics submenu. All preceding positions are unchanged. No native test is implied by entry/exit. Use `4` to leave the S06 console. A final `y` in the original console is native campaign consent; do not use before separate native authorization. `--check` and `--host-check` are read-only module checks through `launcher/s06_active_entry.py`.
+
+The isolated module contains sibling `S06_ACTIVE` and `S05_DEBUG_ACTIVE` directories. The installed integrated path resolves the authenticated central `common/runs_root.path`, then registers exclusively the dedicated external `S06_DEBUG_ACTIVE` child directory. Its owner-private 0700 directory is created on first menu use; the nested registration is an owner-only 0600 absolute UTF-8 line. No local `runs` is allowed in the integrated tree. A pre-existing unregistered namespace is refused, even if empty. Existing or conflicting registrations are never rewritten. Registration takes the same directory lock as central menu 17; central menu 17 cannot change the root after module registration. No implicit migration. Standalone extraction outside the fixed integrated layout retains upstream local registration behavior; not the supported Benchmark+ install route.
+
+Keep all native/graph policies, scientific verdicts, nine upstream ELF files, 10 ms S06 pacing and original confirmation unchanged. Upstream R1.1.12 native evidence: 3/3 functionally accepted runs, 0/3 official S05 PASS. Do not infer native or RT qualification. Integrated candidate remains private DEV: native reference Ubuntu, independent host, Unicode-native paths, license/corresponding source and historical binary paths remain open. The outer Benchmark+ installer retains its existing physical ASCII F02 path policy. Upstream Unicode support is a standalone offline capability, not an integrated installer promise.
+
+S06 ACTIVE is not integrated into Statistics. Historical upstream documents remain as audit references; this file governs integrated results location only.

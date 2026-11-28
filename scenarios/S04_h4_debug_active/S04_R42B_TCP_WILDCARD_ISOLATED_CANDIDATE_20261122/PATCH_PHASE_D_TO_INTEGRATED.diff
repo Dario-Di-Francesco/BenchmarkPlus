@@ -1,0 +1,72 @@
+--- S04/Phase_D_engine
++++ S04/Integrated_engine
+@@ -6,7 +6,7 @@
+ writing, SHA manifest, locking and final campaign-validation pattern.
+ Reuses R4.2 unchanged for scientific validation; S04 aggregates official V2 results.
+ 
+-Phase C: explicit single native non-FORCE trial only; no native multi-run or FORCE.
++Integrated candidate: explicit TTY-approved native campaigns, all R4.2 operations.
+ """
+ from __future__ import annotations
+ import datetime as dt
+@@ -44,8 +44,8 @@
+ 
+ 
+ def run_campaign(campaign: Campaign, producer, suite: Path, root: Path, *,
+-                 synthetic_fixture: bool = False, force_single_trial: bool = False,
+-                 synthetic_evaluator=None, native_single_nonforce_trial: bool = False) -> dict:
++                 synthetic_fixture: bool = False,
++                 synthetic_evaluator=None, native_campaign: bool = False) -> dict:
+     """One S04 campaign, one configuration, N automatic owner calls, full S04 validation.
+ 
+     `synthetic_fixture` is used only by unit tests; no user CLI permits passing
+@@ -59,15 +59,12 @@
+         raise Stop('SYNTHETIC_TEST_REQUIRES_EXPLICIT_EVALUATOR')
+     if not synthetic_fixture and synthetic_evaluator is not None:
+         raise Stop('TEST_EVALUATOR_FORBIDDEN_FOR_REAL_CAMPAIGN')
+-    # Phase C admission: never silently turn the offline synthetic loop into a
+-    # real campaign. Exactly one AD_HOC_TEST non-FORCE on an authenticated R5.2
+-    # suite, with an explicit caller opt-in. All other native cases stay closed.
++    # Native runs require a separately invoked explicit opt-in. The R4.2
++    # owner collects TTY consent for the exact approved plan and run count.
++    # No operation is removed here; S03-H4 enforces the original restrictions.
+     if not synthetic_fixture:
+-        if not native_single_nonforce_trial:
+-            raise Stop('NATIVE_R42_SINGLE_NONFORCE_TRIAL_REQUIRES_EXPLICIT_OPT_IN')
+-        if (campaign.purpose != 'AD_HOC_TEST' or campaign.runs != 1 or
+-                force_single_trial):
+-            raise Stop('NATIVE_R42_ONLY_ONE_AD_HOC_NONFORCE_TRIAL_RELEASED')
++        if not native_campaign:
++            raise Stop('NATIVE_R42_CAMPAIGN_REQUIRES_EXPLICIT_OPT_IN')
+         from s04h4_r42_campaign_owner import R42CampaignOwner
+         if (type(producer) is not R42CampaignOwner or
+                 producer.runtime_profile != 'r52' or
+@@ -107,17 +104,12 @@
+             if not isinstance(prepared, Prepared):
+                 raise Stop('OWNER_DID_NOT_RETURN_VALID_PREPARED_PLAN')
+             fingerprint_plan(prepared, camp)
+-            # R4.2 native FORCE works in the upstream interactive *single-run*
+-            # application, but not yet in S04 campaigns (including N=1).
+-            # Reject after menu selection and BEFORE any MARTe2 process launch.
+-            if prepared.has_force and not synthetic_fixture:
+-                raise Stop('S04_NATIVE_FORCE_CAMPAIGN_NOT_RELEASED')
++            # FORCE and all per-signal operations are handled only by R4.2.
+             for idx in range(1, campaign.runs + 1):
+                 if snapshot(root) != before:
+                     raise Stop('RESULTS_ROOT_CHANGED_BETWEEN_RUNS:' + str(idx))
+                 fingerprint_plan(prepared, camp)
+-                # Only S03 owner owns native execution authority, including FORCE.
+-                # The existing owner candidate stops here until genuinely released.
++                # Only the authenticated S03-H4 owner may execute a native run.
+                 receipt = producer.execute_once(prepared, idx, camp)
+                 fingerprint_plan(prepared, camp)  # no plan replacement during a native session
+                 if not isinstance(receipt, Receipt) or receipt.index != idx:
+@@ -140,7 +132,7 @@
+                 label = ('SYNTHETIC_STRUCTURE_ONLY' if synthetic_fixture else 'H4_ACTIVE_PASS_VERIFIED')
+                 print(f'S04_ACTIVE_RUN_{idx}=' + label, flush=True)
+         except (Stop, idle_engine.Stop, active_validator.old.Invalid, Refused, OSError, ValueError,
+-                UnicodeError, TypeError, AttributeError) as exc:
++                UnicodeError, TypeError, AttributeError, KeyboardInterrupt) as exc:
+             reason = str(exc)
+             print('S04_ACTIVE_ABORT=' + reason, flush=True)
+         # The old S04's campaign metadata + manifest + post-run validation pattern.

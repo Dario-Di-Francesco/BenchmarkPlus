@@ -1,0 +1,29 @@
+S06 MARTe Debug ACTIVE R1.1.10 - TCP 10 ms comparison
+Date: 2026-11-24. Private local academic DEV candidate; native and RT not qualified.
+Base R1.1.9 archive SHA-256: 67d98bf6ccbc3faf14eff768132037f3a27a8ea03a305c38b439475e2df398d8
+Human request: set the S06 artificial TCP minimum send gap to 10 ms.
+S06-only route: S06_COMMAND_GAP_S=0.010, replacing the R1.1.9 zero gap.
+S05 standalone interval remains 0.030 s. All original ELF objects, native
+DebugService rate limit, parser/framing, ownership, settle times, conservative
+30 ms admission/cleanup budget, graph controller, validator and launchers are
+unchanged. Only the existing confirmation budget label reports the new gap.
+No rate-limit bypass or reconnect, no MONITOR fix or verdict waiver.
+10 ms targets 100 command starts/s; actual server behavior is not established.
+If native disconnection occurs, restoration can remain unverified. Abort on
+unverified run; do not retry automatically. Use only the isolated local suite.
+
+Actual offline regressions (Python unittest discovery, private extracted copy):
+S05: 274/274 PASS, S06: 134/134 PASS. Total 408/408, no failures/errors.
+Python audit guard rejects socket creation/connect/bind and native subprocesses
+(only Python -B and bash -n allowed), and rejects process-signal operations.
+Seven comparison tests cover 300 outbound payloads and 10/30 ms artificial gaps,
+no added delay when already elapsed, exact saved-plan reconstruction, unchanged
+budget, injected protocol success, native disconnect and MONITOR refusal.
+Exact scenario: S05_DEBUG_ACTIVE_N5_M5_P5_SEED555_C222_F20_D20_241120261156
+Profile MINIMAL, 20 Hz, 20 s, 33 signals, 30 FORCE, MONITOR 100 ms.
+Canonical plan SHA-256 (reconstructed and verified in tests):
+e9cdec60b9ec5268490cf1840b520f1bf17ed7fc34e3cb915ac9a61748f38b82
+Source configuration SHA-256:
+81ffc94a78052936ecbcc581c85aca6dc20a3a0c46b1c9e4ff93b018fd877871
+Copy original archived scenario and sealed plan from R1.1.8 for native comparison.
+Native execution not performed here. Known CycleTime MONITOR refusal remains open.

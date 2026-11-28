@@ -1,0 +1,90 @@
+test_concise_omits_original_log_but_keeps_result (test_preserved_display.DisplayFixtures.test_concise_omits_original_log_but_keeps_result) ... ok
+test_display_cannot_change_classification (test_preserved_display.DisplayFixtures.test_display_cannot_change_classification) ... S06_ACTIVE_DISPLAY_WARNING=DisplayError:UNSAFE_DISPLAY_FILE:run.log
+ok
+test_full_keeps_s05_student_live_event_vocabulary (test_preserved_display.DisplayFixtures.test_full_keeps_s05_student_live_event_vocabulary) ... ok
+test_full_mode_includes_s06_idle_style_delimiters (test_preserved_display.DisplayFixtures.test_full_mode_includes_s06_idle_style_delimiters) ... ok
+test_historic_campaign_exhaustive_manifest_passes (test_preserved_display.DisplayFixtures.test_historic_campaign_exhaustive_manifest_passes) ... ok
+test_history_menu_cancels_without_native_execution (test_preserved_display.DisplayFixtures.test_history_menu_cancels_without_native_execution) ... ok
+test_history_parent_escape_refused (test_preserved_display.DisplayFixtures.test_history_parent_escape_refused) ... ok
+test_history_read_only_untouched_hashes (test_preserved_display.DisplayFixtures.test_history_read_only_untouched_hashes) ... ok
+test_history_symlink_refused (test_preserved_display.DisplayFixtures.test_history_symlink_refused) ... ok
+test_history_tampering_refused (test_preserved_display.DisplayFixtures.test_history_tampering_refused) ... ok
+test_history_unlisted_file_refused (test_preserved_display.DisplayFixtures.test_history_unlisted_file_refused) ... ok
+test_invalid_display_mode_blocks (test_preserved_display.DisplayFixtures.test_invalid_display_mode_blocks) ... ok
+test_partial_results_never_claim_pass (test_preserved_display.DisplayFixtures.test_partial_results_never_claim_pass) ... ok
+test_verbose_adds_original_s05_summary (test_preserved_display.DisplayFixtures.test_verbose_adds_original_s05_summary) ... ok
+test_ad_hoc_one (test_preserved_offline.CountTests.test_ad_hoc_one) ... ok
+test_ad_hoc_over_max_blocks (test_preserved_offline.CountTests.test_ad_hoc_over_max_blocks) ... ok
+test_ad_hoc_ten (test_preserved_offline.CountTests.test_ad_hoc_ten) ... ok
+test_ad_hoc_zero_blocks (test_preserved_offline.CountTests.test_ad_hoc_zero_blocks) ... ok
+test_boolean_not_a_run_count (test_preserved_offline.CountTests.test_boolean_not_a_run_count) ... ok
+test_no_override_acceptance (test_preserved_offline.CountTests.test_no_override_acceptance) ... ok
+test_no_override_development (test_preserved_offline.CountTests.test_no_override_development) ... ok
+test_preset_acceptance (test_preserved_offline.CountTests.test_preset_acceptance) ... ok
+test_preset_development (test_preserved_offline.CountTests.test_preset_development) ... ok
+test_unknown_purpose_blocks (test_preserved_offline.CountTests.test_unknown_purpose_blocks) ... ok
+test_campaign_no_go (test_semantic_integration.Integration.test_campaign_no_go) ... ok
+test_campaign_stops_first_nonzero (test_semantic_integration.Integration.test_campaign_stops_first_nonzero) ... ok
+test_counter_failure_blocks_even_if_controller_complete (test_semantic_integration.Integration.test_counter_failure_blocks_even_if_controller_complete) ... ok
+test_evidence_mutation_blocks (test_semantic_integration.Integration.test_evidence_mutation_blocks) ... ok
+test_full_sealed_semantic_reassessment (test_semantic_integration.Integration.test_full_sealed_semantic_reassessment) ... ok
+test_grant_does_not_authorize_prepare (test_semantic_integration.Integration.test_grant_does_not_authorize_prepare) ... ok
+test_grant_invalid_count (test_semantic_integration.Integration.test_grant_invalid_count) ... ok
+test_grant_one_use (test_semantic_integration.Integration.test_grant_one_use) ... ok
+test_grant_tampered_request (test_semantic_integration.Integration.test_grant_tampered_request) ... ok
+test_inherited_pipe_missing_writer_fails_closed (test_semantic_integration.Integration.test_inherited_pipe_missing_writer_fails_closed) ... ok
+test_known_shutdown_is_not_official_pass (test_semantic_integration.Integration.test_known_shutdown_is_not_official_pass) ... ok
+test_menu_cancel_before_native (test_semantic_integration.Integration.test_menu_cancel_before_native) ... ok
+test_menu_one_confirmation (test_semantic_integration.Integration.test_menu_one_confirmation) ... ok
+test_no_force_and_disjoint_udp (test_semantic_integration.Integration.test_no_force_and_disjoint_udp) ... ok
+test_nonzero_producer_cannot_be_promoted (test_semantic_integration.Integration.test_nonzero_producer_cannot_be_promoted) ... ok
+test_plan_tampering (test_semantic_integration.Integration.test_plan_tampering) ... ok
+test_prior_113_plan_reconstruction (test_semantic_integration.Integration.test_prior_113_plan_reconstruction) ... ok
+test_real_parent_handoff_with_injected_child (test_semantic_integration.Integration.test_real_parent_handoff_with_injected_child) ... ok
+test_resealed_missing_restore_blocks (test_semantic_integration.Integration.test_resealed_missing_restore_blocks) ... ok
+test_resealed_wrong_grant_blocks (test_semantic_integration.Integration.test_resealed_wrong_grant_blocks) ... ok
+test_s05_binding_and_named_plan (test_semantic_integration.Integration.test_s05_binding_and_named_plan) ... ok
+test_selection_33_individual_preserved (test_semantic_integration.Integration.test_selection_33_individual_preserved) ... ok
+test_selection_test_profile_mixed (test_semantic_integration.Integration.test_selection_test_profile_mixed) ... ok
+test_semantic_value_failure_blocks (test_semantic_integration.Integration.test_semantic_value_failure_blocks) ... ok
+test_six_exact_s05_stability_plans (test_semantic_integration.Integration.test_six_exact_s05_stability_plans) ... ok
+test_synthetic_acceptance_ten_runs (test_semantic_integration.Integration.test_synthetic_acceptance_ten_runs) ... ok
+test_synthetic_development_three_runs (test_semantic_integration.Integration.test_synthetic_development_three_runs) ... ok
+test_synthetic_second_run_failure_stops (test_semantic_integration.Integration.test_synthetic_second_run_failure_stops) ... ok
+test_unexpected_results_delta (test_semantic_integration.Integration.test_unexpected_results_delta) ... ok
+test_unforced_static_pass (test_semantic_integration.Integration.test_unforced_static_pass) ... ok
+test_unknown_shutdown_error_blocks (test_semantic_integration.Integration.test_unknown_shutdown_error_blocks) ... ok
+test_unlisted_file_blocks (test_semantic_integration.Integration.test_unlisted_file_blocks) ... ok
+test_wrong_name (test_semantic_integration.Integration.test_wrong_name) ... ok
+
+----------------------------------------------------------------------
+Ran 57 tests in 5.749s
+
+OK
+
+=== Previous S06 ACTIVE campaigns (read-only) ===
+1) S06_ACTIVE_20261123T211720Z_11223344
+S05_STATIC_INTEGRITY=PASS
+S05_STATIC_INTEGRITY=PASS
+S05_STATIC_INTEGRITY=PASS
+S05_STATIC_INTEGRITY=PASS
+S05_STATIC_INTEGRITY=PASS
+S05_STATIC_INTEGRITY=PASS
+S05_STATIC_INTEGRITY=PASS
+S05_STATIC_INTEGRITY=PASS
+S05_STATIC_INTEGRITY=PASS
+S05_STATIC_INTEGRITY=PASS
+S05_STATIC_INTEGRITY=PASS
+S05_STATIC_INTEGRITY=PASS
+S05_STATIC_INTEGRITY=PASS
+S05_STATIC_INTEGRITY=PASS
+S05_STATIC_INTEGRITY=PASS
+S05_STATIC_INTEGRITY=PASS
+S05_STATIC_INTEGRITY=PASS
+S05_STATIC_INTEGRITY=PASS
+S05_STATIC_INTEGRITY=PASS
+S05_STATIC_INTEGRITY=PASS
+S05_STATIC_INTEGRITY=PASS
+S05_STATIC_INTEGRITY=PASS
+S05_STATIC_INTEGRITY=PASS
+OFFLINE_NATIVE_ACTIONS_BLOCKED=0

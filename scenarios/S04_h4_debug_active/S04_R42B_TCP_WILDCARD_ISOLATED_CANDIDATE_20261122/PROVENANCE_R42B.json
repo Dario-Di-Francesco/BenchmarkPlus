@@ -1,0 +1,14 @@
+{
+  "baseline_controller_sha256": "0720a2d388ec4d1af354b58621b0cd286de0dd2a47df1ab6da8a859d1a6d918f",
+  "baseline_validator_sha256": "6087b87ae8b31b7501131fcccc310a5e83886dcd19f6a95e03e0bbfd43122ba2",
+  "candidate_controller_sha256": "c294f6b855055415f605a6f4a739bd7006eb813ad9b6f91809c6cb1c0f299fbc",
+  "candidate_validator_sha256": "cf6d7a390ab37a17e83d1ae8849a4bb24093d6d6a84efb4052c41ab0c3d23028",
+  "date": "2026-11-22",
+  "installed_runtime_modified": false,
+  "native_force_validated": false,
+  "original_r42_source_modified": false,
+  "reference_handoff": "HANDOFF_ARBITER_S04_R42_TCP_LOOPBACK_V1104_LIGHT_20261122(2).zip",
+  "schema": "S04_R42B_TCP_SCOPE_VARIANT_V1",
+  "scope_change": "accept single 0.0.0.0 or 127.0.0.1 IPv4 listener with verified local connection and owned session",
+  "status": "ISOLATED_CANDIDATE_NOT_DEPLOYED"
+}

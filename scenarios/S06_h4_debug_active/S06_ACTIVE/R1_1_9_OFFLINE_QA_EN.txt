@@ -1,0 +1,34 @@
+S06 MARTe Debug ACTIVE R1.1.9 - unpaced client comparison only
+Date: 2026-11-24. Private local academic DEV. Native / RT not qualified.
+Base R1.1.8 SHA-256: be873cf0cabf35c6d3fd004362b1b683857f0b40ab1050a1a2f9ba5d1132082e
+
+Human request: retain native DebugService limit, remove only our artificial
+30 ms send gap and compare the same scenario, operations and FORCE values.
+Original S05 default 30 ms is unchanged; only the S06 native_session(s06_once=True)
+route uses the explicit unpaced wrapper. No framing, parser, ownership, native
+ELF, FORCE/UNFORCE, TRACE, MONITOR, validator, launcher, scenario or menu changes.
+The 30 ms reference in the existing conservative admission and cleanup budget
+is retained to avoid widening the trial; it is not an actual sleep in S06.
+Only the existing confirmation estimate label is clarified. No pacing replacement,
+connection rotation, rate-limit bypass, retry or MONITOR fix. Prior evidence
+of a native 100 cmd/s disconnect and failed UNFORCE is not waived.
+
+Actual tests in isolated private extracted workspace: S05 274/274, S06 133/133
+(407 total). Python audit guard blocked network socket creation/connections,
+process signals and native subprocesses, admitted Python -B and bash -n only.
+Six new injected tests cover 300 identical outbound payloads, zero client waits,
+original S05 default, single-command framing, native disconnect propagation,
+exact transcript plan and config identity, unchanged conservative budget,
+33-signal/30-FORCE success in a synthetic transport, MONITOR refusal and
+ambiguous restoration on a simulated disconnect. This is NOT native success.
+
+Exact previous scenario: S05_DEBUG_ACTIVE_N5_M5_P5_SEED555_C222_F20_D20_241120261156
+Profile MINIMAL, duration 20 s, frequency 20 Hz, MONITOR 100 ms, 33 selected,
+30 FORCE. Reconstructed test fixture produces the original canonical plan SHA:
+e9cdec60b9ec5268490cf1840b520f1bf17ed7fc34e3cb915ac9a61748f38b82
+and source configuration SHA:
+81ffc94a78052936ecbcc581c85aca6dc20a3a0c46b1c9e4ff93b018fd877871
+Actual replay must copy the user's original verified archive and saved plan;
+no regeneration is required. DEVELOPMENT=3 as before; first unverified run aborts.
+A native rate-limit disconnect can prevent UNFORCE, so observe only in the
+private disposable local benchmark. No real target, remote, sudo, or RT claim.

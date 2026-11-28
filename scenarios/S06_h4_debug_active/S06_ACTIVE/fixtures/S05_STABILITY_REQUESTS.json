@@ -1,0 +1,2483 @@
+[
+  {
+    "case": "01",
+    "label": "Basic TRACE/VALUE",
+    "params": {
+      "CONST_VALUE": 2,
+      "DURATION": 2,
+      "FREQ": 2,
+      "M": 2,
+      "N": 2,
+      "P": 2,
+      "SEED": 2
+    },
+    "plan": {
+      "archived_config_sha256": "9d86aa4ff694f326324970283b9d0894c1d2683f3a789ff1ba8fcf0429ddc15d",
+      "duration_minimum_s": 1,
+      "duration_s": 2,
+      "duration_sufficient": true,
+      "force_authorized": false,
+      "force_values": {},
+      "monitor_period_ms": 500,
+      "native_execution_authorized": false,
+      "operations": {
+        "Counter": "combined"
+      },
+      "phase_policy": "TRACE_OFF_BEFORE_MONITOR_IF_BOTH;NO_SAME_CYCLE_CLAIM",
+      "plan_sha256": "e71128baf148c74b4f267fce312685f42fc8b21ff76c294f902e419ce33acf04",
+      "profile": "MINIMAL",
+      "runtime_mapping_verified": false,
+      "scenario": "S05_bdde4f26fd56",
+      "schema": "S05-H4-SELECTION-PREVIEW-1",
+      "scientific_validator_unchanged": true,
+      "selected": [
+        {
+          "canonical_candidate": "HelloWorldApp.Data.DDB_0.Counter",
+          "elements": 1,
+          "operation": "combined",
+          "runtime_verified": false,
+          "signal": "Counter",
+          "source": "DDB_0",
+          "type": "uint32"
+        }
+      ],
+      "udp_float64_verified": false
+    },
+    "scenario_name": "S05_DEBUG_ACTIVE_N2_M2_P2_SEED2_C2_F2_D2_26112026211105",
+    "scope": {
+      "active_s": 20,
+      "budget": {
+        "available_command_s": 9.5,
+        "command_gap_ms": 30,
+        "control_window_s": 20.0,
+        "counts": {
+          "force": 0,
+          "monitor": 0,
+          "selected": 1,
+          "trace": 1,
+          "value": 1
+        },
+        "feasible": true,
+        "guaranteed_completion": false,
+        "margin_s": 9.41,
+        "native_execution_authorized": false,
+        "protocol": "exploratory",
+        "reserve_s": 10.5,
+        "status": "ESTIMATE_WITH_MARGIN",
+        "tcp_command_count": 4,
+        "tcp_minimum_s": 0.09
+      },
+      "counter_probe_count": 0,
+      "gap_s": 0.03,
+      "mode": "SEQUENTIAL_PHASES",
+      "native_s": 95,
+      "outer_s": 112,
+      "readback_s": 1.0,
+      "scenario_duration_s": 2,
+      "udp_drain_reserve_s": 2.0
+    }
+  },
+  {
+    "case": "02",
+    "label": "Root FORCE propagation",
+    "params": {
+      "CONST_VALUE": 100,
+      "DURATION": 20,
+      "FREQ": 100,
+      "M": 2,
+      "N": 2,
+      "P": 2,
+      "SEED": 55
+    },
+    "plan": {
+      "archived_config_sha256": "7df7e15efe54b82d7dbd83136d20a7ddec6ffa2d5dfb3eeb06473ac3a2f74aa6",
+      "duration_minimum_s": 15,
+      "duration_s": 20,
+      "duration_sufficient": true,
+      "force_authorized": false,
+      "force_values": {
+        "R_1": "50",
+        "R_2": "75"
+      },
+      "monitor_period_ms": 100,
+      "native_execution_authorized": false,
+      "operations": {
+        "Counter": "combined",
+        "R_1": "trace_value_monitor_force",
+        "R_2": "trace_value_monitor_force",
+        "S_1": "trace_monitor_value",
+        "S_2": "trace_monitor_value",
+        "S_3": "trace_monitor_value",
+        "S_4": "trace_monitor_value",
+        "State1_Thread1_CycleTime": "combined",
+        "Time": "combined"
+      },
+      "phase_policy": "TRACE_OFF_BEFORE_MONITOR_IF_BOTH;NO_SAME_CYCLE_CLAIM",
+      "plan_sha256": "b231857172bb3882de36ee04877ae1fe310bafb1f8a4c538712121628c6b04b3",
+      "profile": "MINIMAL",
+      "runtime_mapping_verified": false,
+      "scenario": "S05_767703eead37",
+      "schema": "S05-H4-SELECTION-PREVIEW-1",
+      "scientific_validator_unchanged": true,
+      "selected": [
+        {
+          "canonical_candidate": "HelloWorldApp.Data.DDB_0.Counter",
+          "elements": 1,
+          "operation": "combined",
+          "runtime_verified": false,
+          "signal": "Counter",
+          "source": "DDB_0",
+          "type": "uint32"
+        },
+        {
+          "canonical_candidate": "HelloWorldApp.Data.DDB_0.Time",
+          "elements": 1,
+          "operation": "combined",
+          "runtime_verified": false,
+          "signal": "Time",
+          "source": "DDB_0",
+          "type": "uint32"
+        },
+        {
+          "canonical_candidate": "HelloWorldApp.Data.Timings.State1_Thread1_CycleTime",
+          "elements": 1,
+          "operation": "combined",
+          "runtime_verified": false,
+          "signal": "State1_Thread1_CycleTime",
+          "source": "Timings",
+          "type": "uint32"
+        },
+        {
+          "canonical_candidate": "HelloWorldApp.Data.DDB_0.R_1",
+          "elements": 1,
+          "operation": "trace_value_monitor_force",
+          "runtime_verified": false,
+          "signal": "R_1",
+          "source": "DDB_0",
+          "type": "float64"
+        },
+        {
+          "canonical_candidate": "HelloWorldApp.Data.DDB_0.R_2",
+          "elements": 1,
+          "operation": "trace_value_monitor_force",
+          "runtime_verified": false,
+          "signal": "R_2",
+          "source": "DDB_0",
+          "type": "float64"
+        },
+        {
+          "canonical_candidate": "HelloWorldApp.Data.DDB_1.S_1",
+          "elements": 1,
+          "operation": "trace_monitor_value",
+          "runtime_verified": false,
+          "signal": "S_1",
+          "source": "DDB_1",
+          "type": "float64"
+        },
+        {
+          "canonical_candidate": "HelloWorldApp.Data.DDB_1.S_2",
+          "elements": 1,
+          "operation": "trace_monitor_value",
+          "runtime_verified": false,
+          "signal": "S_2",
+          "source": "DDB_1",
+          "type": "float64"
+        },
+        {
+          "canonical_candidate": "HelloWorldApp.Data.DDB_1.S_3",
+          "elements": 1,
+          "operation": "trace_monitor_value",
+          "runtime_verified": false,
+          "signal": "S_3",
+          "source": "DDB_1",
+          "type": "float64"
+        },
+        {
+          "canonical_candidate": "HelloWorldApp.Data.DDB_1.S_4",
+          "elements": 1,
+          "operation": "trace_monitor_value",
+          "runtime_verified": false,
+          "signal": "S_4",
+          "source": "DDB_1",
+          "type": "float64"
+        }
+      ],
+      "udp_float64_verified": false
+    },
+    "scenario_name": "S05_DEBUG_ACTIVE_N2_M2_P2_SEED55_C100_F100_D20_26112026211105",
+    "scope": {
+      "active_s": 20,
+      "budget": {
+        "available_command_s": 7.9,
+        "command_gap_ms": 30,
+        "control_window_s": 20.0,
+        "counts": {
+          "force": 2,
+          "monitor": 6,
+          "selected": 9,
+          "trace": 9,
+          "value": 9
+        },
+        "feasible": true,
+        "guaranteed_completion": false,
+        "margin_s": 6.25,
+        "native_execution_authorized": false,
+        "protocol": "exploratory",
+        "reserve_s": 12.1,
+        "status": "ESTIMATE_WITH_MARGIN",
+        "tcp_command_count": 56,
+        "tcp_minimum_s": 1.65
+      },
+      "counter_probe_count": 8,
+      "gap_s": 0.03,
+      "mode": "SEQUENTIAL_PHASES",
+      "native_s": 95,
+      "outer_s": 112,
+      "readback_s": 0.05,
+      "scenario_duration_s": 20,
+      "udp_drain_reserve_s": 4.0
+    }
+  },
+  {
+    "case": "03",
+    "label": "Mixed operations",
+    "params": {
+      "CONST_VALUE": 222,
+      "DURATION": 20,
+      "FREQ": 22,
+      "M": 5,
+      "N": 5,
+      "P": 5,
+      "SEED": 222
+    },
+    "plan": {
+      "archived_config_sha256": "534aec1a22cfe3e62de24a94abc8981ac6be8d300bd240c29617f50ad01b5999",
+      "duration_minimum_s": 15,
+      "duration_s": 20,
+      "duration_sufficient": true,
+      "force_authorized": false,
+      "force_values": {
+        "S_1": "10",
+        "S_10": "20",
+        "S_2": "10",
+        "S_3": "10",
+        "S_4": "10",
+        "S_5": "10",
+        "S_6": "20",
+        "S_7": "20",
+        "S_8": "20",
+        "S_9": "20"
+      },
+      "monitor_period_ms": 250,
+      "native_execution_authorized": false,
+      "operations": {
+        "Counter": "combined",
+        "R_1": "combined",
+        "R_2": "combined",
+        "R_3": "combined",
+        "R_4": "combined",
+        "R_5": "combined",
+        "S_1": "trace_value_monitor_force",
+        "S_10": "trace_value_monitor_force",
+        "S_11": "monitor_value",
+        "S_12": "monitor_value",
+        "S_13": "monitor_value",
+        "S_14": "monitor_value",
+        "S_15": "monitor_value",
+        "S_16": "monitor_value",
+        "S_17": "monitor_value",
+        "S_18": "monitor_value",
+        "S_19": "monitor_value",
+        "S_2": "trace_value_monitor_force",
+        "S_20": "monitor_value",
+        "S_21": "combined",
+        "S_22": "combined",
+        "S_23": "combined",
+        "S_24": "combined",
+        "S_25": "combined",
+        "S_3": "trace_value_monitor_force",
+        "S_4": "trace_value_monitor_force",
+        "S_5": "trace_value_monitor_force",
+        "S_6": "trace_value_monitor_force",
+        "S_7": "trace_value_monitor_force",
+        "S_8": "trace_value_monitor_force",
+        "S_9": "trace_value_monitor_force",
+        "State1_Thread1_CycleTime": "combined",
+        "Time": "combined"
+      },
+      "phase_policy": "TRACE_OFF_BEFORE_MONITOR_IF_BOTH;NO_SAME_CYCLE_CLAIM",
+      "plan_sha256": "0650135554a05563341d4acecf4b9df55520e9029a39b73d7b5820e4154fea69",
+      "profile": "MINIMAL",
+      "runtime_mapping_verified": false,
+      "scenario": "S05_215d6522377d",
+      "schema": "S05-H4-SELECTION-PREVIEW-1",
+      "scientific_validator_unchanged": true,
+      "selected": [
+        {
+          "canonical_candidate": "HelloWorldApp.Data.DDB_0.Counter",
+          "elements": 1,
+          "operation": "combined",
+          "runtime_verified": false,
+          "signal": "Counter",
+          "source": "DDB_0",
+          "type": "uint32"
+        },
+        {
+          "canonical_candidate": "HelloWorldApp.Data.DDB_0.Time",
+          "elements": 1,
+          "operation": "combined",
+          "runtime_verified": false,
+          "signal": "Time",
+          "source": "DDB_0",
+          "type": "uint32"
+        },
+        {
+          "canonical_candidate": "HelloWorldApp.Data.Timings.State1_Thread1_CycleTime",
+          "elements": 1,
+          "operation": "combined",
+          "runtime_verified": false,
+          "signal": "State1_Thread1_CycleTime",
+          "source": "Timings",
+          "type": "uint32"
+        },
+        {
+          "canonical_candidate": "HelloWorldApp.Data.DDB_0.R_1",
+          "elements": 1,
+          "operation": "combined",
+          "runtime_verified": false,
+          "signal": "R_1",
+          "source": "DDB_0",
+          "type": "float64"
+        },
+        {
+          "canonical_candidate": "HelloWorldApp.Data.DDB_0.R_2",
+          "elements": 1,
+          "operation": "combined",
+          "runtime_verified": false,
+          "signal": "R_2",
+          "source": "DDB_0",
+          "type": "float64"
+        },
+        {
+          "canonical_candidate": "HelloWorldApp.Data.DDB_0.R_3",
+          "elements": 1,
+          "operation": "combined",
+          "runtime_verified": false,
+          "signal": "R_3",
+          "source": "DDB_0",
+          "type": "float64"
+        },
+        {
+          "canonical_candidate": "HelloWorldApp.Data.DDB_0.R_4",
+          "elements": 1,
+          "operation": "combined",
+          "runtime_verified": false,
+          "signal": "R_4",
+          "source": "DDB_0",
+          "type": "float64"
+        },
+        {
+          "canonical_candidate": "HelloWorldApp.Data.DDB_0.R_5",
+          "elements": 1,
+          "operation": "combined",
+          "runtime_verified": false,
+          "signal": "R_5",
+          "source": "DDB_0",
+          "type": "float64"
+        },
+        {
+          "canonical_candidate": "HelloWorldApp.Data.DDB_1.S_1",
+          "elements": 1,
+          "operation": "trace_value_monitor_force",
+          "runtime_verified": false,
+          "signal": "S_1",
+          "source": "DDB_1",
+          "type": "float64"
+        },
+        {
+          "canonical_candidate": "HelloWorldApp.Data.DDB_2.S_2",
+          "elements": 1,
+          "operation": "trace_value_monitor_force",
+          "runtime_verified": false,
+          "signal": "S_2",
+          "source": "DDB_2",
+          "type": "float64"
+        },
+        {
+          "canonical_candidate": "HelloWorldApp.Data.DDB_3.S_3",
+          "elements": 1,
+          "operation": "trace_value_monitor_force",
+          "runtime_verified": false,
+          "signal": "S_3",
+          "source": "DDB_3",
+          "type": "float64"
+        },
+        {
+          "canonical_candidate": "HelloWorldApp.Data.DDB_4.S_4",
+          "elements": 1,
+          "operation": "trace_value_monitor_force",
+          "runtime_verified": false,
+          "signal": "S_4",
+          "source": "DDB_4",
+          "type": "float64"
+        },
+        {
+          "canonical_candidate": "HelloWorldApp.Data.DDB_1.S_5",
+          "elements": 1,
+          "operation": "trace_value_monitor_force",
+          "runtime_verified": false,
+          "signal": "S_5",
+          "source": "DDB_1",
+          "type": "float64"
+        },
+        {
+          "canonical_candidate": "HelloWorldApp.Data.DDB_2.S_6",
+          "elements": 1,
+          "operation": "trace_value_monitor_force",
+          "runtime_verified": false,
+          "signal": "S_6",
+          "source": "DDB_2",
+          "type": "float64"
+        },
+        {
+          "canonical_candidate": "HelloWorldApp.Data.DDB_3.S_7",
+          "elements": 1,
+          "operation": "trace_value_monitor_force",
+          "runtime_verified": false,
+          "signal": "S_7",
+          "source": "DDB_3",
+          "type": "float64"
+        },
+        {
+          "canonical_candidate": "HelloWorldApp.Data.DDB_4.S_8",
+          "elements": 1,
+          "operation": "trace_value_monitor_force",
+          "runtime_verified": false,
+          "signal": "S_8",
+          "source": "DDB_4",
+          "type": "float64"
+        },
+        {
+          "canonical_candidate": "HelloWorldApp.Data.DDB_1.S_9",
+          "elements": 1,
+          "operation": "trace_value_monitor_force",
+          "runtime_verified": false,
+          "signal": "S_9",
+          "source": "DDB_1",
+          "type": "float64"
+        },
+        {
+          "canonical_candidate": "HelloWorldApp.Data.DDB_2.S_10",
+          "elements": 1,
+          "operation": "trace_value_monitor_force",
+          "runtime_verified": false,
+          "signal": "S_10",
+          "source": "DDB_2",
+          "type": "float64"
+        },
+        {
+          "canonical_candidate": "HelloWorldApp.Data.DDB_3.S_11",
+          "elements": 1,
+          "operation": "monitor_value",
+          "runtime_verified": false,
+          "signal": "S_11",
+          "source": "DDB_3",
+          "type": "float64"
+        },
+        {
+          "canonical_candidate": "HelloWorldApp.Data.DDB_4.S_12",
+          "elements": 1,
+          "operation": "monitor_value",
+          "runtime_verified": false,
+          "signal": "S_12",
+          "source": "DDB_4",
+          "type": "float64"
+        },
+        {
+          "canonical_candidate": "HelloWorldApp.Data.DDB_1.S_13",
+          "elements": 1,
+          "operation": "monitor_value",
+          "runtime_verified": false,
+          "signal": "S_13",
+          "source": "DDB_1",
+          "type": "float64"
+        },
+        {
+          "canonical_candidate": "HelloWorldApp.Data.DDB_2.S_14",
+          "elements": 1,
+          "operation": "monitor_value",
+          "runtime_verified": false,
+          "signal": "S_14",
+          "source": "DDB_2",
+          "type": "float64"
+        },
+        {
+          "canonical_candidate": "HelloWorldApp.Data.DDB_3.S_15",
+          "elements": 1,
+          "operation": "monitor_value",
+          "runtime_verified": false,
+          "signal": "S_15",
+          "source": "DDB_3",
+          "type": "float64"
+        },
+        {
+          "canonical_candidate": "HelloWorldApp.Data.DDB_4.S_16",
+          "elements": 1,
+          "operation": "monitor_value",
+          "runtime_verified": false,
+          "signal": "S_16",
+          "source": "DDB_4",
+          "type": "float64"
+        },
+        {
+          "canonical_candidate": "HelloWorldApp.Data.DDB_1.S_17",
+          "elements": 1,
+          "operation": "monitor_value",
+          "runtime_verified": false,
+          "signal": "S_17",
+          "source": "DDB_1",
+          "type": "float64"
+        },
+        {
+          "canonical_candidate": "HelloWorldApp.Data.DDB_2.S_18",
+          "elements": 1,
+          "operation": "monitor_value",
+          "runtime_verified": false,
+          "signal": "S_18",
+          "source": "DDB_2",
+          "type": "float64"
+        },
+        {
+          "canonical_candidate": "HelloWorldApp.Data.DDB_3.S_19",
+          "elements": 1,
+          "operation": "monitor_value",
+          "runtime_verified": false,
+          "signal": "S_19",
+          "source": "DDB_3",
+          "type": "float64"
+        },
+        {
+          "canonical_candidate": "HelloWorldApp.Data.DDB_4.S_20",
+          "elements": 1,
+          "operation": "monitor_value",
+          "runtime_verified": false,
+          "signal": "S_20",
+          "source": "DDB_4",
+          "type": "float64"
+        },
+        {
+          "canonical_candidate": "HelloWorldApp.Data.DDB_1.S_21",
+          "elements": 1,
+          "operation": "combined",
+          "runtime_verified": false,
+          "signal": "S_21",
+          "source": "DDB_1",
+          "type": "float64"
+        },
+        {
+          "canonical_candidate": "HelloWorldApp.Data.DDB_2.S_22",
+          "elements": 1,
+          "operation": "combined",
+          "runtime_verified": false,
+          "signal": "S_22",
+          "source": "DDB_2",
+          "type": "float64"
+        },
+        {
+          "canonical_candidate": "HelloWorldApp.Data.DDB_3.S_23",
+          "elements": 1,
+          "operation": "combined",
+          "runtime_verified": false,
+          "signal": "S_23",
+          "source": "DDB_3",
+          "type": "float64"
+        },
+        {
+          "canonical_candidate": "HelloWorldApp.Data.DDB_4.S_24",
+          "elements": 1,
+          "operation": "combined",
+          "runtime_verified": false,
+          "signal": "S_24",
+          "source": "DDB_4",
+          "type": "float64"
+        },
+        {
+          "canonical_candidate": "HelloWorldApp.Data.DDB_1.S_25",
+          "elements": 1,
+          "operation": "combined",
+          "runtime_verified": false,
+          "signal": "S_25",
+          "source": "DDB_1",
+          "type": "float64"
+        }
+      ],
+      "udp_float64_verified": false
+    },
+    "scenario_name": "S05_DEBUG_ACTIVE_N5_M5_P5_SEED222_C222_F22_D20_26112026211105",
+    "scope": {
+      "active_s": 24,
+      "budget": {
+        "available_command_s": 11.818,
+        "command_gap_ms": 30,
+        "control_window_s": 24.0,
+        "counts": {
+          "force": 10,
+          "monitor": 20,
+          "selected": 33,
+          "trace": 23,
+          "value": 33
+        },
+        "feasible": true,
+        "guaranteed_completion": false,
+        "margin_s": 5.848,
+        "native_execution_authorized": false,
+        "protocol": "exploratory",
+        "reserve_s": 12.181818181818182,
+        "status": "ESTIMATE_WITH_MARGIN",
+        "tcp_command_count": 200,
+        "tcp_minimum_s": 5.97
+      },
+      "counter_probe_count": 40,
+      "gap_s": 0.03,
+      "mode": "SEQUENTIAL_PHASES",
+      "native_s": 99,
+      "outer_s": 116,
+      "readback_s": 0.09090909090909091,
+      "scenario_duration_s": 20,
+      "udp_drain_reserve_s": 4.0
+    }
+  },
+  {
+    "case": "04",
+    "label": "Original 29-FORCE reproduction",
+    "params": {
+      "CONST_VALUE": 222,
+      "DURATION": 20,
+      "FREQ": 120,
+      "M": 6,
+      "N": 6,
+      "P": 6,
+      "SEED": 222
+    },
+    "plan": {
+      "archived_config_sha256": "b9211c2e8e0a5b7863146b5e22c81b850938906d767ae8162a178b12b08b14bf",
+      "duration_minimum_s": 15,
+      "duration_s": 20,
+      "duration_sufficient": true,
+      "force_authorized": false,
+      "force_values": {
+        "S_10": "2",
+        "S_11": "2",
+        "S_12": "2",
+        "S_13": "2",
+        "S_14": "2",
+        "S_15": "2",
+        "S_16": "2",
+        "S_17": "2",
+        "S_18": "2",
+        "S_19": "2",
+        "S_20": "2",
+        "S_21": "2",
+        "S_22": "2",
+        "S_23": "2",
+        "S_24": "2",
+        "S_25": "2",
+        "S_26": "2",
+        "S_27": "2",
+        "S_28": "2",
+        "S_29": "2",
+        "S_30": "2",
+        "S_31": "2",
+        "S_32": "2",
+        "S_33": "2",
+        "S_34": "2",
+        "S_35": "2",
+        "S_7": "222",
+        "S_8": "2",
+        "S_9": "2"
+      },
+      "monitor_period_ms": 250,
+      "native_execution_authorized": false,
+      "operations": {
+        "Counter": "combined",
+        "R_1": "combined",
+        "R_2": "combined",
+        "R_3": "combined",
+        "R_4": "combined",
+        "R_5": "combined",
+        "R_6": "combined",
+        "S_1": "combined",
+        "S_10": "trace_value_monitor_force",
+        "S_11": "trace_value_monitor_force",
+        "S_12": "trace_value_monitor_force",
+        "S_13": "trace_value_monitor_force",
+        "S_14": "trace_value_monitor_force",
+        "S_15": "trace_value_monitor_force",
+        "S_16": "trace_value_monitor_force",
+        "S_17": "trace_value_monitor_force",
+        "S_18": "trace_value_monitor_force",
+        "S_19": "trace_value_monitor_force",
+        "S_2": "combined",
+        "S_20": "trace_value_monitor_force",
+        "S_21": "trace_value_monitor_force",
+        "S_22": "trace_value_monitor_force",
+        "S_23": "trace_value_monitor_force",
+        "S_24": "trace_value_monitor_force",
+        "S_25": "trace_value_monitor_force",
+        "S_26": "trace_value_monitor_force",
+        "S_27": "trace_value_monitor_force",
+        "S_28": "trace_value_monitor_force",
+        "S_29": "trace_value_monitor_force",
+        "S_3": "combined",
+        "S_30": "trace_value_monitor_force",
+        "S_31": "trace_value_monitor_force",
+        "S_32": "trace_value_monitor_force",
+        "S_33": "trace_value_monitor_force",
+        "S_34": "trace_value_monitor_force",
+        "S_35": "trace_value_monitor_force",
+        "S_36": "combined",
+        "S_4": "combined",
+        "S_5": "combined",
+        "S_6": "combined",
+        "S_7": "trace_value_monitor_force",
+        "S_8": "trace_value_monitor_force",
+        "S_9": "trace_value_monitor_force",
+        "State1_Thread1_CycleTime": "combined",
+        "Time": "combined"
+      },
+      "phase_policy": "TRACE_OFF_BEFORE_MONITOR_IF_BOTH;NO_SAME_CYCLE_CLAIM",
+      "plan_sha256": "d5a4c24d644615dfa57876c7f35ac971f593ad5c564927bf831d5e2298b3d5f4",
+      "profile": "MINIMAL",
+      "runtime_mapping_verified": false,
+      "scenario": "S05_996bf5192a13",
+      "schema": "S05-H4-SELECTION-PREVIEW-1",
+      "scientific_validator_unchanged": true,
+      "selected": [
+        {
+          "canonical_candidate": "HelloWorldApp.Data.DDB_0.Counter",
+          "elements": 1,
+          "operation": "combined",
+          "runtime_verified": false,
+          "signal": "Counter",
+          "source": "DDB_0",
+          "type": "uint32"
+        },
+        {
+          "canonical_candidate": "HelloWorldApp.Data.DDB_0.Time",
+          "elements": 1,
+          "operation": "combined",
+          "runtime_verified": false,
+          "signal": "Time",
+          "source": "DDB_0",
+          "type": "uint32"
+        },
+        {
+          "canonical_candidate": "HelloWorldApp.Data.Timings.State1_Thread1_CycleTime",
+          "elements": 1,
+          "operation": "combined",
+          "runtime_verified": false,
+          "signal": "State1_Thread1_CycleTime",
+          "source": "Timings",
+          "type": "uint32"
+        },
+        {
+          "canonical_candidate": "HelloWorldApp.Data.DDB_0.R_1",
+          "elements": 1,
+          "operation": "combined",
+          "runtime_verified": false,
+          "signal": "R_1",
+          "source": "DDB_0",
+          "type": "float64"
+        },
+        {
+          "canonical_candidate": "HelloWorldApp.Data.DDB_0.R_2",
+          "elements": 1,
+          "operation": "combined",
+          "runtime_verified": false,
+          "signal": "R_2",
+          "source": "DDB_0",
+          "type": "float64"
+        },
+        {
+          "canonical_candidate": "HelloWorldApp.Data.DDB_0.R_3",
+          "elements": 1,
+          "operation": "combined",
+          "runtime_verified": false,
+          "signal": "R_3",
+          "source": "DDB_0",
+          "type": "float64"
+        },
+        {
+          "canonical_candidate": "HelloWorldApp.Data.DDB_0.R_4",
+          "elements": 1,
+          "operation": "combined",
+          "runtime_verified": false,
+          "signal": "R_4",
+          "source": "DDB_0",
+          "type": "float64"
+        },
+        {
+          "canonical_candidate": "HelloWorldApp.Data.DDB_0.R_5",
+          "elements": 1,
+          "operation": "combined",
+          "runtime_verified": false,
+          "signal": "R_5",
+          "source": "DDB_0",
+          "type": "float64"
+        },
+        {
+          "canonical_candidate": "HelloWorldApp.Data.DDB_0.R_6",
+          "elements": 1,
+          "operation": "combined",
+          "runtime_verified": false,
+          "signal": "R_6",
+          "source": "DDB_0",
+          "type": "float64"
+        },
+        {
+          "canonical_candidate": "HelloWorldApp.Data.DDB_1.S_1",
+          "elements": 1,
+          "operation": "combined",
+          "runtime_verified": false,
+          "signal": "S_1",
+          "source": "DDB_1",
+          "type": "float64"
+        },
+        {
+          "canonical_candidate": "HelloWorldApp.Data.DDB_2.S_2",
+          "elements": 1,
+          "operation": "combined",
+          "runtime_verified": false,
+          "signal": "S_2",
+          "source": "DDB_2",
+          "type": "float64"
+        },
+        {
+          "canonical_candidate": "HelloWorldApp.Data.DDB_3.S_3",
+          "elements": 1,
+          "operation": "combined",
+          "runtime_verified": false,
+          "signal": "S_3",
+          "source": "DDB_3",
+          "type": "float64"
+        },
+        {
+          "canonical_candidate": "HelloWorldApp.Data.DDB_4.S_4",
+          "elements": 1,
+          "operation": "combined",
+          "runtime_verified": false,
+          "signal": "S_4",
+          "source": "DDB_4",
+          "type": "float64"
+        },
+        {
+          "canonical_candidate": "HelloWorldApp.Data.DDB_5.S_5",
+          "elements": 1,
+          "operation": "combined",
+          "runtime_verified": false,
+          "signal": "S_5",
+          "source": "DDB_5",
+          "type": "float64"
+        },
+        {
+          "canonical_candidate": "HelloWorldApp.Data.DDB_1.S_6",
+          "elements": 1,
+          "operation": "combined",
+          "runtime_verified": false,
+          "signal": "S_6",
+          "source": "DDB_1",
+          "type": "float64"
+        },
+        {
+          "canonical_candidate": "HelloWorldApp.Data.DDB_2.S_7",
+          "elements": 1,
+          "operation": "trace_value_monitor_force",
+          "runtime_verified": false,
+          "signal": "S_7",
+          "source": "DDB_2",
+          "type": "float64"
+        },
+        {
+          "canonical_candidate": "HelloWorldApp.Data.DDB_3.S_8",
+          "elements": 1,
+          "operation": "trace_value_monitor_force",
+          "runtime_verified": false,
+          "signal": "S_8",
+          "source": "DDB_3",
+          "type": "float64"
+        },
+        {
+          "canonical_candidate": "HelloWorldApp.Data.DDB_4.S_9",
+          "elements": 1,
+          "operation": "trace_value_monitor_force",
+          "runtime_verified": false,
+          "signal": "S_9",
+          "source": "DDB_4",
+          "type": "float64"
+        },
+        {
+          "canonical_candidate": "HelloWorldApp.Data.DDB_5.S_10",
+          "elements": 1,
+          "operation": "trace_value_monitor_force",
+          "runtime_verified": false,
+          "signal": "S_10",
+          "source": "DDB_5",
+          "type": "float64"
+        },
+        {
+          "canonical_candidate": "HelloWorldApp.Data.DDB_1.S_11",
+          "elements": 1,
+          "operation": "trace_value_monitor_force",
+          "runtime_verified": false,
+          "signal": "S_11",
+          "source": "DDB_1",
+          "type": "float64"
+        },
+        {
+          "canonical_candidate": "HelloWorldApp.Data.DDB_2.S_12",
+          "elements": 1,
+          "operation": "trace_value_monitor_force",
+          "runtime_verified": false,
+          "signal": "S_12",
+          "source": "DDB_2",
+          "type": "float64"
+        },
+        {
+          "canonical_candidate": "HelloWorldApp.Data.DDB_3.S_13",
+          "elements": 1,
+          "operation": "trace_value_monitor_force",
+          "runtime_verified": false,
+          "signal": "S_13",
+          "source": "DDB_3",
+          "type": "float64"
+        },
+        {
+          "canonical_candidate": "HelloWorldApp.Data.DDB_4.S_14",
+          "elements": 1,
+          "operation": "trace_value_monitor_force",
+          "runtime_verified": false,
+          "signal": "S_14",
+          "source": "DDB_4",
+          "type": "float64"
+        },
+        {
+          "canonical_candidate": "HelloWorldApp.Data.DDB_5.S_15",
+          "elements": 1,
+          "operation": "trace_value_monitor_force",
+          "runtime_verified": false,
+          "signal": "S_15",
+          "source": "DDB_5",
+          "type": "float64"
+        },
+        {
+          "canonical_candidate": "HelloWorldApp.Data.DDB_1.S_16",
+          "elements": 1,
+          "operation": "trace_value_monitor_force",
+          "runtime_verified": false,
+          "signal": "S_16",
+          "source": "DDB_1",
+          "type": "float64"
+        },
+        {
+          "canonical_candidate": "HelloWorldApp.Data.DDB_2.S_17",
+          "elements": 1,
+          "operation": "trace_value_monitor_force",
+          "runtime_verified": false,
+          "signal": "S_17",
+          "source": "DDB_2",
+          "type": "float64"
+        },
+        {
+          "canonical_candidate": "HelloWorldApp.Data.DDB_3.S_18",
+          "elements": 1,
+          "operation": "trace_value_monitor_force",
+          "runtime_verified": false,
+          "signal": "S_18",
+          "source": "DDB_3",
+          "type": "float64"
+        },
+        {
+          "canonical_candidate": "HelloWorldApp.Data.DDB_4.S_19",
+          "elements": 1,
+          "operation": "trace_value_monitor_force",
+          "runtime_verified": false,
+          "signal": "S_19",
+          "source": "DDB_4",
+          "type": "float64"
+        },
+        {
+          "canonical_candidate": "HelloWorldApp.Data.DDB_5.S_20",
+          "elements": 1,
+          "operation": "trace_value_monitor_force",
+          "runtime_verified": false,
+          "signal": "S_20",
+          "source": "DDB_5",
+          "type": "float64"
+        },
+        {
+          "canonical_candidate": "HelloWorldApp.Data.DDB_1.S_21",
+          "elements": 1,
+          "operation": "trace_value_monitor_force",
+          "runtime_verified": false,
+          "signal": "S_21",
+          "source": "DDB_1",
+          "type": "float64"
+        },
+        {
+          "canonical_candidate": "HelloWorldApp.Data.DDB_2.S_22",
+          "elements": 1,
+          "operation": "trace_value_monitor_force",
+          "runtime_verified": false,
+          "signal": "S_22",
+          "source": "DDB_2",
+          "type": "float64"
+        },
+        {
+          "canonical_candidate": "HelloWorldApp.Data.DDB_3.S_23",
+          "elements": 1,
+          "operation": "trace_value_monitor_force",
+          "runtime_verified": false,
+          "signal": "S_23",
+          "source": "DDB_3",
+          "type": "float64"
+        },
+        {
+          "canonical_candidate": "HelloWorldApp.Data.DDB_4.S_24",
+          "elements": 1,
+          "operation": "trace_value_monitor_force",
+          "runtime_verified": false,
+          "signal": "S_24",
+          "source": "DDB_4",
+          "type": "float64"
+        },
+        {
+          "canonical_candidate": "HelloWorldApp.Data.DDB_5.S_25",
+          "elements": 1,
+          "operation": "trace_value_monitor_force",
+          "runtime_verified": false,
+          "signal": "S_25",
+          "source": "DDB_5",
+          "type": "float64"
+        },
+        {
+          "canonical_candidate": "HelloWorldApp.Data.DDB_1.S_26",
+          "elements": 1,
+          "operation": "trace_value_monitor_force",
+          "runtime_verified": false,
+          "signal": "S_26",
+          "source": "DDB_1",
+          "type": "float64"
+        },
+        {
+          "canonical_candidate": "HelloWorldApp.Data.DDB_2.S_27",
+          "elements": 1,
+          "operation": "trace_value_monitor_force",
+          "runtime_verified": false,
+          "signal": "S_27",
+          "source": "DDB_2",
+          "type": "float64"
+        },
+        {
+          "canonical_candidate": "HelloWorldApp.Data.DDB_3.S_28",
+          "elements": 1,
+          "operation": "trace_value_monitor_force",
+          "runtime_verified": false,
+          "signal": "S_28",
+          "source": "DDB_3",
+          "type": "float64"
+        },
+        {
+          "canonical_candidate": "HelloWorldApp.Data.DDB_4.S_29",
+          "elements": 1,
+          "operation": "trace_value_monitor_force",
+          "runtime_verified": false,
+          "signal": "S_29",
+          "source": "DDB_4",
+          "type": "float64"
+        },
+        {
+          "canonical_candidate": "HelloWorldApp.Data.DDB_5.S_30",
+          "elements": 1,
+          "operation": "trace_value_monitor_force",
+          "runtime_verified": false,
+          "signal": "S_30",
+          "source": "DDB_5",
+          "type": "float64"
+        },
+        {
+          "canonical_candidate": "HelloWorldApp.Data.DDB_1.S_31",
+          "elements": 1,
+          "operation": "trace_value_monitor_force",
+          "runtime_verified": false,
+          "signal": "S_31",
+          "source": "DDB_1",
+          "type": "float64"
+        },
+        {
+          "canonical_candidate": "HelloWorldApp.Data.DDB_2.S_32",
+          "elements": 1,
+          "operation": "trace_value_monitor_force",
+          "runtime_verified": false,
+          "signal": "S_32",
+          "source": "DDB_2",
+          "type": "float64"
+        },
+        {
+          "canonical_candidate": "HelloWorldApp.Data.DDB_3.S_33",
+          "elements": 1,
+          "operation": "trace_value_monitor_force",
+          "runtime_verified": false,
+          "signal": "S_33",
+          "source": "DDB_3",
+          "type": "float64"
+        },
+        {
+          "canonical_candidate": "HelloWorldApp.Data.DDB_4.S_34",
+          "elements": 1,
+          "operation": "trace_value_monitor_force",
+          "runtime_verified": false,
+          "signal": "S_34",
+          "source": "DDB_4",
+          "type": "float64"
+        },
+        {
+          "canonical_candidate": "HelloWorldApp.Data.DDB_5.S_35",
+          "elements": 1,
+          "operation": "trace_value_monitor_force",
+          "runtime_verified": false,
+          "signal": "S_35",
+          "source": "DDB_5",
+          "type": "float64"
+        },
+        {
+          "canonical_candidate": "HelloWorldApp.Data.DDB_1.S_36",
+          "elements": 1,
+          "operation": "combined",
+          "runtime_verified": false,
+          "signal": "S_36",
+          "source": "DDB_1",
+          "type": "float64"
+        }
+      ],
+      "udp_float64_verified": false
+    },
+    "scenario_name": "S05_DEBUG_ACTIVE_N6_M6_P6_SEED222_C222_F120_D20_26112026211105",
+    "scope": {
+      "active_s": 30,
+      "budget": {
+        "available_command_s": 17.9,
+        "command_gap_ms": 30,
+        "control_window_s": 30.0,
+        "counts": {
+          "force": 29,
+          "monitor": 29,
+          "selected": 45,
+          "trace": 45,
+          "value": 45
+        },
+        "feasible": true,
+        "guaranteed_completion": false,
+        "margin_s": 5.15,
+        "native_execution_authorized": false,
+        "protocol": "exploratory",
+        "reserve_s": 12.1,
+        "status": "ESTIMATE_WITH_MARGIN",
+        "tcp_command_count": 426,
+        "tcp_minimum_s": 12.75
+      },
+      "counter_probe_count": 116,
+      "gap_s": 0.03,
+      "mode": "SEQUENTIAL_PHASES",
+      "native_s": 105,
+      "outer_s": 122,
+      "readback_s": 0.05,
+      "scenario_duration_s": 20,
+      "udp_drain_reserve_s": 4.0
+    }
+  },
+  {
+    "case": "05",
+    "label": "37-FORCE repeatability",
+    "params": {
+      "CONST_VALUE": 222,
+      "DURATION": 20,
+      "FREQ": 120,
+      "M": 6,
+      "N": 6,
+      "P": 6,
+      "SEED": 222
+    },
+    "plan": {
+      "archived_config_sha256": "b9211c2e8e0a5b7863146b5e22c81b850938906d767ae8162a178b12b08b14bf",
+      "duration_minimum_s": 15,
+      "duration_s": 20,
+      "duration_sufficient": true,
+      "force_authorized": false,
+      "force_values": {
+        "R_1": "2",
+        "R_2": "2",
+        "R_3": "2",
+        "R_4": "2",
+        "R_5": "2",
+        "R_6": "2",
+        "S_1": "2",
+        "S_10": "2",
+        "S_12": "2",
+        "S_14": "2",
+        "S_16": "2",
+        "S_17": "2",
+        "S_19": "2",
+        "S_2": "2",
+        "S_20": "2",
+        "S_21": "2",
+        "S_22": "22",
+        "S_23": "2",
+        "S_24": "22",
+        "S_25": "2",
+        "S_26": "2",
+        "S_27": "2",
+        "S_28": "2",
+        "S_29": "2",
+        "S_3": "2",
+        "S_30": "2",
+        "S_31": "2",
+        "S_32": "2",
+        "S_33": "2",
+        "S_34": "2",
+        "S_35": "2",
+        "S_36": "2",
+        "S_4": "2",
+        "S_5": "2",
+        "S_6": "2",
+        "S_8": "2",
+        "S_9": "2"
+      },
+      "monitor_period_ms": 250,
+      "native_execution_authorized": false,
+      "operations": {
+        "Counter": "combined",
+        "R_1": "trace_value_monitor_force",
+        "R_2": "trace_value_monitor_force",
+        "R_3": "trace_value_monitor_force",
+        "R_4": "trace_value_monitor_force",
+        "R_5": "trace_value_monitor_force",
+        "R_6": "trace_value_monitor_force",
+        "S_1": "trace_value_monitor_force",
+        "S_10": "trace_value_monitor_force",
+        "S_11": "combined",
+        "S_12": "trace_value_monitor_force",
+        "S_13": "combined",
+        "S_14": "trace_value_monitor_force",
+        "S_15": "combined",
+        "S_16": "trace_value_monitor_force",
+        "S_17": "trace_value_monitor_force",
+        "S_18": "combined",
+        "S_19": "trace_value_monitor_force",
+        "S_2": "trace_value_monitor_force",
+        "S_20": "trace_value_monitor_force",
+        "S_21": "trace_value_monitor_force",
+        "S_22": "trace_value_monitor_force",
+        "S_23": "trace_value_monitor_force",
+        "S_24": "trace_value_monitor_force",
+        "S_25": "trace_value_monitor_force",
+        "S_26": "trace_value_monitor_force",
+        "S_27": "trace_value_monitor_force",
+        "S_28": "trace_value_monitor_force",
+        "S_29": "trace_value_monitor_force",
+        "S_3": "trace_value_monitor_force",
+        "S_30": "trace_value_monitor_force",
+        "S_31": "trace_value_monitor_force",
+        "S_32": "trace_value_monitor_force",
+        "S_33": "trace_value_monitor_force",
+        "S_34": "trace_value_monitor_force",
+        "S_35": "trace_value_monitor_force",
+        "S_36": "trace_value_monitor_force",
+        "S_4": "trace_value_monitor_force",
+        "S_5": "trace_value_monitor_force",
+        "S_6": "trace_value_monitor_force",
+        "S_7": "combined",
+        "S_8": "trace_value_monitor_force",
+        "S_9": "trace_value_monitor_force",
+        "State1_Thread1_CycleTime": "combined",
+        "Time": "combined"
+      },
+      "phase_policy": "TRACE_OFF_BEFORE_MONITOR_IF_BOTH;NO_SAME_CYCLE_CLAIM",
+      "plan_sha256": "e9b9ce27eda068509f2687c71b70c89be5052ea8ea2bb08af232ebeadff3aa0f",
+      "profile": "MINIMAL",
+      "runtime_mapping_verified": false,
+      "scenario": "S05_996bf5192a13",
+      "schema": "S05-H4-SELECTION-PREVIEW-1",
+      "scientific_validator_unchanged": true,
+      "selected": [
+        {
+          "canonical_candidate": "HelloWorldApp.Data.DDB_0.Counter",
+          "elements": 1,
+          "operation": "combined",
+          "runtime_verified": false,
+          "signal": "Counter",
+          "source": "DDB_0",
+          "type": "uint32"
+        },
+        {
+          "canonical_candidate": "HelloWorldApp.Data.DDB_0.Time",
+          "elements": 1,
+          "operation": "combined",
+          "runtime_verified": false,
+          "signal": "Time",
+          "source": "DDB_0",
+          "type": "uint32"
+        },
+        {
+          "canonical_candidate": "HelloWorldApp.Data.Timings.State1_Thread1_CycleTime",
+          "elements": 1,
+          "operation": "combined",
+          "runtime_verified": false,
+          "signal": "State1_Thread1_CycleTime",
+          "source": "Timings",
+          "type": "uint32"
+        },
+        {
+          "canonical_candidate": "HelloWorldApp.Data.DDB_0.R_1",
+          "elements": 1,
+          "operation": "trace_value_monitor_force",
+          "runtime_verified": false,
+          "signal": "R_1",
+          "source": "DDB_0",
+          "type": "float64"
+        },
+        {
+          "canonical_candidate": "HelloWorldApp.Data.DDB_0.R_2",
+          "elements": 1,
+          "operation": "trace_value_monitor_force",
+          "runtime_verified": false,
+          "signal": "R_2",
+          "source": "DDB_0",
+          "type": "float64"
+        },
+        {
+          "canonical_candidate": "HelloWorldApp.Data.DDB_0.R_3",
+          "elements": 1,
+          "operation": "trace_value_monitor_force",
+          "runtime_verified": false,
+          "signal": "R_3",
+          "source": "DDB_0",
+          "type": "float64"
+        },
+        {
+          "canonical_candidate": "HelloWorldApp.Data.DDB_0.R_4",
+          "elements": 1,
+          "operation": "trace_value_monitor_force",
+          "runtime_verified": false,
+          "signal": "R_4",
+          "source": "DDB_0",
+          "type": "float64"
+        },
+        {
+          "canonical_candidate": "HelloWorldApp.Data.DDB_0.R_5",
+          "elements": 1,
+          "operation": "trace_value_monitor_force",
+          "runtime_verified": false,
+          "signal": "R_5",
+          "source": "DDB_0",
+          "type": "float64"
+        },
+        {
+          "canonical_candidate": "HelloWorldApp.Data.DDB_0.R_6",
+          "elements": 1,
+          "operation": "trace_value_monitor_force",
+          "runtime_verified": false,
+          "signal": "R_6",
+          "source": "DDB_0",
+          "type": "float64"
+        },
+        {
+          "canonical_candidate": "HelloWorldApp.Data.DDB_1.S_1",
+          "elements": 1,
+          "operation": "trace_value_monitor_force",
+          "runtime_verified": false,
+          "signal": "S_1",
+          "source": "DDB_1",
+          "type": "float64"
+        },
+        {
+          "canonical_candidate": "HelloWorldApp.Data.DDB_2.S_2",
+          "elements": 1,
+          "operation": "trace_value_monitor_force",
+          "runtime_verified": false,
+          "signal": "S_2",
+          "source": "DDB_2",
+          "type": "float64"
+        },
+        {
+          "canonical_candidate": "HelloWorldApp.Data.DDB_3.S_3",
+          "elements": 1,
+          "operation": "trace_value_monitor_force",
+          "runtime_verified": false,
+          "signal": "S_3",
+          "source": "DDB_3",
+          "type": "float64"
+        },
+        {
+          "canonical_candidate": "HelloWorldApp.Data.DDB_4.S_4",
+          "elements": 1,
+          "operation": "trace_value_monitor_force",
+          "runtime_verified": false,
+          "signal": "S_4",
+          "source": "DDB_4",
+          "type": "float64"
+        },
+        {
+          "canonical_candidate": "HelloWorldApp.Data.DDB_5.S_5",
+          "elements": 1,
+          "operation": "trace_value_monitor_force",
+          "runtime_verified": false,
+          "signal": "S_5",
+          "source": "DDB_5",
+          "type": "float64"
+        },
+        {
+          "canonical_candidate": "HelloWorldApp.Data.DDB_1.S_6",
+          "elements": 1,
+          "operation": "trace_value_monitor_force",
+          "runtime_verified": false,
+          "signal": "S_6",
+          "source": "DDB_1",
+          "type": "float64"
+        },
+        {
+          "canonical_candidate": "HelloWorldApp.Data.DDB_2.S_7",
+          "elements": 1,
+          "operation": "combined",
+          "runtime_verified": false,
+          "signal": "S_7",
+          "source": "DDB_2",
+          "type": "float64"
+        },
+        {
+          "canonical_candidate": "HelloWorldApp.Data.DDB_3.S_8",
+          "elements": 1,
+          "operation": "trace_value_monitor_force",
+          "runtime_verified": false,
+          "signal": "S_8",
+          "source": "DDB_3",
+          "type": "float64"
+        },
+        {
+          "canonical_candidate": "HelloWorldApp.Data.DDB_4.S_9",
+          "elements": 1,
+          "operation": "trace_value_monitor_force",
+          "runtime_verified": false,
+          "signal": "S_9",
+          "source": "DDB_4",
+          "type": "float64"
+        },
+        {
+          "canonical_candidate": "HelloWorldApp.Data.DDB_5.S_10",
+          "elements": 1,
+          "operation": "trace_value_monitor_force",
+          "runtime_verified": false,
+          "signal": "S_10",
+          "source": "DDB_5",
+          "type": "float64"
+        },
+        {
+          "canonical_candidate": "HelloWorldApp.Data.DDB_1.S_11",
+          "elements": 1,
+          "operation": "combined",
+          "runtime_verified": false,
+          "signal": "S_11",
+          "source": "DDB_1",
+          "type": "float64"
+        },
+        {
+          "canonical_candidate": "HelloWorldApp.Data.DDB_2.S_12",
+          "elements": 1,
+          "operation": "trace_value_monitor_force",
+          "runtime_verified": false,
+          "signal": "S_12",
+          "source": "DDB_2",
+          "type": "float64"
+        },
+        {
+          "canonical_candidate": "HelloWorldApp.Data.DDB_3.S_13",
+          "elements": 1,
+          "operation": "combined",
+          "runtime_verified": false,
+          "signal": "S_13",
+          "source": "DDB_3",
+          "type": "float64"
+        },
+        {
+          "canonical_candidate": "HelloWorldApp.Data.DDB_4.S_14",
+          "elements": 1,
+          "operation": "trace_value_monitor_force",
+          "runtime_verified": false,
+          "signal": "S_14",
+          "source": "DDB_4",
+          "type": "float64"
+        },
+        {
+          "canonical_candidate": "HelloWorldApp.Data.DDB_5.S_15",
+          "elements": 1,
+          "operation": "combined",
+          "runtime_verified": false,
+          "signal": "S_15",
+          "source": "DDB_5",
+          "type": "float64"
+        },
+        {
+          "canonical_candidate": "HelloWorldApp.Data.DDB_1.S_16",
+          "elements": 1,
+          "operation": "trace_value_monitor_force",
+          "runtime_verified": false,
+          "signal": "S_16",
+          "source": "DDB_1",
+          "type": "float64"
+        },
+        {
+          "canonical_candidate": "HelloWorldApp.Data.DDB_2.S_17",
+          "elements": 1,
+          "operation": "trace_value_monitor_force",
+          "runtime_verified": false,
+          "signal": "S_17",
+          "source": "DDB_2",
+          "type": "float64"
+        },
+        {
+          "canonical_candidate": "HelloWorldApp.Data.DDB_3.S_18",
+          "elements": 1,
+          "operation": "combined",
+          "runtime_verified": false,
+          "signal": "S_18",
+          "source": "DDB_3",
+          "type": "float64"
+        },
+        {
+          "canonical_candidate": "HelloWorldApp.Data.DDB_4.S_19",
+          "elements": 1,
+          "operation": "trace_value_monitor_force",
+          "runtime_verified": false,
+          "signal": "S_19",
+          "source": "DDB_4",
+          "type": "float64"
+        },
+        {
+          "canonical_candidate": "HelloWorldApp.Data.DDB_5.S_20",
+          "elements": 1,
+          "operation": "trace_value_monitor_force",
+          "runtime_verified": false,
+          "signal": "S_20",
+          "source": "DDB_5",
+          "type": "float64"
+        },
+        {
+          "canonical_candidate": "HelloWorldApp.Data.DDB_1.S_21",
+          "elements": 1,
+          "operation": "trace_value_monitor_force",
+          "runtime_verified": false,
+          "signal": "S_21",
+          "source": "DDB_1",
+          "type": "float64"
+        },
+        {
+          "canonical_candidate": "HelloWorldApp.Data.DDB_2.S_22",
+          "elements": 1,
+          "operation": "trace_value_monitor_force",
+          "runtime_verified": false,
+          "signal": "S_22",
+          "source": "DDB_2",
+          "type": "float64"
+        },
+        {
+          "canonical_candidate": "HelloWorldApp.Data.DDB_3.S_23",
+          "elements": 1,
+          "operation": "trace_value_monitor_force",
+          "runtime_verified": false,
+          "signal": "S_23",
+          "source": "DDB_3",
+          "type": "float64"
+        },
+        {
+          "canonical_candidate": "HelloWorldApp.Data.DDB_4.S_24",
+          "elements": 1,
+          "operation": "trace_value_monitor_force",
+          "runtime_verified": false,
+          "signal": "S_24",
+          "source": "DDB_4",
+          "type": "float64"
+        },
+        {
+          "canonical_candidate": "HelloWorldApp.Data.DDB_5.S_25",
+          "elements": 1,
+          "operation": "trace_value_monitor_force",
+          "runtime_verified": false,
+          "signal": "S_25",
+          "source": "DDB_5",
+          "type": "float64"
+        },
+        {
+          "canonical_candidate": "HelloWorldApp.Data.DDB_1.S_26",
+          "elements": 1,
+          "operation": "trace_value_monitor_force",
+          "runtime_verified": false,
+          "signal": "S_26",
+          "source": "DDB_1",
+          "type": "float64"
+        },
+        {
+          "canonical_candidate": "HelloWorldApp.Data.DDB_2.S_27",
+          "elements": 1,
+          "operation": "trace_value_monitor_force",
+          "runtime_verified": false,
+          "signal": "S_27",
+          "source": "DDB_2",
+          "type": "float64"
+        },
+        {
+          "canonical_candidate": "HelloWorldApp.Data.DDB_3.S_28",
+          "elements": 1,
+          "operation": "trace_value_monitor_force",
+          "runtime_verified": false,
+          "signal": "S_28",
+          "source": "DDB_3",
+          "type": "float64"
+        },
+        {
+          "canonical_candidate": "HelloWorldApp.Data.DDB_4.S_29",
+          "elements": 1,
+          "operation": "trace_value_monitor_force",
+          "runtime_verified": false,
+          "signal": "S_29",
+          "source": "DDB_4",
+          "type": "float64"
+        },
+        {
+          "canonical_candidate": "HelloWorldApp.Data.DDB_5.S_30",
+          "elements": 1,
+          "operation": "trace_value_monitor_force",
+          "runtime_verified": false,
+          "signal": "S_30",
+          "source": "DDB_5",
+          "type": "float64"
+        },
+        {
+          "canonical_candidate": "HelloWorldApp.Data.DDB_1.S_31",
+          "elements": 1,
+          "operation": "trace_value_monitor_force",
+          "runtime_verified": false,
+          "signal": "S_31",
+          "source": "DDB_1",
+          "type": "float64"
+        },
+        {
+          "canonical_candidate": "HelloWorldApp.Data.DDB_2.S_32",
+          "elements": 1,
+          "operation": "trace_value_monitor_force",
+          "runtime_verified": false,
+          "signal": "S_32",
+          "source": "DDB_2",
+          "type": "float64"
+        },
+        {
+          "canonical_candidate": "HelloWorldApp.Data.DDB_3.S_33",
+          "elements": 1,
+          "operation": "trace_value_monitor_force",
+          "runtime_verified": false,
+          "signal": "S_33",
+          "source": "DDB_3",
+          "type": "float64"
+        },
+        {
+          "canonical_candidate": "HelloWorldApp.Data.DDB_4.S_34",
+          "elements": 1,
+          "operation": "trace_value_monitor_force",
+          "runtime_verified": false,
+          "signal": "S_34",
+          "source": "DDB_4",
+          "type": "float64"
+        },
+        {
+          "canonical_candidate": "HelloWorldApp.Data.DDB_5.S_35",
+          "elements": 1,
+          "operation": "trace_value_monitor_force",
+          "runtime_verified": false,
+          "signal": "S_35",
+          "source": "DDB_5",
+          "type": "float64"
+        },
+        {
+          "canonical_candidate": "HelloWorldApp.Data.DDB_1.S_36",
+          "elements": 1,
+          "operation": "trace_value_monitor_force",
+          "runtime_verified": false,
+          "signal": "S_36",
+          "source": "DDB_1",
+          "type": "float64"
+        }
+      ],
+      "udp_float64_verified": false
+    },
+    "scenario_name": "S05_DEBUG_ACTIVE_N6_M6_P6_SEED222_C222_F120_D20_26112026211105",
+    "scope": {
+      "active_s": 33,
+      "budget": {
+        "available_command_s": 20.9,
+        "command_gap_ms": 30,
+        "control_window_s": 33.0,
+        "counts": {
+          "force": 37,
+          "monitor": 37,
+          "selected": 45,
+          "trace": 45,
+          "value": 45
+        },
+        "feasible": true,
+        "guaranteed_completion": false,
+        "margin_s": 5.75,
+        "native_execution_authorized": false,
+        "protocol": "exploratory",
+        "reserve_s": 12.1,
+        "status": "ESTIMATE_WITH_MARGIN",
+        "tcp_command_count": 506,
+        "tcp_minimum_s": 15.15
+      },
+      "counter_probe_count": 148,
+      "gap_s": 0.03,
+      "mode": "SEQUENTIAL_PHASES",
+      "native_s": 108,
+      "outer_s": 125,
+      "readback_s": 0.05,
+      "scenario_duration_s": 20,
+      "udp_drain_reserve_s": 4.0
+    }
+  },
+  {
+    "case": "06",
+    "label": "Large disjoint simultaneous",
+    "params": {
+      "CONST_VALUE": 222,
+      "DURATION": 20,
+      "FREQ": 77,
+      "M": 20,
+      "N": 20,
+      "P": 8,
+      "SEED": 222
+    },
+    "plan": {
+      "archived_config_sha256": "5c9661667990bfb9620dfb8714119b9bd8773da859a99f733cae855654e9926e",
+      "duration_minimum_s": 15,
+      "duration_s": 20,
+      "duration_sufficient": true,
+      "force_authorized": false,
+      "force_values": {
+        "S_1": "2",
+        "S_10": "2",
+        "S_11": "2",
+        "S_12": "2",
+        "S_13": "2",
+        "S_14": "2",
+        "S_15": "2",
+        "S_16": "22",
+        "S_17": "22",
+        "S_18": "22",
+        "S_19": "22",
+        "S_2": "2",
+        "S_20": "22",
+        "S_21": "22",
+        "S_22": "22",
+        "S_23": "22",
+        "S_24": "22",
+        "S_25": "22",
+        "S_26": "22",
+        "S_27": "22",
+        "S_28": "22",
+        "S_29": "22",
+        "S_3": "2",
+        "S_30": "22",
+        "S_4": "2",
+        "S_5": "2",
+        "S_6": "2",
+        "S_7": "2",
+        "S_8": "2",
+        "S_9": "2"
+      },
+      "monitor_period_ms": 500,
+      "native_execution_authorized": false,
+      "operations": {
+        "Counter": "combined",
+        "S_1": "value_monitor_force",
+        "S_10": "value_monitor_force",
+        "S_11": "value_monitor_force",
+        "S_12": "value_monitor_force",
+        "S_13": "value_monitor_force",
+        "S_14": "value_monitor_force",
+        "S_15": "value_monitor_force",
+        "S_16": "value_monitor_force",
+        "S_17": "value_monitor_force",
+        "S_18": "value_monitor_force",
+        "S_19": "value_monitor_force",
+        "S_2": "value_monitor_force",
+        "S_20": "value_monitor_force",
+        "S_21": "value_monitor_force",
+        "S_22": "value_monitor_force",
+        "S_23": "value_monitor_force",
+        "S_24": "value_monitor_force",
+        "S_25": "value_monitor_force",
+        "S_26": "value_monitor_force",
+        "S_27": "value_monitor_force",
+        "S_28": "value_monitor_force",
+        "S_29": "value_monitor_force",
+        "S_3": "value_monitor_force",
+        "S_30": "value_monitor_force",
+        "S_31": "combined",
+        "S_32": "combined",
+        "S_33": "combined",
+        "S_34": "combined",
+        "S_35": "combined",
+        "S_36": "combined",
+        "S_37": "combined",
+        "S_38": "combined",
+        "S_39": "combined",
+        "S_4": "value_monitor_force",
+        "S_40": "combined",
+        "S_41": "combined",
+        "S_42": "combined",
+        "S_43": "combined",
+        "S_44": "combined",
+        "S_45": "combined",
+        "S_46": "combined",
+        "S_47": "combined",
+        "S_48": "combined",
+        "S_49": "combined",
+        "S_5": "value_monitor_force",
+        "S_50": "combined",
+        "S_51": "combined",
+        "S_52": "combined",
+        "S_53": "combined",
+        "S_54": "combined",
+        "S_55": "combined",
+        "S_56": "combined",
+        "S_57": "combined",
+        "S_58": "combined",
+        "S_59": "combined",
+        "S_6": "value_monitor_force",
+        "S_60": "combined",
+        "S_7": "value_monitor_force",
+        "S_8": "value_monitor_force",
+        "S_9": "value_monitor_force",
+        "State1_Thread1_CycleTime": "combined",
+        "Time": "combined"
+      },
+      "phase_policy": "TRACE_OFF_BEFORE_MONITOR_IF_BOTH;NO_SAME_CYCLE_CLAIM",
+      "plan_sha256": "b9d648a5694fb227d365fb6df6d167f56854ec6f969b53c385459130de80c273",
+      "profile": "MINIMAL",
+      "runtime_mapping_verified": false,
+      "scenario": "S05_b1bc793274e3",
+      "schema": "S05-H4-SELECTION-PREVIEW-1",
+      "scientific_validator_unchanged": true,
+      "selected": [
+        {
+          "canonical_candidate": "HelloWorldApp.Data.DDB_0.Counter",
+          "elements": 1,
+          "operation": "combined",
+          "runtime_verified": false,
+          "signal": "Counter",
+          "source": "DDB_0",
+          "type": "uint32"
+        },
+        {
+          "canonical_candidate": "HelloWorldApp.Data.DDB_0.Time",
+          "elements": 1,
+          "operation": "combined",
+          "runtime_verified": false,
+          "signal": "Time",
+          "source": "DDB_0",
+          "type": "uint32"
+        },
+        {
+          "canonical_candidate": "HelloWorldApp.Data.Timings.State1_Thread1_CycleTime",
+          "elements": 1,
+          "operation": "combined",
+          "runtime_verified": false,
+          "signal": "State1_Thread1_CycleTime",
+          "source": "Timings",
+          "type": "uint32"
+        },
+        {
+          "canonical_candidate": "HelloWorldApp.Data.DDB_1.S_1",
+          "elements": 1,
+          "operation": "value_monitor_force",
+          "runtime_verified": false,
+          "signal": "S_1",
+          "source": "DDB_1",
+          "type": "float64"
+        },
+        {
+          "canonical_candidate": "HelloWorldApp.Data.DDB_2.S_2",
+          "elements": 1,
+          "operation": "value_monitor_force",
+          "runtime_verified": false,
+          "signal": "S_2",
+          "source": "DDB_2",
+          "type": "float64"
+        },
+        {
+          "canonical_candidate": "HelloWorldApp.Data.DDB_3.S_3",
+          "elements": 1,
+          "operation": "value_monitor_force",
+          "runtime_verified": false,
+          "signal": "S_3",
+          "source": "DDB_3",
+          "type": "float64"
+        },
+        {
+          "canonical_candidate": "HelloWorldApp.Data.DDB_4.S_4",
+          "elements": 1,
+          "operation": "value_monitor_force",
+          "runtime_verified": false,
+          "signal": "S_4",
+          "source": "DDB_4",
+          "type": "float64"
+        },
+        {
+          "canonical_candidate": "HelloWorldApp.Data.DDB_5.S_5",
+          "elements": 1,
+          "operation": "value_monitor_force",
+          "runtime_verified": false,
+          "signal": "S_5",
+          "source": "DDB_5",
+          "type": "float64"
+        },
+        {
+          "canonical_candidate": "HelloWorldApp.Data.DDB_6.S_6",
+          "elements": 1,
+          "operation": "value_monitor_force",
+          "runtime_verified": false,
+          "signal": "S_6",
+          "source": "DDB_6",
+          "type": "float64"
+        },
+        {
+          "canonical_candidate": "HelloWorldApp.Data.DDB_7.S_7",
+          "elements": 1,
+          "operation": "value_monitor_force",
+          "runtime_verified": false,
+          "signal": "S_7",
+          "source": "DDB_7",
+          "type": "float64"
+        },
+        {
+          "canonical_candidate": "HelloWorldApp.Data.DDB_8.S_8",
+          "elements": 1,
+          "operation": "value_monitor_force",
+          "runtime_verified": false,
+          "signal": "S_8",
+          "source": "DDB_8",
+          "type": "float64"
+        },
+        {
+          "canonical_candidate": "HelloWorldApp.Data.DDB_9.S_9",
+          "elements": 1,
+          "operation": "value_monitor_force",
+          "runtime_verified": false,
+          "signal": "S_9",
+          "source": "DDB_9",
+          "type": "float64"
+        },
+        {
+          "canonical_candidate": "HelloWorldApp.Data.DDB_10.S_10",
+          "elements": 1,
+          "operation": "value_monitor_force",
+          "runtime_verified": false,
+          "signal": "S_10",
+          "source": "DDB_10",
+          "type": "float64"
+        },
+        {
+          "canonical_candidate": "HelloWorldApp.Data.DDB_11.S_11",
+          "elements": 1,
+          "operation": "value_monitor_force",
+          "runtime_verified": false,
+          "signal": "S_11",
+          "source": "DDB_11",
+          "type": "float64"
+        },
+        {
+          "canonical_candidate": "HelloWorldApp.Data.DDB_12.S_12",
+          "elements": 1,
+          "operation": "value_monitor_force",
+          "runtime_verified": false,
+          "signal": "S_12",
+          "source": "DDB_12",
+          "type": "float64"
+        },
+        {
+          "canonical_candidate": "HelloWorldApp.Data.DDB_13.S_13",
+          "elements": 1,
+          "operation": "value_monitor_force",
+          "runtime_verified": false,
+          "signal": "S_13",
+          "source": "DDB_13",
+          "type": "float64"
+        },
+        {
+          "canonical_candidate": "HelloWorldApp.Data.DDB_14.S_14",
+          "elements": 1,
+          "operation": "value_monitor_force",
+          "runtime_verified": false,
+          "signal": "S_14",
+          "source": "DDB_14",
+          "type": "float64"
+        },
+        {
+          "canonical_candidate": "HelloWorldApp.Data.DDB_15.S_15",
+          "elements": 1,
+          "operation": "value_monitor_force",
+          "runtime_verified": false,
+          "signal": "S_15",
+          "source": "DDB_15",
+          "type": "float64"
+        },
+        {
+          "canonical_candidate": "HelloWorldApp.Data.DDB_16.S_16",
+          "elements": 1,
+          "operation": "value_monitor_force",
+          "runtime_verified": false,
+          "signal": "S_16",
+          "source": "DDB_16",
+          "type": "float64"
+        },
+        {
+          "canonical_candidate": "HelloWorldApp.Data.DDB_17.S_17",
+          "elements": 1,
+          "operation": "value_monitor_force",
+          "runtime_verified": false,
+          "signal": "S_17",
+          "source": "DDB_17",
+          "type": "float64"
+        },
+        {
+          "canonical_candidate": "HelloWorldApp.Data.DDB_18.S_18",
+          "elements": 1,
+          "operation": "value_monitor_force",
+          "runtime_verified": false,
+          "signal": "S_18",
+          "source": "DDB_18",
+          "type": "float64"
+        },
+        {
+          "canonical_candidate": "HelloWorldApp.Data.DDB_19.S_19",
+          "elements": 1,
+          "operation": "value_monitor_force",
+          "runtime_verified": false,
+          "signal": "S_19",
+          "source": "DDB_19",
+          "type": "float64"
+        },
+        {
+          "canonical_candidate": "HelloWorldApp.Data.DDB_1.S_20",
+          "elements": 1,
+          "operation": "value_monitor_force",
+          "runtime_verified": false,
+          "signal": "S_20",
+          "source": "DDB_1",
+          "type": "float64"
+        },
+        {
+          "canonical_candidate": "HelloWorldApp.Data.DDB_2.S_21",
+          "elements": 1,
+          "operation": "value_monitor_force",
+          "runtime_verified": false,
+          "signal": "S_21",
+          "source": "DDB_2",
+          "type": "float64"
+        },
+        {
+          "canonical_candidate": "HelloWorldApp.Data.DDB_3.S_22",
+          "elements": 1,
+          "operation": "value_monitor_force",
+          "runtime_verified": false,
+          "signal": "S_22",
+          "source": "DDB_3",
+          "type": "float64"
+        },
+        {
+          "canonical_candidate": "HelloWorldApp.Data.DDB_4.S_23",
+          "elements": 1,
+          "operation": "value_monitor_force",
+          "runtime_verified": false,
+          "signal": "S_23",
+          "source": "DDB_4",
+          "type": "float64"
+        },
+        {
+          "canonical_candidate": "HelloWorldApp.Data.DDB_5.S_24",
+          "elements": 1,
+          "operation": "value_monitor_force",
+          "runtime_verified": false,
+          "signal": "S_24",
+          "source": "DDB_5",
+          "type": "float64"
+        },
+        {
+          "canonical_candidate": "HelloWorldApp.Data.DDB_6.S_25",
+          "elements": 1,
+          "operation": "value_monitor_force",
+          "runtime_verified": false,
+          "signal": "S_25",
+          "source": "DDB_6",
+          "type": "float64"
+        },
+        {
+          "canonical_candidate": "HelloWorldApp.Data.DDB_7.S_26",
+          "elements": 1,
+          "operation": "value_monitor_force",
+          "runtime_verified": false,
+          "signal": "S_26",
+          "source": "DDB_7",
+          "type": "float64"
+        },
+        {
+          "canonical_candidate": "HelloWorldApp.Data.DDB_8.S_27",
+          "elements": 1,
+          "operation": "value_monitor_force",
+          "runtime_verified": false,
+          "signal": "S_27",
+          "source": "DDB_8",
+          "type": "float64"
+        },
+        {
+          "canonical_candidate": "HelloWorldApp.Data.DDB_9.S_28",
+          "elements": 1,
+          "operation": "value_monitor_force",
+          "runtime_verified": false,
+          "signal": "S_28",
+          "source": "DDB_9",
+          "type": "float64"
+        },
+        {
+          "canonical_candidate": "HelloWorldApp.Data.DDB_10.S_29",
+          "elements": 1,
+          "operation": "value_monitor_force",
+          "runtime_verified": false,
+          "signal": "S_29",
+          "source": "DDB_10",
+          "type": "float64"
+        },
+        {
+          "canonical_candidate": "HelloWorldApp.Data.DDB_11.S_30",
+          "elements": 1,
+          "operation": "value_monitor_force",
+          "runtime_verified": false,
+          "signal": "S_30",
+          "source": "DDB_11",
+          "type": "float64"
+        },
+        {
+          "canonical_candidate": "HelloWorldApp.Data.DDB_12.S_31",
+          "elements": 1,
+          "operation": "combined",
+          "runtime_verified": false,
+          "signal": "S_31",
+          "source": "DDB_12",
+          "type": "float64"
+        },
+        {
+          "canonical_candidate": "HelloWorldApp.Data.DDB_13.S_32",
+          "elements": 1,
+          "operation": "combined",
+          "runtime_verified": false,
+          "signal": "S_32",
+          "source": "DDB_13",
+          "type": "float64"
+        },
+        {
+          "canonical_candidate": "HelloWorldApp.Data.DDB_14.S_33",
+          "elements": 1,
+          "operation": "combined",
+          "runtime_verified": false,
+          "signal": "S_33",
+          "source": "DDB_14",
+          "type": "float64"
+        },
+        {
+          "canonical_candidate": "HelloWorldApp.Data.DDB_15.S_34",
+          "elements": 1,
+          "operation": "combined",
+          "runtime_verified": false,
+          "signal": "S_34",
+          "source": "DDB_15",
+          "type": "float64"
+        },
+        {
+          "canonical_candidate": "HelloWorldApp.Data.DDB_16.S_35",
+          "elements": 1,
+          "operation": "combined",
+          "runtime_verified": false,
+          "signal": "S_35",
+          "source": "DDB_16",
+          "type": "float64"
+        },
+        {
+          "canonical_candidate": "HelloWorldApp.Data.DDB_17.S_36",
+          "elements": 1,
+          "operation": "combined",
+          "runtime_verified": false,
+          "signal": "S_36",
+          "source": "DDB_17",
+          "type": "float64"
+        },
+        {
+          "canonical_candidate": "HelloWorldApp.Data.DDB_18.S_37",
+          "elements": 1,
+          "operation": "combined",
+          "runtime_verified": false,
+          "signal": "S_37",
+          "source": "DDB_18",
+          "type": "float64"
+        },
+        {
+          "canonical_candidate": "HelloWorldApp.Data.DDB_19.S_38",
+          "elements": 1,
+          "operation": "combined",
+          "runtime_verified": false,
+          "signal": "S_38",
+          "source": "DDB_19",
+          "type": "float64"
+        },
+        {
+          "canonical_candidate": "HelloWorldApp.Data.DDB_1.S_39",
+          "elements": 1,
+          "operation": "combined",
+          "runtime_verified": false,
+          "signal": "S_39",
+          "source": "DDB_1",
+          "type": "float64"
+        },
+        {
+          "canonical_candidate": "HelloWorldApp.Data.DDB_2.S_40",
+          "elements": 1,
+          "operation": "combined",
+          "runtime_verified": false,
+          "signal": "S_40",
+          "source": "DDB_2",
+          "type": "float64"
+        },
+        {
+          "canonical_candidate": "HelloWorldApp.Data.DDB_3.S_41",
+          "elements": 1,
+          "operation": "combined",
+          "runtime_verified": false,
+          "signal": "S_41",
+          "source": "DDB_3",
+          "type": "float64"
+        },
+        {
+          "canonical_candidate": "HelloWorldApp.Data.DDB_4.S_42",
+          "elements": 1,
+          "operation": "combined",
+          "runtime_verified": false,
+          "signal": "S_42",
+          "source": "DDB_4",
+          "type": "float64"
+        },
+        {
+          "canonical_candidate": "HelloWorldApp.Data.DDB_5.S_43",
+          "elements": 1,
+          "operation": "combined",
+          "runtime_verified": false,
+          "signal": "S_43",
+          "source": "DDB_5",
+          "type": "float64"
+        },
+        {
+          "canonical_candidate": "HelloWorldApp.Data.DDB_6.S_44",
+          "elements": 1,
+          "operation": "combined",
+          "runtime_verified": false,
+          "signal": "S_44",
+          "source": "DDB_6",
+          "type": "float64"
+        },
+        {
+          "canonical_candidate": "HelloWorldApp.Data.DDB_7.S_45",
+          "elements": 1,
+          "operation": "combined",
+          "runtime_verified": false,
+          "signal": "S_45",
+          "source": "DDB_7",
+          "type": "float64"
+        },
+        {
+          "canonical_candidate": "HelloWorldApp.Data.DDB_8.S_46",
+          "elements": 1,
+          "operation": "combined",
+          "runtime_verified": false,
+          "signal": "S_46",
+          "source": "DDB_8",
+          "type": "float64"
+        },
+        {
+          "canonical_candidate": "HelloWorldApp.Data.DDB_9.S_47",
+          "elements": 1,
+          "operation": "combined",
+          "runtime_verified": false,
+          "signal": "S_47",
+          "source": "DDB_9",
+          "type": "float64"
+        },
+        {
+          "canonical_candidate": "HelloWorldApp.Data.DDB_10.S_48",
+          "elements": 1,
+          "operation": "combined",
+          "runtime_verified": false,
+          "signal": "S_48",
+          "source": "DDB_10",
+          "type": "float64"
+        },
+        {
+          "canonical_candidate": "HelloWorldApp.Data.DDB_11.S_49",
+          "elements": 1,
+          "operation": "combined",
+          "runtime_verified": false,
+          "signal": "S_49",
+          "source": "DDB_11",
+          "type": "float64"
+        },
+        {
+          "canonical_candidate": "HelloWorldApp.Data.DDB_12.S_50",
+          "elements": 1,
+          "operation": "combined",
+          "runtime_verified": false,
+          "signal": "S_50",
+          "source": "DDB_12",
+          "type": "float64"
+        },
+        {
+          "canonical_candidate": "HelloWorldApp.Data.DDB_13.S_51",
+          "elements": 1,
+          "operation": "combined",
+          "runtime_verified": false,
+          "signal": "S_51",
+          "source": "DDB_13",
+          "type": "float64"
+        },
+        {
+          "canonical_candidate": "HelloWorldApp.Data.DDB_14.S_52",
+          "elements": 1,
+          "operation": "combined",
+          "runtime_verified": false,
+          "signal": "S_52",
+          "source": "DDB_14",
+          "type": "float64"
+        },
+        {
+          "canonical_candidate": "HelloWorldApp.Data.DDB_15.S_53",
+          "elements": 1,
+          "operation": "combined",
+          "runtime_verified": false,
+          "signal": "S_53",
+          "source": "DDB_15",
+          "type": "float64"
+        },
+        {
+          "canonical_candidate": "HelloWorldApp.Data.DDB_16.S_54",
+          "elements": 1,
+          "operation": "combined",
+          "runtime_verified": false,
+          "signal": "S_54",
+          "source": "DDB_16",
+          "type": "float64"
+        },
+        {
+          "canonical_candidate": "HelloWorldApp.Data.DDB_17.S_55",
+          "elements": 1,
+          "operation": "combined",
+          "runtime_verified": false,
+          "signal": "S_55",
+          "source": "DDB_17",
+          "type": "float64"
+        },
+        {
+          "canonical_candidate": "HelloWorldApp.Data.DDB_18.S_56",
+          "elements": 1,
+          "operation": "combined",
+          "runtime_verified": false,
+          "signal": "S_56",
+          "source": "DDB_18",
+          "type": "float64"
+        },
+        {
+          "canonical_candidate": "HelloWorldApp.Data.DDB_19.S_57",
+          "elements": 1,
+          "operation": "combined",
+          "runtime_verified": false,
+          "signal": "S_57",
+          "source": "DDB_19",
+          "type": "float64"
+        },
+        {
+          "canonical_candidate": "HelloWorldApp.Data.DDB_1.S_58",
+          "elements": 1,
+          "operation": "combined",
+          "runtime_verified": false,
+          "signal": "S_58",
+          "source": "DDB_1",
+          "type": "float64"
+        },
+        {
+          "canonical_candidate": "HelloWorldApp.Data.DDB_2.S_59",
+          "elements": 1,
+          "operation": "combined",
+          "runtime_verified": false,
+          "signal": "S_59",
+          "source": "DDB_2",
+          "type": "float64"
+        },
+        {
+          "canonical_candidate": "HelloWorldApp.Data.DDB_3.S_60",
+          "elements": 1,
+          "operation": "combined",
+          "runtime_verified": false,
+          "signal": "S_60",
+          "source": "DDB_3",
+          "type": "float64"
+        }
+      ],
+      "udp_float64_verified": false
+    },
+    "scenario_name": "S05_DEBUG_ACTIVE_N20_M20_P8_SEED222_C222_F77_D20_26112026211105",
+    "scope": {
+      "active_s": 25,
+      "budget": {
+        "available_command_s": 18.4,
+        "command_gap_ms": 30,
+        "control_window_s": 25.0,
+        "counts": {
+          "force": 30,
+          "monitor": 30,
+          "selected": 63,
+          "trace": 33,
+          "value": 63
+        },
+        "feasible": true,
+        "guaranteed_completion": false,
+        "margin_s": 5.53,
+        "native_execution_authorized": false,
+        "protocol": "exploratory",
+        "reserve_s": 6.6,
+        "status": "ESTIMATE_WITH_MARGIN",
+        "tcp_command_count": 430,
+        "tcp_minimum_s": 12.87
+      },
+      "counter_probe_count": 120,
+      "gap_s": 0.03,
+      "mode": "SIMULTANEOUS_DISJOINT",
+      "native_s": 100,
+      "outer_s": 117,
+      "readback_s": 0.05,
+      "scenario_duration_s": 20,
+      "udp_drain_reserve_s": 0.0
+    }
+  }
+]

@@ -1,0 +1,9 @@
+S06 ACTIVE R1.1.3 — Display-only candidate, 2026-11-23
+S05 original regression tests: 274/274 PASS (offline)
+S06 R1.1.3 regression + presentation tests: 79/79 PASS (offline)
+  including read-only history tamper and symlink rejection, synthetic one-run
+  completion with captured log replay, and display-failure isolation.
+S05 original files: 130/130 byte-identical vs R1.1.2 input ZIP.
+Package integrity verified after clean extraction: see SHA256SUMS.txt.
+NO native MARTe2, TCP/UDP or FORCE executed for this candidate.
+No official native campaign or real-time qualification is claimed.

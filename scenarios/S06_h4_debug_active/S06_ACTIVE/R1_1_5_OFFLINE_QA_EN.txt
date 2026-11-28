@@ -1,0 +1,23 @@
+S06 MARTe Debug ACTIVE — R1.1.5 private DEV — 2026-11-24
+Base R1.1.4 SHA256: ee9c88b52707af772eba5c4e7584aad2e15149b87df19c7f97f5b5a4a305c84d
+
+Actual offline results:
+- Original S05 regression suite: 274/274 PASS (9.009 s).
+- Updated S06 regression suite: 86/86 PASS (11.754 s).
+- Actual scenario generator: N=5 M=5 P=5 SEED=555 FREQ=15 DURATION=20 CONST_VALUE=222,
+  S05_8ec8499bc73b, 33 catalog signals. Guided TEST selection, R_1 and S_25,
+  exact plan preflight and confirmed one-run dispatch verified with mock at native boundary.
+- Synthetic sealed evidence with custom model: clean, known shutdown compatibility,
+  no-force observation, wrong plan refusal, one-terminal FORCE/UNFORCE event checks.
+- First-trial guard, missing grant, invalid FORCE scopes, cancellation and history checks.
+- Bash syntax of edited launcher: PASS.
+- Nine ELF files byte-identical to R1.1.4, original executable permissions retained.
+- Original scientific generator, scientific/binary validators and H3 runner byte-identical.
+- No native MARTe2, Debug TCP/UDP connection, real FORCE or target writes.
+
+Modified embedded S05 code (new S06 branch only, old private route preserved):
+s05_active_bridge.py, s05_active_runtime.py, s05_active_verdict.py,
+s05_student_flow.py, s05_student_private_launch.py,
+suite/launcher/s05_h4_debug_active_entry.sh; new s06_dynamic_policy.py.
+Original standalone and earlier ZIPs are untouched. Historical QA files concern older revisions.
+No native or RT qualification. See current README_EN.md for candidate limits.

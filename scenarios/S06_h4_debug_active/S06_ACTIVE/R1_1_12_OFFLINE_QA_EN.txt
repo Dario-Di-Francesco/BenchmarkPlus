@@ -1,0 +1,39 @@
+S06 ACTIVE R1.1.12 — TCP budget alignment to 10 ms
+Date: 2026-11-24; private academic DEV only.
+Base R1.1.11 ZIP SHA-256: 2ec32dfc6e58f3c29b332e56ac3e84911f79b474b6b4c32c36322235495be439
+
+Human request: reduce remaining S06 30 ms TCP budget reference to 10 ms.
+The existing transport already uses S06_COMMAND_GAP_S=0.010. Native DebugService
+and all nine ELF objects remain byte-identical. S05 standalone default is 30 ms.
+S06 graph preflight and paced cleanup reserve use S06_COMMAND_GAP_S; original
+bridge preflight has an explicit S06-only opt-in (default unchanged for S05).
+The menu displays the actual gap. No change to prompt flow or one-y dispatch.
+Fixed reserves (4 s in graph admission; 0.5 s in dynamic graph cleanup),
+control window, settling, ownership, cleanup attempts, failure handling,
+scientific generator, validators and campaign engine remain unchanged.
+
+User transcript (24 November 2026, SHA-256 e74dd5e747b317b54325cb13ae743291bdcc49790a1002462a4e721681d092e0) reports 113 selected signals,
+TRACE/VALUE on 113; MONITOR/FORCE on S_24 through S_71 (48); 500 ms MONITOR;
+837 commands; 25.58 s estimated minimum; 14.00 s available; menu blocked before
+native execution. Reconstructed MINIMAL fixture using previously archived named
+scenario N=M=P=10, SEED=222, CONST=222, 20 Hz / 20 s; all 48 transcript baselines
+matched the generated catalog. FORCE values 11, 2, then 3 on remaining 46 targets.
+Actual user plan was not saved in the supplied blocked transcript. Fixture is a
+reconstruction, not authenticated native evidence or proof of the user's archive.
+Old estimate 25.58 s; new estimate 8.86 s; 14.00 s available after fixed reserve;
+5.14 s estimated margin. Positive admission is NOT a guarantee.
+
+Actual offline regression: S05 274/274 PASS; S06 141/141 PASS; 415/415 total.
+Five additional tests: reconstructed plan + plan roundtrip; all 837 commands
+using the original typed parsers and injected model transport with actual 10 ms
+wrapper; all 48 FORCE/UNFORCE and 113 TRACE/VALUE, 48 MONITOR, restored values;
+late deadline abort and owned cleanup; bridge opt-in and S05 30 ms compatibility;
+invalid opt-in rejection. Existing tests retain the exact small-plan SHA and
+an impossible 10 ms graph plan rejection (15 s, 110 FORCE).
+74 Python source AST checks; 7 bash syntax checks; 9/9 ELF unchanged.
+Guard: no sockets, native processes or process signals; Python -B and bash -n
+only. No native execution performed here. Previous R1.1.11 user transcript
+reports functional 3/3 on the 33-signal scenario, not the 113-signal scenario.
+Native qualification of 113 signals and 48 FORCE remains pending.
+MONITOR CycleTime refusal and known MARTe2 shutdown anomaly remain open.
+RT status NOT_QUALIFIED; no performance claims; no automatic retry.

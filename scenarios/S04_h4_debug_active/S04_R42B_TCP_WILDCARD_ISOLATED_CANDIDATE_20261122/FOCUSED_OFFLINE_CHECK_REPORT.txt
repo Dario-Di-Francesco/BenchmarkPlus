@@ -1,0 +1,25 @@
+S04 R4.2-B focused offline check — 2026-11-22
+
+STATUS: PASS — limited to static and synthetic verification. NOT A NATIVE MARTe2 TEST.
+
+Controller parser source function i12_attest_force_tcp_owner extracted and tested
+with controlled fake /proc TCP rows (NO real TCP connection, no FORCE):
+  1 PASS: 127.0.0.1 single listener with owned local peer accepted
+  2 PASS: 0.0.0.0 single listener with owned local peer accepted
+  3 PASS: other IPv4 bind rejected
+  4 PASS: duplicate listener rejected
+  5 PASS: foreign socket inode rejected
+  6 PASS: non-loopback established TCP peer rejected
+
+Static AST compilation: all candidate Python modules PASS.
+S04 source-loader: candidate controller SHA pin verified; PASS.
+S04 scientific validator loader: candidate validator SHA pin verified; PASS.
+Feature sanity: five signals, 15 operations, FORCE only on DDB1 ScalarA/B,
+and TCP client still configured for 127.0.0.1; PASS.
+Original S04 55/55 tests were not rerun and do not automatically qualify B.
+NATIVE FORCE: NOT TESTED. S04 DEVELOPMENT 3/3: NOT TESTED.
+
+RISK: B permits 0.0.0.0 listener, which may be reachable from other hosts.
+Before any approved native attempt, independently verify that network access to
+TCP 8080 is blocked except from the local machine; authentication to the
+DebugService for arbitrary remote peers is not established by this package.

@@ -1,0 +1,130 @@
+{
+  "algorithm_id": "S05-POOL-PYRANDOM-ALLSIGNALS-PROFILES-2",
+  "config_sha256": "715d0a2d19b5a164fc78cb683d2724f165cc7142dccdffe8c2e80c44a16d6616",
+  "copies": [
+    {
+      "gam": "G_1",
+      "inputs": [
+        {
+          "name": "R_1",
+          "source": "DDB_0",
+          "value": 1001,
+          "value_class": 1
+        },
+        {
+          "name": "R_2",
+          "source": "DDB_0",
+          "value": 1002,
+          "value_class": 2
+        }
+      ],
+      "outputs": [
+        {
+          "from_signal": "R_1",
+          "name": "S_1",
+          "producer": "G_1",
+          "source": "DDB_1",
+          "value": 1001,
+          "value_class": 1
+        },
+        {
+          "from_signal": "R_2",
+          "name": "S_2",
+          "producer": "G_1",
+          "source": "DDB_1",
+          "value": 1002,
+          "value_class": 2
+        }
+      ]
+    }
+  ],
+  "estimated_binary_bytes": 88270,
+  "nominal_period_us": 10000,
+  "params": {
+    "CONST_VALUE": 1000,
+    "DURATION": 20,
+    "FREQ": 100,
+    "M": 1,
+    "N": 2,
+    "P": 2,
+    "SEED": 12345
+  },
+  "profiles": {
+    "DIAGNOSTIC": {
+      "filename": "scenario_DIAGNOSTIC.marte",
+      "sha256": "e1eb7abcd8127fc0115bfe7b5f25025c123c7b88bc8ac4a741cac67640f07506"
+    },
+    "MINIMAL": {
+      "filename": "scenario.marte",
+      "sha256": "715d0a2d19b5a164fc78cb683d2724f165cc7142dccdffe8c2e80c44a16d6616"
+    },
+    "TEST": {
+      "filename": "scenario_TEST.marte",
+      "sha256": "94f1ea114754783cee1f29332fec3de194d4503cdf0889f6ad54319a80217edd"
+    }
+  },
+  "python_version": "3.13.5",
+  "roots": [
+    {
+      "name": "R_1",
+      "producer": "ConstantGAM",
+      "source": "DDB_0",
+      "value": 1001,
+      "value_class": 1
+    },
+    {
+      "name": "R_2",
+      "producer": "ConstantGAM",
+      "source": "DDB_0",
+      "value": 1002,
+      "value_class": 2
+    }
+  ],
+  "scenario_id": "1e72ed7d3419",
+  "schema": "S05-PROFILES-B-POC-1",
+  "unread_outputs": [
+    "S_1",
+    "S_2"
+  ],
+  "writer_signals": [
+    {
+      "name": "Counter",
+      "source": "DDB_0",
+      "type": "uint32"
+    },
+    {
+      "name": "Time",
+      "source": "DDB_0",
+      "type": "uint32"
+    },
+    {
+      "name": "State1_Thread1_CycleTime",
+      "source": "Timings",
+      "type": "uint32"
+    },
+    {
+      "name": "R_1",
+      "source": "DDB_0",
+      "type": "float64",
+      "value": 1001
+    },
+    {
+      "name": "R_2",
+      "source": "DDB_0",
+      "type": "float64",
+      "value": 1002
+    },
+    {
+      "name": "S_1",
+      "source": "DDB_1",
+      "type": "float64",
+      "value": 1001
+    },
+    {
+      "name": "S_2",
+      "source": "DDB_1",
+      "type": "float64",
+      "value": 1002
+    }
+  ]
+}

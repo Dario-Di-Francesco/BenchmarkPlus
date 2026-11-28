@@ -1,0 +1,23 @@
+S06 MARTe Debug ACTIVE R1.1.11 - single interactive confirmation
+Date: 2026-11-24. Private academic DEV only.
+Base R1.1.10 SHA-256: 713247162df29442622b339d2adb3370c7952b0d6dc661cc0ced35fb0f510e95
+Human request: remove the second typed confirmation after Start benchmark? [y/N].
+Interactive y alone supplies the existing scoped GO and internal approval token,
+after the plan is saved and authenticated. Non-y/EOF cancels before dispatch.
+CLI still requires separate GO and exact approval. Existing preflight, plan binding,
+serial execution, failure abort, cleanup, TCP 10 ms, server protections, FULL logs,
+scientific validation, naming and S05 legacy route are unchanged.
+Only production file changed: S06_ACTIVE/s06_active_standalone.py.
+All embedded S05 files, engine, display, and 9 ELF files byte-identical to R1.1.10.
+Actual offline regression: S05 274/274 PASS; S06 136/136 PASS; total 410/410.
+Guard: no sockets, no native subprocesses, no process signals; only Python -B
+and bash -n subprocesses allowed. Mock dispatch tested for all three purposes,
+non-y, empty and EOF cancellation, unchanged CLI approval and named TEST archive.
+73 Python sources AST parsed. No native execution performed in this environment.
+Human-provided R1.1.10 terminal transcript s6_marte_attivo(2) reports a complete
+DEVELOPMENT campaign: 3/3 S06 functional acceptances, 0/3 official S05 PASS,
+3 known shutdown anomalies, 400 samples/run and ACTIVE binary PASS per run.
+Reported plan: 06e5cff750edd819096c52c95fd6afbfaa403fb1b05b065f7aa22b38ee48ebf5.
+MONITOR was observed on 30 scientific signals, not the three timing signals.
+The CycleTime MONITOR refusal remains open; RT qualification is not claimed.
+R1.1.11 requires native confirmation of the revised menu on the user's host.

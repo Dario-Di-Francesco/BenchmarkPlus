@@ -1,0 +1,31 @@
+S06 MARTe Debug ACTIVE R1.1.8 — named scenarios only
+Date: 2026-11-24. Private local DEV; native Ubuntu and RT NOT QUALIFIED.
+Base: S06_ACTIVE_ORIGINAL_UI_R1_1_7_20261124.zip
+SHA-256: 48293f62e035b8a4b68ac793a9931f40215e9be73c34356a59365b4f321681d4
+Naming reference: S06_IDLE_NAMED_SCENARIOS_R0_4_1_20261121.zip
+SHA-256: c195d57daca61e870ad61eea4e0daa5afc67dbedf502b3899cff87cd7512874b
+
+Scope: reuse IDLE naming, change prefix to S05_DEBUG_ACTIVE. New S06 archives
+use local DDMMYYYYHHMM creation timestamp and collision suffix _01, _02, etc.
+Original parameter hash remains scenario_id; archive_name binds the physical
+name. Legacy hash archives and their bytes are preserved. S05 legacy generate()
+retains its original implementation. A separate generate_named() is used by S06.
+Named scenario validation checks exact seven parameters, timestamp and metadata.
+The S06 ACTIVE launcher admits the named prefix in its S06 mode; the existing
+verified source/plan checks still apply. Source pin in the configuration adapter
+and its pins in the three affected launchers were updated exactly. Other native
+policy, controller, validator, runner, scientific model, individual Debug UI,
+engine, FULL display and all nine original ELF objects remain byte-identical.
+
+Executed on isolated copies: S05 274/274; S06 127/127 (401 total).
+10 additional naming tests; one existing integration test adapted to named ID.
+All 72 Python files parsed; all 7 shell scripts passed bash -n.
+New/legacy same-parameter config and wiring bytes compared; archive naming,
+metadata, collision and no-overwrite checks; negative constant; malformed or
+resealed inconsistent name rejection; symlink collision; named menu creation,
+selection and mocked dispatch; MINIMAL/TEST plan readback, launcher arguments,
+adapter derivation/provenance, read-only bridge validation, and synthetic run
+attribution. Existing S05/S06 suites pass without actual runtime.
+Python audit guard blocked sockets, process signals and native subprocesses;
+only Python -B and Bash syntax checks admitted. No MARTe2, real FORCE/UNFORCE,
+external network, sudo or REAL/CODAC/Golden operation executed.

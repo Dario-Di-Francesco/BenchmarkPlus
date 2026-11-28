@@ -1,0 +1,6 @@
+PYTHON_3_10_AST_PASS=61
+BASH_SYNTAX_PASS=7
+ELF_MATCHES_BOTH_BASELINES=9
+OPERATIONAL_PERSONAL_PATH_LEXICAL_HITS=0
+
+Scope: added/modified source and current instructions manually reviewed in English; inherited source relies on authenticated upstream English audit, supplemented by static path scan. Historical raw evidence and pinned reference modules retain original terms/paths. This is not a proof of all compiled string content or native portability.

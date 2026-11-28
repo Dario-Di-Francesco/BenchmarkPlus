@@ -1,0 +1,394 @@
+S05_STATIC_INTEGRITY=PASS
+S05_STATIC_INTEGRITY=PASS
+REGRESSION_CASE=01 LABEL=Basic TRACE/VALUE
+SCENARIO_NAME=S05_DEBUG_ACTIVE_N2_M2_P2_SEED2_C2_F2_D2_26112026210421
+PLAN_FILE=/tmp/semantic_s06_utuh2w5g/relocated student home/Relocated S06/S05_DEBUG_ACTIVE/runs/plans/S05_bdde4f26fd56_MINIMAL_e71128baf148c74b.json
+PLAN_SHA256=e71128baf148c74b4f267fce312685f42fc8b21ff76c294f902e419ce33acf04
+PLAN_COUNTS={"force": 0, "monitor": 0, "selected": 1, "trace": 1, "value": 1}
+SCOPE={"active_s": 20, "budget": {"available_command_s": 9.5, "command_gap_ms": 30, "control_window_s": 20.0, "counts": {"force": 0, "monitor": 0, "selected": 1, "trace": 1, "value": 1}, "feasible": true, "guaranteed_completion": false, "margin_s": 9.41, "native_execution_authorized": false, "protocol": "exploratory", "reserve_s": 10.5, "status": "ESTIMATE_WITH_MARGIN", "tcp_command_count": 4, "tcp_minimum_s": 0.09}, "counter_probe_count": 0, "gap_s": 0.03, "mode": "SEQUENTIAL_PHASES", "native_s": 95, "outer_s": 112, "readback_s": 1.0, "scenario_duration_s": 2, "udp_drain_reserve_s": 2.0}
+PREPARATION_AUTHORITY=OFFLINE_ONLY; NATIVE_EXECUTION=NO
+Private experiment directory: /tmp/semantic_s06_utuh2w5g/relocated student home/Relocated S06/S05_DEBUG_ACTIVE/runs/S05_DEBUG_ACTIVE_N2_M2_P2_SEED2_C2_F2_D2_26112026210421
+S05_STATIC_INTEGRITY=PASS
+GENERAL_PLAN_IDENTITY=PASS
+Scenario: S05_DEBUG_ACTIVE_N2_M2_P2_SEED2_C2_F2_D2_26112026210421
+Experiment: S05_DEBUG_ACTIVE_N2_M2_P2_SEED2_C2_F2_D2_26112026210421
+
+=== S05 PRIVATE EXPERIMENT — REVIEW ===
+9 recorded signals | 2 Hz | MINIMAL
+Prudential region: INSIDE — experimental attempt, not a guaranteed PASS.
+Debug: TRACE=1, MONITOR=0, FORCE=0, VALUE=1
+MONITOR period: 500 ms
+Observation: SEQUENTIAL_PHASES (no same-cycle or RT claim).
+Sequential UDP reception continues through OFF; bounded drain reserve: 2.0 s.
+Scenario duration: 2 s; private native window: 95 s; active window: 20 s.
+TCP pacing: 30 ms; estimated margin: 9.41 s (not a guarantee).
+Selected signal operations (authenticated sources):
+  COMBINED: DDB_0/Counter
+UDP expectations include stable downstream FORCE propagation from the scenario DAG.
+Original validator and separate Counter-bounded DAG binary assessment; ownership/ACK/restore checks apply. New runs are exploratory, not ACTIVE/RT-qualified.
+DAG_OBSERVATION_ORACLE=PREPARED
+GENERAL_PREPARATION=PASS; NATIVE_EXECUTION=NO
+S05_GENERAL_LAUNCHER_RC=0
+Evidence directory: /tmp/semantic_s06_utuh2w5g/relocated student home/Relocated S06/S05_DEBUG_ACTIVE/runs/S05_DEBUG_ACTIVE_N2_M2_P2_SEED2_C2_F2_D2_26112026210421
+S05_STATIC_INTEGRITY=PASS
+REGRESSION_CASE=02 LABEL=Root FORCE propagation
+SCENARIO_NAME=S05_DEBUG_ACTIVE_N2_M2_P2_SEED55_C100_F100_D20_26112026210422
+PLAN_FILE=/tmp/semantic_s06_utuh2w5g/relocated student home/Relocated S06/S05_DEBUG_ACTIVE/runs/plans/S05_767703eead37_MINIMAL_b231857172bb3882.json
+PLAN_SHA256=b231857172bb3882de36ee04877ae1fe310bafb1f8a4c538712121628c6b04b3
+PLAN_COUNTS={"force": 2, "monitor": 6, "selected": 9, "trace": 9, "value": 9}
+SCOPE={"active_s": 20, "budget": {"available_command_s": 7.9, "command_gap_ms": 30, "control_window_s": 20.0, "counts": {"force": 2, "monitor": 6, "selected": 9, "trace": 9, "value": 9}, "feasible": true, "guaranteed_completion": false, "margin_s": 6.25, "native_execution_authorized": false, "protocol": "exploratory", "reserve_s": 12.1, "status": "ESTIMATE_WITH_MARGIN", "tcp_command_count": 56, "tcp_minimum_s": 1.65}, "counter_probe_count": 8, "gap_s": 0.03, "mode": "SEQUENTIAL_PHASES", "native_s": 95, "outer_s": 112, "readback_s": 0.05, "scenario_duration_s": 20, "udp_drain_reserve_s": 4.0}
+PREPARATION_AUTHORITY=OFFLINE_ONLY; NATIVE_EXECUTION=NO
+Private experiment directory: /tmp/semantic_s06_utuh2w5g/relocated student home/Relocated S06/S05_DEBUG_ACTIVE/runs/S05_DEBUG_ACTIVE_N2_M2_P2_SEED55_C100_F100_D20_26112026210422
+S05_STATIC_INTEGRITY=PASS
+GENERAL_PLAN_IDENTITY=PASS
+Scenario: S05_DEBUG_ACTIVE_N2_M2_P2_SEED55_C100_F100_D20_26112026210422
+Experiment: S05_DEBUG_ACTIVE_N2_M2_P2_SEED55_C100_F100_D20_26112026210422
+
+=== S05 PRIVATE EXPERIMENT — REVIEW ===
+9 recorded signals | 100 Hz | MINIMAL
+Prudential region: INSIDE — experimental attempt, not a guaranteed PASS.
+Debug: TRACE=9, MONITOR=6, FORCE=2, VALUE=9
+MONITOR period: 100 ms
+Observation: SEQUENTIAL_PHASES (no same-cycle or RT claim).
+Sequential UDP reception continues through OFF; bounded drain reserve: 4.0 s.
+Semantic evidence: 8 paced read-only Counter probes around FORCE/UNFORCE.
+Scenario duration: 20 s; private native window: 95 s; active window: 20 s.
+TCP pacing: 30 ms; estimated margin: 6.25 s (not a guarantee).
+Selected signal operations (authenticated sources):
+  COMBINED: DDB_0/Counter, DDB_0/Time, Timings/State1_Thread1_CycleTime
+  TRACE_VALUE_MONITOR_FORCE: DDB_0/R_1, DDB_0/R_2
+  TRACE_MONITOR_VALUE: DDB_1/S_1, DDB_1/S_2, DDB_1/S_3, DDB_1/S_4
+Exact FORCE values (restoration checked by original controller):
+  R_1: 101 -> 50
+  R_2: 102 -> 75
+UDP expectations include stable downstream FORCE propagation from the scenario DAG.
+Original validator and separate Counter-bounded DAG binary assessment; ownership/ACK/restore checks apply. New runs are exploratory, not ACTIVE/RT-qualified.
+DAG_OBSERVATION_ORACLE=PREPARED
+GENERAL_PREPARATION=PASS; NATIVE_EXECUTION=NO
+S05_GENERAL_LAUNCHER_RC=0
+Evidence directory: /tmp/semantic_s06_utuh2w5g/relocated student home/Relocated S06/S05_DEBUG_ACTIVE/runs/S05_DEBUG_ACTIVE_N2_M2_P2_SEED55_C100_F100_D20_26112026210422
+S05_STATIC_INTEGRITY=PASS
+REGRESSION_CASE=03 LABEL=Mixed operations
+SCENARIO_NAME=S05_DEBUG_ACTIVE_N5_M5_P5_SEED222_C222_F22_D20_26112026210423
+PLAN_FILE=/tmp/semantic_s06_utuh2w5g/relocated student home/Relocated S06/S05_DEBUG_ACTIVE/runs/plans/S05_215d6522377d_MINIMAL_0650135554a05563.json
+PLAN_SHA256=0650135554a05563341d4acecf4b9df55520e9029a39b73d7b5820e4154fea69
+PLAN_COUNTS={"force": 10, "monitor": 20, "selected": 33, "trace": 23, "value": 33}
+SCOPE={"active_s": 24, "budget": {"available_command_s": 11.818, "command_gap_ms": 30, "control_window_s": 24.0, "counts": {"force": 10, "monitor": 20, "selected": 33, "trace": 23, "value": 33}, "feasible": true, "guaranteed_completion": false, "margin_s": 5.848, "native_execution_authorized": false, "protocol": "exploratory", "reserve_s": 12.181818181818182, "status": "ESTIMATE_WITH_MARGIN", "tcp_command_count": 200, "tcp_minimum_s": 5.97}, "counter_probe_count": 40, "gap_s": 0.03, "mode": "SEQUENTIAL_PHASES", "native_s": 99, "outer_s": 116, "readback_s": 0.09090909090909091, "scenario_duration_s": 20, "udp_drain_reserve_s": 4.0}
+PREPARATION_AUTHORITY=OFFLINE_ONLY; NATIVE_EXECUTION=NO
+Private experiment directory: /tmp/semantic_s06_utuh2w5g/relocated student home/Relocated S06/S05_DEBUG_ACTIVE/runs/S05_DEBUG_ACTIVE_N5_M5_P5_SEED222_C222_F22_D20_26112026210424
+S05_STATIC_INTEGRITY=PASS
+GENERAL_PLAN_IDENTITY=PASS
+Scenario: S05_DEBUG_ACTIVE_N5_M5_P5_SEED222_C222_F22_D20_26112026210423
+Experiment: S05_DEBUG_ACTIVE_N5_M5_P5_SEED222_C222_F22_D20_26112026210424
+
+=== S05 PRIVATE EXPERIMENT — REVIEW ===
+33 recorded signals | 22 Hz | MINIMAL
+Prudential region: INSIDE — experimental attempt, not a guaranteed PASS.
+Debug: TRACE=23, MONITOR=20, FORCE=10, VALUE=33
+MONITOR period: 250 ms
+Observation: SEQUENTIAL_PHASES (no same-cycle or RT claim).
+Sequential UDP reception continues through OFF; bounded drain reserve: 4.0 s.
+Semantic evidence: 40 paced read-only Counter probes around FORCE/UNFORCE.
+Scenario duration: 20 s; private native window: 99 s; active window: 24 s.
+TCP pacing: 30 ms; estimated margin: 5.85 s (not a guarantee).
+Selected signal operations (authenticated sources):
+  COMBINED: DDB_0/Counter, DDB_0/Time, Timings/State1_Thread1_CycleTime, DDB_0/R_1, DDB_0/R_2, DDB_0/R_3, DDB_0/R_4, DDB_0/R_5, DDB_1/S_21, DDB_2/S_22, DDB_3/S_23, DDB_4/S_24, DDB_1/S_25
+  TRACE_VALUE_MONITOR_FORCE: DDB_1/S_1, DDB_2/S_2, DDB_3/S_3, DDB_4/S_4, DDB_1/S_5, DDB_2/S_6, DDB_3/S_7, DDB_4/S_8, DDB_1/S_9, DDB_2/S_10
+  MONITOR_VALUE: DDB_3/S_11, DDB_4/S_12, DDB_1/S_13, DDB_2/S_14, DDB_3/S_15, DDB_4/S_16, DDB_1/S_17, DDB_2/S_18, DDB_3/S_19, DDB_4/S_20
+Exact FORCE values (restoration checked by original controller):
+  S_1: 223 -> 10
+  S_10: 226 -> 20
+  S_2: 224 -> 10
+  S_3: 225 -> 10
+  S_4: 226 -> 10
+  S_5: 227 -> 10
+  S_6: 223 -> 20
+  S_7: 226 -> 20
+  S_8: 223 -> 20
+  S_9: 225 -> 20
+UDP expectations include stable downstream FORCE propagation from the scenario DAG.
+Original validator and separate Counter-bounded DAG binary assessment; ownership/ACK/restore checks apply. New runs are exploratory, not ACTIVE/RT-qualified.
+DAG_OBSERVATION_ORACLE=PREPARED
+GENERAL_PREPARATION=PASS; NATIVE_EXECUTION=NO
+S05_GENERAL_LAUNCHER_RC=0
+Evidence directory: /tmp/semantic_s06_utuh2w5g/relocated student home/Relocated S06/S05_DEBUG_ACTIVE/runs/S05_DEBUG_ACTIVE_N5_M5_P5_SEED222_C222_F22_D20_26112026210424
+S05_STATIC_INTEGRITY=PASS
+REGRESSION_CASE=04 LABEL=Original 29-FORCE reproduction
+SCENARIO_NAME=S05_DEBUG_ACTIVE_N6_M6_P6_SEED222_C222_F120_D20_26112026210425
+PLAN_FILE=/tmp/semantic_s06_utuh2w5g/relocated student home/Relocated S06/S05_DEBUG_ACTIVE/runs/plans/S05_996bf5192a13_MINIMAL_d5a4c24d644615df.json
+PLAN_SHA256=d5a4c24d644615dfa57876c7f35ac971f593ad5c564927bf831d5e2298b3d5f4
+PLAN_COUNTS={"force": 29, "monitor": 29, "selected": 45, "trace": 45, "value": 45}
+SCOPE={"active_s": 30, "budget": {"available_command_s": 17.9, "command_gap_ms": 30, "control_window_s": 30.0, "counts": {"force": 29, "monitor": 29, "selected": 45, "trace": 45, "value": 45}, "feasible": true, "guaranteed_completion": false, "margin_s": 5.15, "native_execution_authorized": false, "protocol": "exploratory", "reserve_s": 12.1, "status": "ESTIMATE_WITH_MARGIN", "tcp_command_count": 426, "tcp_minimum_s": 12.75}, "counter_probe_count": 116, "gap_s": 0.03, "mode": "SEQUENTIAL_PHASES", "native_s": 105, "outer_s": 122, "readback_s": 0.05, "scenario_duration_s": 20, "udp_drain_reserve_s": 4.0}
+PREPARATION_AUTHORITY=OFFLINE_ONLY; NATIVE_EXECUTION=NO
+Private experiment directory: /tmp/semantic_s06_utuh2w5g/relocated student home/Relocated S06/S05_DEBUG_ACTIVE/runs/S05_DEBUG_ACTIVE_N6_M6_P6_SEED222_C222_F120_D20_26112026210425
+S05_STATIC_INTEGRITY=PASS
+GENERAL_PLAN_IDENTITY=PASS
+Scenario: S05_DEBUG_ACTIVE_N6_M6_P6_SEED222_C222_F120_D20_26112026210425
+Experiment: S05_DEBUG_ACTIVE_N6_M6_P6_SEED222_C222_F120_D20_26112026210425
+
+=== S05 PRIVATE EXPERIMENT — REVIEW ===
+45 recorded signals | 120 Hz | MINIMAL
+Prudential region: INSIDE — experimental attempt, not a guaranteed PASS.
+Debug: TRACE=45, MONITOR=29, FORCE=29, VALUE=45
+MONITOR period: 250 ms
+Observation: SEQUENTIAL_PHASES (no same-cycle or RT claim).
+Sequential UDP reception continues through OFF; bounded drain reserve: 4.0 s.
+Semantic evidence: 116 paced read-only Counter probes around FORCE/UNFORCE.
+Scenario duration: 20 s; private native window: 105 s; active window: 30 s.
+TCP pacing: 30 ms; estimated margin: 5.15 s (not a guarantee).
+Selected signal operations (authenticated sources):
+  COMBINED: DDB_0/Counter, DDB_0/Time, Timings/State1_Thread1_CycleTime, DDB_0/R_1, DDB_0/R_2, DDB_0/R_3, DDB_0/R_4, DDB_0/R_5, DDB_0/R_6, DDB_1/S_1, DDB_2/S_2, DDB_3/S_3, DDB_4/S_4, DDB_5/S_5, DDB_1/S_6, DDB_1/S_36
+  TRACE_VALUE_MONITOR_FORCE: DDB_2/S_7, DDB_3/S_8, DDB_4/S_9, DDB_5/S_10, DDB_1/S_11, DDB_2/S_12, DDB_3/S_13, DDB_4/S_14, DDB_5/S_15, DDB_1/S_16, DDB_2/S_17, DDB_3/S_18, DDB_4/S_19, DDB_5/S_20, DDB_1/S_21, DDB_2/S_22, DDB_3/S_23, DDB_4/S_24, DDB_5/S_25, DDB_1/S_26, DDB_2/S_27, DDB_3/S_28, DDB_4/S_29, DDB_5/S_30, DDB_1/S_31, DDB_2/S_32, DDB_3/S_33, DDB_4/S_34, DDB_5/S_35
+Exact FORCE values (restoration checked by original controller):
+  S_10: 225 -> 2
+  S_11: 226 -> 2
+  S_12: 228 -> 2
+  S_13: 223 -> 2
+  S_14: 224 -> 2
+  S_15: 226 -> 2
+  S_16: 224 -> 2
+  S_17: 227 -> 2
+  S_18: 226 -> 2
+  S_19: 223 -> 2
+  S_20: 224 -> 2
+  S_21: 227 -> 2
+  S_22: 228 -> 2
+  S_23: 226 -> 2
+  S_24: 226 -> 2
+  S_25: 225 -> 2
+  S_26: 223 -> 2
+  S_27: 224 -> 2
+  S_28: 225 -> 2
+  S_29: 224 -> 2
+  S_30: 226 -> 2
+  S_31: 224 -> 2
+  S_32: 223 -> 2
+  S_33: 224 -> 2
+  S_34: 223 -> 2
+  S_35: 224 -> 2
+  S_7: 223 -> 222
+  S_8: 226 -> 2
+  S_9: 224 -> 2
+UDP expectations include stable downstream FORCE propagation from the scenario DAG.
+Original validator and separate Counter-bounded DAG binary assessment; ownership/ACK/restore checks apply. New runs are exploratory, not ACTIVE/RT-qualified.
+DAG_OBSERVATION_ORACLE=PREPARED
+GENERAL_PREPARATION=PASS; NATIVE_EXECUTION=NO
+S05_GENERAL_LAUNCHER_RC=0
+Evidence directory: /tmp/semantic_s06_utuh2w5g/relocated student home/Relocated S06/S05_DEBUG_ACTIVE/runs/S05_DEBUG_ACTIVE_N6_M6_P6_SEED222_C222_F120_D20_26112026210425
+S05_STATIC_INTEGRITY=PASS
+REGRESSION_CASE=05 LABEL=37-FORCE repeatability
+SCENARIO_NAME=S05_DEBUG_ACTIVE_N6_M6_P6_SEED222_C222_F120_D20_26112026210426
+PLAN_FILE=/tmp/semantic_s06_utuh2w5g/relocated student home/Relocated S06/S05_DEBUG_ACTIVE/runs/plans/S05_996bf5192a13_MINIMAL_e9b9ce27eda06850.json
+PLAN_SHA256=e9b9ce27eda068509f2687c71b70c89be5052ea8ea2bb08af232ebeadff3aa0f
+PLAN_COUNTS={"force": 37, "monitor": 37, "selected": 45, "trace": 45, "value": 45}
+SCOPE={"active_s": 33, "budget": {"available_command_s": 20.9, "command_gap_ms": 30, "control_window_s": 33.0, "counts": {"force": 37, "monitor": 37, "selected": 45, "trace": 45, "value": 45}, "feasible": true, "guaranteed_completion": false, "margin_s": 5.75, "native_execution_authorized": false, "protocol": "exploratory", "reserve_s": 12.1, "status": "ESTIMATE_WITH_MARGIN", "tcp_command_count": 506, "tcp_minimum_s": 15.15}, "counter_probe_count": 148, "gap_s": 0.03, "mode": "SEQUENTIAL_PHASES", "native_s": 108, "outer_s": 125, "readback_s": 0.05, "scenario_duration_s": 20, "udp_drain_reserve_s": 4.0}
+PREPARATION_AUTHORITY=OFFLINE_ONLY; NATIVE_EXECUTION=NO
+Private experiment directory: /tmp/semantic_s06_utuh2w5g/relocated student home/Relocated S06/S05_DEBUG_ACTIVE/runs/S05_DEBUG_ACTIVE_N6_M6_P6_SEED222_C222_F120_D20_26112026210426
+S05_STATIC_INTEGRITY=PASS
+GENERAL_PLAN_IDENTITY=PASS
+Scenario: S05_DEBUG_ACTIVE_N6_M6_P6_SEED222_C222_F120_D20_26112026210426
+Experiment: S05_DEBUG_ACTIVE_N6_M6_P6_SEED222_C222_F120_D20_26112026210426
+
+=== S05 PRIVATE EXPERIMENT — REVIEW ===
+45 recorded signals | 120 Hz | MINIMAL
+Prudential region: INSIDE — experimental attempt, not a guaranteed PASS.
+Debug: TRACE=45, MONITOR=37, FORCE=37, VALUE=45
+MONITOR period: 250 ms
+Observation: SEQUENTIAL_PHASES (no same-cycle or RT claim).
+Sequential UDP reception continues through OFF; bounded drain reserve: 4.0 s.
+Semantic evidence: 148 paced read-only Counter probes around FORCE/UNFORCE.
+Scenario duration: 20 s; private native window: 108 s; active window: 33 s.
+TCP pacing: 30 ms; estimated margin: 5.75 s (not a guarantee).
+Selected signal operations (authenticated sources):
+  COMBINED: DDB_0/Counter, DDB_0/Time, Timings/State1_Thread1_CycleTime, DDB_2/S_7, DDB_1/S_11, DDB_3/S_13, DDB_5/S_15, DDB_3/S_18
+  TRACE_VALUE_MONITOR_FORCE: DDB_0/R_1, DDB_0/R_2, DDB_0/R_3, DDB_0/R_4, DDB_0/R_5, DDB_0/R_6, DDB_1/S_1, DDB_2/S_2, DDB_3/S_3, DDB_4/S_4, DDB_5/S_5, DDB_1/S_6, DDB_3/S_8, DDB_4/S_9, DDB_5/S_10, DDB_2/S_12, DDB_4/S_14, DDB_1/S_16, DDB_2/S_17, DDB_4/S_19, DDB_5/S_20, DDB_1/S_21, DDB_2/S_22, DDB_3/S_23, DDB_4/S_24, DDB_5/S_25, DDB_1/S_26, DDB_2/S_27, DDB_3/S_28, DDB_4/S_29, DDB_5/S_30, DDB_1/S_31, DDB_2/S_32, DDB_3/S_33, DDB_4/S_34, DDB_5/S_35, DDB_1/S_36
+Exact FORCE values (restoration checked by original controller):
+  R_1: 223 -> 2
+  R_2: 224 -> 2
+  R_3: 225 -> 2
+  R_4: 226 -> 2
+  R_5: 227 -> 2
+  R_6: 228 -> 2
+  S_1: 223 -> 2
+  S_10: 225 -> 2
+  S_12: 228 -> 2
+  S_14: 224 -> 2
+  S_16: 224 -> 2
+  S_17: 227 -> 2
+  S_19: 223 -> 2
+  S_2: 224 -> 2
+  S_20: 224 -> 2
+  S_21: 227 -> 2
+  S_22: 228 -> 22
+  S_23: 226 -> 2
+  S_24: 226 -> 22
+  S_25: 225 -> 2
+  S_26: 223 -> 2
+  S_27: 224 -> 2
+  S_28: 225 -> 2
+  S_29: 224 -> 2
+  S_3: 225 -> 2
+  S_30: 226 -> 2
+  S_31: 224 -> 2
+  S_32: 223 -> 2
+  S_33: 224 -> 2
+  S_34: 223 -> 2
+  S_35: 224 -> 2
+  S_36: 224 -> 2
+  S_4: 226 -> 2
+  S_5: 227 -> 2
+  S_6: 228 -> 2
+  S_8: 226 -> 2
+  S_9: 224 -> 2
+UDP expectations include stable downstream FORCE propagation from the scenario DAG.
+Original validator and separate Counter-bounded DAG binary assessment; ownership/ACK/restore checks apply. New runs are exploratory, not ACTIVE/RT-qualified.
+DAG_OBSERVATION_ORACLE=PREPARED
+GENERAL_PREPARATION=PASS; NATIVE_EXECUTION=NO
+S05_GENERAL_LAUNCHER_RC=0
+Evidence directory: /tmp/semantic_s06_utuh2w5g/relocated student home/Relocated S06/S05_DEBUG_ACTIVE/runs/S05_DEBUG_ACTIVE_N6_M6_P6_SEED222_C222_F120_D20_26112026210426
+S05_STATIC_INTEGRITY=PASS
+REGRESSION_CASE=06 LABEL=Large disjoint simultaneous
+SCENARIO_NAME=S05_DEBUG_ACTIVE_N20_M20_P8_SEED222_C222_F77_D20_26112026210427
+PLAN_FILE=/tmp/semantic_s06_utuh2w5g/relocated student home/Relocated S06/S05_DEBUG_ACTIVE/runs/plans/S05_b1bc793274e3_MINIMAL_b9d648a5694fb227.json
+PLAN_SHA256=b9d648a5694fb227d365fb6df6d167f56854ec6f969b53c385459130de80c273
+PLAN_COUNTS={"force": 30, "monitor": 30, "selected": 63, "trace": 33, "value": 63}
+SCOPE={"active_s": 25, "budget": {"available_command_s": 18.4, "command_gap_ms": 30, "control_window_s": 25.0, "counts": {"force": 30, "monitor": 30, "selected": 63, "trace": 33, "value": 63}, "feasible": true, "guaranteed_completion": false, "margin_s": 5.53, "native_execution_authorized": false, "protocol": "exploratory", "reserve_s": 6.6, "status": "ESTIMATE_WITH_MARGIN", "tcp_command_count": 430, "tcp_minimum_s": 12.87}, "counter_probe_count": 120, "gap_s": 0.03, "mode": "SIMULTANEOUS_DISJOINT", "native_s": 100, "outer_s": 117, "readback_s": 0.05, "scenario_duration_s": 20, "udp_drain_reserve_s": 0.0}
+PREPARATION_AUTHORITY=OFFLINE_ONLY; NATIVE_EXECUTION=NO
+Private experiment directory: /tmp/semantic_s06_utuh2w5g/relocated student home/Relocated S06/S05_DEBUG_ACTIVE/runs/S05_DEBUG_ACTIVE_N20_M20_P8_SEED222_C222_F77_D20_26112026210427
+S05_STATIC_INTEGRITY=PASS
+GENERAL_PLAN_IDENTITY=PASS
+Scenario: S05_DEBUG_ACTIVE_N20_M20_P8_SEED222_C222_F77_D20_26112026210427
+Experiment: S05_DEBUG_ACTIVE_N20_M20_P8_SEED222_C222_F77_D20_26112026210427
+
+=== S05 PRIVATE EXPERIMENT — REVIEW ===
+171 recorded signals | 77 Hz | MINIMAL
+Prudential region: INSIDE — experimental attempt, not a guaranteed PASS.
+Debug: TRACE=33, MONITOR=30, FORCE=30, VALUE=63
+MONITOR period: 500 ms
+Observation: SIMULTANEOUS_DISJOINT (no same-cycle or RT claim).
+Semantic evidence: 120 paced read-only Counter probes around FORCE/UNFORCE.
+Scenario duration: 20 s; private native window: 100 s; active window: 25 s.
+TCP pacing: 30 ms; estimated margin: 5.53 s (not a guarantee).
+Selected signal operations (authenticated sources):
+  COMBINED: DDB_0/Counter, DDB_0/Time, Timings/State1_Thread1_CycleTime, DDB_12/S_31, DDB_13/S_32, DDB_14/S_33, DDB_15/S_34, DDB_16/S_35, DDB_17/S_36, DDB_18/S_37, DDB_19/S_38, DDB_1/S_39, DDB_2/S_40, DDB_3/S_41, DDB_4/S_42, DDB_5/S_43, DDB_6/S_44, DDB_7/S_45, DDB_8/S_46, DDB_9/S_47, DDB_10/S_48, DDB_11/S_49, DDB_12/S_50, DDB_13/S_51, DDB_14/S_52, DDB_15/S_53, DDB_16/S_54, DDB_17/S_55, DDB_18/S_56, DDB_19/S_57, DDB_1/S_58, DDB_2/S_59, DDB_3/S_60
+  VALUE_MONITOR_FORCE: DDB_1/S_1, DDB_2/S_2, DDB_3/S_3, DDB_4/S_4, DDB_5/S_5, DDB_6/S_6, DDB_7/S_7, DDB_8/S_8, DDB_9/S_9, DDB_10/S_10, DDB_11/S_11, DDB_12/S_12, DDB_13/S_13, DDB_14/S_14, DDB_15/S_15, DDB_16/S_16, DDB_17/S_17, DDB_18/S_18, DDB_19/S_19, DDB_1/S_20, DDB_2/S_21, DDB_3/S_22, DDB_4/S_23, DDB_5/S_24, DDB_6/S_25, DDB_7/S_26, DDB_8/S_27, DDB_9/S_28, DDB_10/S_29, DDB_11/S_30
+Exact FORCE values (restoration checked by original controller):
+  S_1: 223 -> 2
+  S_10: 224 -> 2
+  S_11: 230 -> 2
+  S_12: 225 -> 2
+  S_13: 226 -> 2
+  S_14: 227 -> 2
+  S_15: 229 -> 2
+  S_16: 230 -> 22
+  S_17: 225 -> 22
+  S_18: 229 -> 22
+  S_19: 230 -> 22
+  S_2: 224 -> 2
+  S_20: 226 -> 22
+  S_21: 228 -> 22
+  S_22: 230 -> 22
+  S_23: 223 -> 22
+  S_24: 226 -> 22
+  S_25: 225 -> 22
+  S_26: 229 -> 22
+  S_27: 230 -> 22
+  S_28: 223 -> 22
+  S_29: 227 -> 22
+  S_3: 225 -> 2
+  S_30: 229 -> 22
+  S_4: 226 -> 2
+  S_5: 227 -> 2
+  S_6: 228 -> 2
+  S_7: 229 -> 2
+  S_8: 230 -> 2
+  S_9: 223 -> 2
+UDP expectations include stable downstream FORCE propagation from the scenario DAG.
+Original validator and separate Counter-bounded DAG binary assessment; ownership/ACK/restore checks apply. New runs are exploratory, not ACTIVE/RT-qualified.
+DAG_OBSERVATION_ORACLE=PREPARED
+GENERAL_PREPARATION=PASS; NATIVE_EXECUTION=NO
+S05_GENERAL_LAUNCHER_RC=0
+Evidence directory: /tmp/semantic_s06_utuh2w5g/relocated student home/Relocated S06/S05_DEBUG_ACTIVE/runs/S05_DEBUG_ACTIVE_N20_M20_P8_SEED222_C222_F77_D20_26112026210427
+S05_STATIC_INTEGRITY=PASS
+REGRESSION_CASE=S06_113 LABEL=Prior S06 successful 113-signal selection; new scope
+SCENARIO_NAME=S05_DEBUG_ACTIVE_N10_M10_P10_SEED222_C222_F20_D20_26112026210428
+PLAN_FILE=/tmp/semantic_s06_utuh2w5g/relocated student home/Relocated S06/S05_DEBUG_ACTIVE/runs/plans/S05_e0bc886dc734_MINIMAL_451386d45f5de934.json
+PLAN_SHA256=451386d45f5de93488d693b5cdee4c55aae4649c5a7d635a9fbcb94ac335b183
+PLAN_COUNTS={"force": 48, "monitor": 48, "selected": 113, "trace": 113, "value": 113}
+SCOPE={"active_s": 42, "budget": {"available_command_s": 29.8, "command_gap_ms": 30, "control_window_s": 42.0, "counts": {"force": 48, "monitor": 48, "selected": 113, "trace": 113, "value": 113}, "feasible": true, "guaranteed_completion": false, "margin_s": 5.23, "native_execution_authorized": false, "protocol": "exploratory", "reserve_s": 12.2, "status": "ESTIMATE_WITH_MARGIN", "tcp_command_count": 820, "tcp_minimum_s": 24.57}, "counter_probe_count": 192, "gap_s": 0.03, "mode": "SEQUENTIAL_PHASES", "native_s": 117, "outer_s": 134, "readback_s": 0.1, "scenario_duration_s": 20, "udp_drain_reserve_s": 4.0}
+PREPARATION_AUTHORITY=OFFLINE_ONLY; NATIVE_EXECUTION=NO
+Private experiment directory: /tmp/semantic_s06_utuh2w5g/relocated student home/Relocated S06/S05_DEBUG_ACTIVE/runs/S05_DEBUG_ACTIVE_N10_M10_P10_SEED222_C222_F20_D20_26112026210429
+S05_STATIC_INTEGRITY=PASS
+GENERAL_PLAN_IDENTITY=PASS
+Scenario: S05_DEBUG_ACTIVE_N10_M10_P10_SEED222_C222_F20_D20_26112026210428
+Experiment: S05_DEBUG_ACTIVE_N10_M10_P10_SEED222_C222_F20_D20_26112026210429
+
+=== S05 PRIVATE EXPERIMENT — REVIEW ===
+113 recorded signals | 20 Hz | MINIMAL
+Prudential region: INSIDE — experimental attempt, not a guaranteed PASS.
+Debug: TRACE=113, MONITOR=48, FORCE=48, VALUE=113
+MONITOR period: 500 ms
+Observation: SEQUENTIAL_PHASES (no same-cycle or RT claim).
+Sequential UDP reception continues through OFF; bounded drain reserve: 4.0 s.
+Semantic evidence: 192 paced read-only Counter probes around FORCE/UNFORCE.
+Scenario duration: 20 s; private native window: 117 s; active window: 42 s.
+TCP pacing: 30 ms; estimated margin: 5.23 s (not a guarantee).
+Selected signal operations (authenticated sources):
+  COMBINED: DDB_0/Counter, DDB_0/Time, Timings/State1_Thread1_CycleTime, DDB_0/R_1, DDB_0/R_2, DDB_0/R_3, DDB_0/R_4, DDB_0/R_5, DDB_0/R_6, DDB_0/R_7, DDB_0/R_8, DDB_0/R_9, DDB_0/R_10, DDB_1/S_1, DDB_2/S_2, DDB_3/S_3, DDB_4/S_4, DDB_5/S_5, DDB_6/S_6, DDB_7/S_7, DDB_8/S_8, DDB_9/S_9, DDB_1/S_10, DDB_2/S_11, DDB_3/S_12, DDB_4/S_13, DDB_5/S_14, DDB_6/S_15, DDB_7/S_16, DDB_8/S_17, DDB_9/S_18, DDB_1/S_19, DDB_2/S_20, DDB_3/S_21, DDB_4/S_22, DDB_5/S_23, DDB_9/S_72, DDB_1/S_73, DDB_2/S_74, DDB_3/S_75, DDB_4/S_76, DDB_5/S_77, DDB_6/S_78, DDB_7/S_79, DDB_8/S_80, DDB_9/S_81, DDB_1/S_82, DDB_2/S_83, DDB_3/S_84, DDB_4/S_85, DDB_5/S_86, DDB_6/S_87, DDB_7/S_88, DDB_8/S_89, DDB_9/S_90, DDB_1/S_91, DDB_2/S_92, DDB_3/S_93, DDB_4/S_94, DDB_5/S_95, DDB_6/S_96, DDB_7/S_97, DDB_8/S_98, DDB_9/S_99, DDB_1/S_100
+  TRACE_VALUE_MONITOR_FORCE: DDB_6/S_24, DDB_7/S_25, DDB_8/S_26, DDB_9/S_27, DDB_1/S_28, DDB_2/S_29, DDB_3/S_30, DDB_4/S_31, DDB_5/S_32, DDB_6/S_33, DDB_7/S_34, DDB_8/S_35, DDB_9/S_36, DDB_1/S_37, DDB_2/S_38, DDB_3/S_39, DDB_4/S_40, DDB_5/S_41, DDB_6/S_42, DDB_7/S_43, DDB_8/S_44, DDB_9/S_45, DDB_1/S_46, DDB_2/S_47, DDB_3/S_48, DDB_4/S_49, DDB_5/S_50, DDB_6/S_51, DDB_7/S_52, DDB_8/S_53, DDB_9/S_54, DDB_1/S_55, DDB_2/S_56, DDB_3/S_57, DDB_4/S_58, DDB_5/S_59, DDB_6/S_60, DDB_7/S_61, DDB_8/S_62, DDB_9/S_63, DDB_1/S_64, DDB_2/S_65, DDB_3/S_66, DDB_4/S_67, DDB_5/S_68, DDB_6/S_69, DDB_7/S_70, DDB_8/S_71
+Exact FORCE values (restoration checked by original controller):
+  S_24: 223 -> 11
+  S_25: 224 -> 2
+  S_26: 227 -> 3
+  S_27: 229 -> 3
+  S_28: 225 -> 3
+  S_29: 230 -> 3
+  S_30: 226 -> 3
+  S_31: 224 -> 3
+  S_32: 228 -> 3
+  S_33: 223 -> 3
+  S_34: 225 -> 3
+  S_35: 230 -> 3
+  S_36: 231 -> 3
+  S_37: 230 -> 3
+  S_38: 231 -> 3
+  S_39: 230 -> 3
+  S_40: 227 -> 3
+  S_41: 231 -> 3
+  S_42: 224 -> 3
+  S_43: 226 -> 3
+  S_44: 223 -> 3
+  S_45: 226 -> 3
+  S_46: 228 -> 3
+  S_47: 230 -> 3
+  S_48: 231 -> 3
+  S_49: 230 -> 3
+  S_50: 230 -> 3
+  S_51: 223 -> 3
+  S_52: 225 -> 3
+  S_53: 226 -> 3
+  S_54: 223 -> 3
+  S_55: 227 -> 3
+  S_56: 226 -> 3
+  S_57: 224 -> 3
+  S_58: 231 -> 3
+  S_59: 230 -> 3
+  S_60: 230 -> 3
+  S_61: 224 -> 3
+  S_62: 223 -> 3
+  S_63: 224 -> 3
+  S_64: 229 -> 3
+  S_65: 230 -> 3
+  S_66: 231 -> 3
+  S_67: 223 -> 3
+  S_68: 231 -> 3
+  S_69: 227 -> 3
+  S_70: 230 -> 3
+  S_71: 226 -> 3
+UDP expectations include stable downstream FORCE propagation from the scenario DAG.
+Original validator and separate Counter-bounded DAG binary assessment; ownership/ACK/restore checks apply. New runs are exploratory, not ACTIVE/RT-qualified.
+DAG_OBSERVATION_ORACLE=PREPARED
+GENERAL_PREPARATION=PASS; NATIVE_EXECUTION=NO
+S05_GENERAL_LAUNCHER_RC=0
+Evidence directory: /tmp/semantic_s06_utuh2w5g/relocated student home/Relocated S06/S05_DEBUG_ACTIVE/runs/S05_DEBUG_ACTIVE_N10_M10_P10_SEED222_C222_F20_D20_26112026210429
+S06_REGRESSION_PLAN_PREPARATION=PASS; NATIVE_EXECUTION=NO

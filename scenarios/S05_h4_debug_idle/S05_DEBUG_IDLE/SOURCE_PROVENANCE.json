@@ -1,0 +1,160 @@
+{
+  "edition": "S05_DEBUG_IDLE",
+  "files": {
+    "debug_idle_menu.py": {
+      "sha256": "fa05c730b8a4605c29e61ab9837479388e9846a36b103e6d63f4757af39dc3e9",
+      "source": "R1.2 path-clean candidate: debug_idle_menu.py",
+      "transformation": "R5: authenticate updated S05 launcher; menu and scientific result acceptance unchanged",
+      "upstream_sha256": "eb91eb5df72da35df5ab267b2301afa54f2ad38364d8d7f36e6caca9757a080a",
+      "previous_packaged_sha256": "f323f93d9fd62a37b416ded91e38141bb1335993dce756bd8229aca0b5838134"
+    },
+    "docs/UPSTREAM_CANDIDATE_NOTICES.md": {
+      "sha256": "3e6cec524094bbfa7ea392e3313894a3fa8dfa83b447e0e712b81b53ba12dbbf",
+      "source": "BENCHMARK_PLUS_A_R4_ACTIVE_I12_R1_3_TCP_LOOPBACK_NATIVE_PREVIEW_20261120(1).zip:benchmark-plus-r4/docs/R4_NOTICES.md",
+      "transformation": "R1.2: English upstream notice updated for sanitized candidate binaries",
+      "upstream_sha256": "0d4e45e86170ca34e0e9ba52127223facb5d24dcb71aa6fd0a849d15f8d4e0a4"
+    },
+    "suite/common/environment.sh": {
+      "sha256": "b979b14e22698e38d8b2e385839c1a300ff5cf0fde2ff343bcaaca29348acad0",
+      "source": "BENCHMARK_PLUS_A_R4_ACTIVE_I12_R1_3_TCP_LOOPBACK_NATIVE_PREVIEW_20261120(1).zip:benchmark-plus-r4/common/environment.sh"
+    },
+    "suite/common/marte_runner.sh": {
+      "sha256": "e8abcfbc64520721151c656d3fcb88109e913c3361ec1299fb6962445ca47bd1",
+      "source": "BENCHMARK_PLUS_A_R4_ACTIVE_I12_R1_3_TCP_LOOPBACK_NATIVE_PREVIEW_20261120(1).zip:benchmark-plus-r4/common/marte_runner.sh"
+    },
+    "suite/common/paths.sh": {
+      "sha256": "1049079ae1a43f3f49ec82dee3088e7bf6a138954bc44ae0b0b362896c1a7157",
+      "source": "BENCHMARK_PLUS_A_R4_ACTIVE_I12_R1_3_TCP_LOOPBACK_NATIVE_PREVIEW_20261120(1).zip:benchmark-plus-r4/common/paths.sh"
+    },
+    "suite/launcher/h4_marte_app_wrapper.sh": {
+      "sha256": "5a3e16885e9ece494bbe87748b5583c3289d7ade29f6ec004fb0b7a6657c7246",
+      "source": "S05_H4_DEBUG_IDLE_UBUNTU_PRIVATE_TRIAL_R1_2_LIGHT_20261120(1).zip:overlay/launcher/h4_marte_app_wrapper.sh"
+    },
+    "suite/launcher/s05_h4_debug_idle_entry.sh": {
+      "sha256": "827c65ad529223287c15e8b66662817ed5e78b2eb3594b40f398f6ad483d2fbc",
+      "source": "S05_H4_DEBUG_IDLE_UBUNTU_PRIVATE_TRIAL_R1_2_LIGHT_20261120(1).zip:overlay/launcher/s05_h4_debug_idle_entry.sh",
+      "transformation": "R5: accept named archives and authenticate reused adapter; original S05 runtime pins, approval gate and output-mode correction retained",
+      "upstream_sha256": "2ee12b133b957f6e60e0e576a7652b676ae1884b8e373c143be9593b56ae540b",
+      "previous_packaged_sha256": "d47b14d672f8b81e4a03a63f117c9d3ecf2c531a471a8c4d39da3e55b4c0b4df"
+    },
+    "suite/runtime/MARTe2-components/Build/x86-linux/Components/DataSources/FileDataSource/FileDataSource.so": {
+      "sha256": "3ce52c0fb90c5cc6e869dc3e5f689741003583fbc3c9bec2240282863b51732a",
+      "source": "BENCHMARK_PLUS_A_R4_ACTIVE_I12_R1_3_TCP_LOOPBACK_NATIVE_PREVIEW_20261120(1).zip:benchmark-plus-r4/runtime/MARTe2-components/Build/x86-linux/Components/DataSources/FileDataSource/FileDataSource.so",
+      "transformation": "R1.2: removed non-runtime DWARF debug data; sanitized C++ source-path diagnostics where present",
+      "upstream_sha256": "215d89438bcfcaf1944589589bcba64aa2c4d1c1f9110563138ada9976dd8b23"
+    },
+    "suite/runtime/MARTe2-components/Build/x86-linux/Components/DataSources/LinuxTimer/LinuxTimer.so": {
+      "sha256": "968b3bcc44eb71068384c2ad1bb394c23677c93ac051f9acf0fecf066e47c6bd",
+      "source": "BENCHMARK_PLUS_A_R4_ACTIVE_I12_R1_3_TCP_LOOPBACK_NATIVE_PREVIEW_20261120(1).zip:benchmark-plus-r4/runtime/MARTe2-components/Build/x86-linux/Components/DataSources/LinuxTimer/LinuxTimer.so",
+      "transformation": "R1.2: removed non-runtime DWARF debug data; sanitized C++ source-path diagnostics where present",
+      "upstream_sha256": "2d3837bc8ad0aa1d6708041950f4c0a4f2531e12ec06b9e6f371f1a4fc497188"
+    },
+    "suite/runtime/MARTe2-components/Build/x86-linux/Components/DataSources/LoggerDataSource/LoggerDataSource.so": {
+      "sha256": "148843281acf86b1365adc7f956b0d9c7fdd4f03698932283c494d0510f3edc4",
+      "source": "BENCHMARK_PLUS_A_R4_ACTIVE_I12_R1_3_TCP_LOOPBACK_NATIVE_PREVIEW_20261120(1).zip:benchmark-plus-r4/runtime/MARTe2-components/Build/x86-linux/Components/DataSources/LoggerDataSource/LoggerDataSource.so",
+      "transformation": "R1.2: removed non-runtime DWARF debug data; sanitized C++ source-path diagnostics where present",
+      "upstream_sha256": "15d3afbf2a98ea90bc15df7f3f206e1ac5e240fc58afbebd30e1c3c4d446c67e"
+    },
+    "suite/runtime/MARTe2-components/Build/x86-linux/Components/GAMs/ConstantGAM/ConstantGAM.so": {
+      "sha256": "85d44a5c06cac1cb2713d96afbfbf7eb2ed6d27ae27e0a4b291bcda5ec9fd1ad",
+      "source": "BENCHMARK_PLUS_A_R4_ACTIVE_I12_R1_3_TCP_LOOPBACK_NATIVE_PREVIEW_20261120(1).zip:benchmark-plus-r4/runtime/MARTe2-components/Build/x86-linux/Components/GAMs/ConstantGAM/ConstantGAM.so",
+      "transformation": "R1.2: removed non-runtime DWARF debug data; sanitized C++ source-path diagnostics where present",
+      "upstream_sha256": "3c14932fe3bfba6bf634b61150fc74972ef02702d5b9af66a331a3a43afb3a5f"
+    },
+    "suite/runtime/MARTe2-components/Build/x86-linux/Components/GAMs/IOGAM/IOGAM.so": {
+      "sha256": "037967b8a09b198a1df6feb4132eaece29a30a39cc27a823387649a88c553645",
+      "source": "BENCHMARK_PLUS_A_R4_ACTIVE_I12_R1_3_TCP_LOOPBACK_NATIVE_PREVIEW_20261120(1).zip:benchmark-plus-r4/runtime/MARTe2-components/Build/x86-linux/Components/GAMs/IOGAM/IOGAM.so",
+      "transformation": "R1.2: removed non-runtime DWARF debug data; sanitized C++ source-path diagnostics where present",
+      "upstream_sha256": "b940891700cc708a4ba4229326a76a026d60e1efb0377168420c2fc886729a53"
+    },
+    "suite/runtime/MARTe2/Build/x86-linux/App/MARTeApp.ex": {
+      "sha256": "272973357944cd13f15e5323915921b9d6c32a087680b7b65c0158c3ef8ecbf4",
+      "source": "BENCHMARK_PLUS_A_R4_ACTIVE_I12_R1_3_TCP_LOOPBACK_NATIVE_PREVIEW_20261120(1).zip:benchmark-plus-r4/runtime/MARTe2/Build/x86-linux/App/MARTeApp.ex",
+      "transformation": "R1.2: removed non-runtime DWARF debug data; sanitized C++ source-path diagnostics where present",
+      "upstream_sha256": "183d9f4f73ac2da14a8195494606919383ed7e33ff8ad834d32f23b4549b51de"
+    },
+    "suite/runtime/MARTe2/Build/x86-linux/Core/MARTe2.so": {
+      "sha256": "5e4d765e0a0fb4ec77c2a0b7f11b5a31625f5808e2cfaf5b8eaabfff01938719",
+      "source": "BENCHMARK_PLUS_A_R4_ACTIVE_I12_R1_3_TCP_LOOPBACK_NATIVE_PREVIEW_20261120(1).zip:benchmark-plus-r4/runtime/MARTe2/Build/x86-linux/Core/MARTe2.so",
+      "transformation": "R1.2: removed non-runtime DWARF debug data; sanitized C++ source-path diagnostics where present",
+      "upstream_sha256": "f1c39cd2c34211a72f6e164becd8f4baa6e7e1fd037fc2b587fd9a542d66d80b"
+    },
+    "suite/runtime/marte-debug/Build/x86-linux/Components/Interfaces/DebugService/libDebugService.so": {
+      "sha256": "627f67ef3cbb0a6ef12f2893fded7501d07142ba6266cb4332623265db2ad1d0",
+      "source": "BENCHMARK_PLUS_A_R4_ACTIVE_I12_R1_3_TCP_LOOPBACK_NATIVE_PREVIEW_20261120(1).zip:benchmark-plus-r4/runtime/marte-debug/Build/x86-linux/Components/Interfaces/DebugService/libDebugService.so"
+    },
+    "suite/runtime/marte-debug/Build/x86-linux/Components/Interfaces/TCPLogger/libTcpLogger.so": {
+      "sha256": "d93242797bb195fa14500f5e57501570499474e20c4a392f15064836a544e1ff",
+      "source": "BENCHMARK_PLUS_A_R4_ACTIVE_I12_R1_3_TCP_LOOPBACK_NATIVE_PREVIEW_20261120(1).zip:benchmark-plus-r4/runtime/marte-debug/Build/x86-linux/Components/Interfaces/TCPLogger/libTcpLogger.so",
+      "transformation": "R1.2: removed non-runtime DWARF debug data; sanitized C++ source-path diagnostics where present",
+      "upstream_sha256": "c8581ac86a8217cf89ea7c708a2d1f9316f258223fdbf27f932eacc4f6174f0b"
+    },
+    "suite/scenarios/S05_academic/s05.py": {
+      "sha256": "5309a54107a1118d888a3a7bab671f002011e3c4ca0f7f05c6545181c9434143",
+      "source": "S05_PORTABLE_MODULE_R1_20261120(1).zip:overlay/scenarios/S05_academic/s05.py",
+      "previous_packaged_sha256": "fefadcbae99b1b6900fb34bbb75e7e97b2ff3cb3182c0eba6d0dca48d4020d2b",
+      "transformation": "R5: byte-for-byte reuse of authenticated S06 Debug IDLE readable-name generator; model/config generation unchanged",
+      "reuse_source": "Benchmark+ R4: scenarios/S06_h4_debug_idle/S05_DEBUG_IDLE/suite/scenarios/S05_academic/s05.py",
+      "reuse_source_sha256": "5309a54107a1118d888a3a7bab671f002011e3c4ca0f7f05c6545181c9434143"
+    },
+    "suite/scenarios/S05_academic/s05_debug_idle_adapter.py": {
+      "sha256": "2afdeb7ac026a0dcaf98acc9ce0b1e90fa47d7e7b676944580ef13d3cdb65232",
+      "source": "S05_H4_DEBUG_IDLE_UBUNTU_PRIVATE_TRIAL_R1_2_LIGHT_20261120(1).zip:overlay/scenarios/S05_academic/s05_debug_idle_adapter.py",
+      "previous_packaged_sha256": "6f0c7b45fd9243e2090632073f57bc7817c63dc75575442b9b5012847abe114c",
+      "transformation": "R5: byte-for-byte reuse of authenticated S06 Debug IDLE adapter for named and legacy scenario archives",
+      "reuse_source": "Benchmark+ R4: scenarios/S06_h4_debug_idle/S05_DEBUG_IDLE/suite/scenarios/S05_academic/s05_debug_idle_adapter.py",
+      "reuse_source_sha256": "2afdeb7ac026a0dcaf98acc9ce0b1e90fa47d7e7b676944580ef13d3cdb65232"
+    },
+    "suite/scenarios/S05_academic/s05_h4_debug_evidence.py": {
+      "sha256": "02480fecc6154901f513d154cef256c4cc148f708442eab31f65b1b088821d7f",
+      "source": "S05_H4_DEBUG_IDLE_UBUNTU_PRIVATE_TRIAL_R1_2_LIGHT_20261120(1).zip:overlay/scenarios/S05_academic/s05_h4_debug_evidence.py"
+    },
+    "suite/scenarios/S05_academic/scenarios/S05_18fec52d77c2/SHA256SUMS.txt": {
+      "sha256": "84b40bd5b5fd1f5a19bd1974864aeea56cba4ee29d01c26e05838ae74c8f211c",
+      "source": "S05_PORTABLE_MODULE_R1_20261120(1).zip:overlay/scenarios/S05_academic/scenarios/S05_18fec52d77c2/SHA256SUMS.txt"
+    },
+    "suite/scenarios/S05_academic/scenarios/S05_18fec52d77c2/scenario.json": {
+      "sha256": "738cdc632acf41a29537f5001a3145ec62fa0560ee6c1668e0219f39e4ddeaab",
+      "source": "S05_PORTABLE_MODULE_R1_20261120(1).zip:overlay/scenarios/S05_academic/scenarios/S05_18fec52d77c2/scenario.json"
+    },
+    "suite/scenarios/S05_academic/scenarios/S05_18fec52d77c2/scenario.marte": {
+      "sha256": "b1beb7e42d4954b50819b3fe64dea76c40a625f3abc40ee5e3535ebde25aff4a",
+      "source": "S05_PORTABLE_MODULE_R1_20261120(1).zip:overlay/scenarios/S05_academic/scenarios/S05_18fec52d77c2/scenario.marte"
+    },
+    "suite/scenarios/S05_academic/scenarios/S05_18fec52d77c2/scenario_DIAGNOSTIC.marte": {
+      "sha256": "47c38349dd0486419e95bb4e7f2f7cc385a00e0feca7316a398a148626ace128",
+      "source": "S05_PORTABLE_MODULE_R1_20261120(1).zip:overlay/scenarios/S05_academic/scenarios/S05_18fec52d77c2/scenario_DIAGNOSTIC.marte"
+    },
+    "suite/scenarios/S05_academic/scenarios/S05_18fec52d77c2/scenario_TEST.marte": {
+      "sha256": "04107c74d28b7c6e6e15ccfd869a467c661dfaf21e97ac5df6446125259fddfc",
+      "source": "S05_PORTABLE_MODULE_R1_20261120(1).zip:overlay/scenarios/S05_academic/scenarios/S05_18fec52d77c2/scenario_TEST.marte"
+    },
+    "suite/scenarios/S05_academic/scenarios/S05_18fec52d77c2/wiring.txt": {
+      "sha256": "938e80d5c4e216dd3907d6f72f2964d58a53e501af597253343fe1e9bcfc4b11",
+      "source": "S05_PORTABLE_MODULE_R1_20261120(1).zip:overlay/scenarios/S05_academic/scenarios/S05_18fec52d77c2/wiring.txt"
+    },
+    "suite/scenarios/S05_academic/validate_s05_binary.py": {
+      "sha256": "7d5be3481f7c00991833f3102d87b7389cf104f1267e02b13fdcba04e131d4b8",
+      "source": "S05_PORTABLE_MODULE_R1_20261120(1).zip:overlay/scenarios/S05_academic/validate_s05_binary.py"
+    }
+  },
+  "input_zips": {
+    "BENCHMARK_PLUS_A_R4_ACTIVE_I12_R1_3_TCP_LOOPBACK_NATIVE_PREVIEW_20261120(1).zip": "1a6ef32a2d04ad29d179666980352c5984c9aa97c5045563f7ce55059005fb09",
+    "S05_CORE_DEBUG_IDLE_MODE_SELECTOR_R0_OFFLINE_LIGHT_20261120.zip": "5abf78a61708d2aff7acf29266cb509257a7a0079b0cd6b76a50f9f261814b37",
+    "S05_H4_DEBUG_IDLE_UBUNTU_PRIVATE_TRIAL_R1_2_LIGHT_20261120(1).zip": "31ed37d9ef8735c849370d525687f651dd1b1887f648e1b95cff00b7812c1e12",
+    "S05_PORTABLE_MODULE_R1_20261120(1).zip": "137b8d6f07c8177fe2074372abdd303e5b4172f1b4a8be750ab87bde97b21a06"
+  },
+  "new_code": "start.py; debug_idle_menu.py (Debug IDLE only, derived from R0)",
+  "remediation": {
+    "candidate": "R1.2_PATH_CLEAN",
+    "details": "docs/R1_2_BINARY_PATH_CLEANING_EN.md",
+    "native_rerun": "PENDING_ON_UBUNTU",
+    "operational_python_shell_scenarios_unchanged": true,
+    "parent_zip_sha256": "5599cde598272804dbf45794a19864b4b6e39178286f0d255663748291ab00e1"
+  },
+  "r5_readable_names": {
+    "base_archive_sha256": "254391752bf9a05d84136a7863cc3bd981f3eaa54ae8da98d337952ab7e17426",
+    "scope": "S05 Debug IDLE naming only; no changes to original ELF, scientific validator, S06 producer, or runtime qualification",
+    "native_rerun": "PENDING_ON_UBUNTU"
+  }
+}

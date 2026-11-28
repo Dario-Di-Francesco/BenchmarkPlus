@@ -1,0 +1,41 @@
+S06 MARTe Debug ACTIVE R1.1.7 — original guided UI / extended ACTIVE
+Date: 2026-11-24. Private local DEV; native Ubuntu and RT NOT QUALIFIED.
+Base: S06_ACTIVE_CAMPAIGN_R1_1_6_20261124.zip
+SHA-256: 6c3fec05c3aebe603bff98791826d0c1e69b4f22a77268d57d7023a133b50195
+UI reference: S06_ACTIVE_DYNAMIC_R1_1_5_20261124.zip
+SHA-256: 07414ce08d64451179ddcc3dfba038d09a9ff8e0e0b424c077d291ade103bc09
+
+Actual production code delta from R1.1.6: only select_signals() in the
+embedded S05_DEBUG_ACTIVE/s05_student_flow.py. Its body matches R1.1.5
+exactly except that S06 uses the R1.1.6 per-signal force_allowed(row)
+predicate, with no single-target or leaf-only restriction. The original
+R4.2 guided UI module is byte-identical. No changes outside this function
+in production Python, shell scripts, binaries, or scientific components.
+S06 campaign engine, standalone menu, display, graph validator/controller,
+policy, and all nine native ELF objects are byte-identical to R1.1.6.
+All pre-existing file modes preserved. Standalone S05 legacy path unchanged.
+
+Actual regression execution on an isolated copy:
+S05: 274/274 PASS; S06: 117/117 PASS (total 391).
+Python AST parsing: 71/71. Bash syntax only: 7/7.
+Python audit guard blocked real socket creation, connect/bind, process signals,
+OS exec and native subprocesses (only Python -B and bash -n admitted).
+No native MARTe2, real FORCE/UNFORCE, or remote connection was executed.
+
+UI verification:
+- All 33 signals selected individually: complete shrinking catalog, exactly
+  33 per-signal selection prompts and 33 operation prompts, original numbering
+  and default choices, 30 individual FORCE value prompts.
+- All scientific R/S support FORCE, including roots, intermediate and terminal
+  signals; previous FORCE does not disable another eligible signal.
+- All 15 original operation choices; timers still read-only. Invalid timer
+  FORCE retries; no quick-select, group-operation or common-value menu.
+- Exact ordered input sequence, no leftover answers, same authenticated plan
+  digest as direct construction. MINIMAL and TEST. Cancel/reselect behavior.
+- Existing no-history DEVELOPMENT/ACCEPTANCE campaign tests, multi-force
+  graph propagation, cleanup, failure abort, known shutdown and FULL log
+  regressions preserved. All 274 original S05 tests unchanged.
+
+Native scope and operation/time budget are exactly those of R1.1.6.
+The complete campaign must still be tested on Ubuntu; offline/synthetic PASS
+is not a guarantee of native completion or RT qualification.

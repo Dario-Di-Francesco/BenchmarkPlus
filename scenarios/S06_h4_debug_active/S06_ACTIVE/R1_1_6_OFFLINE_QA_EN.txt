@@ -1,0 +1,30 @@
+S06 MARTe Debug ACTIVE R1.1.6 — offline QA (2026-11-24)
+Base: S06_ACTIVE_DYNAMIC_R1_1_5_20261124.zip
+SHA-256: 07414ce08d64451179ddcc3dfba038d09a9ff8e0e0b424c077d291ade103bc09
+
+Executed on isolated disposable copies, no native runtime, no real Debug TCP/UDP,
+no hardware target, no external network, no sudo.
+S05 original regression suite: 274/274 PASS.
+S06 regression and new graph/campaign suite: 114/114 PASS (28 new graph tests).
+Python syntax: 71 files PASS. Bash syntax: 7 files PASS.
+9/9 original ELF objects byte-identical; file permissions preserved.
+Original S05 scientific generator, binary validator, runner and launcher retained.
+
+Covered (synthetic protocol/transport, binary and sealed campaign fixtures):
+- Scenario N=5 M=5 P=5 seed=2222 frequency=18 duration=20 const=222.
+- All 33 signals and 30 scientific FORCE targets; shared and distinct force values.
+- Root and intermediate propagation, stable common plateau and restoration.
+- Typed replies and UDP decoding; malformed/forged observations and unknown values rejected.
+- Lost ACK, failed UNFORCE, socket ownership loss, timing budget and cleanup.
+- MINIMAL/TEST plan selection and all 8 combinations containing FORCE.
+- All-signal and bulk operation menus, no compulsory historical AD_HOC trial.
+- Fresh-history direct DEVELOPMENT=3 and ACCEPTANCE=10, sealed synthetic results.
+- Second-run failure aborts without launching the third; no automatic retry.
+- Known shutdown compatibility preserves official S05 FAIL verdicts.
+- Existing S05 legacy tests unchanged; native legacy scope not enlarged.
+
+Limits: local DEV 1–100 Hz, <=30 s, >=50 expected records, <=128 signals,
+realistic protocol/duration budget, timers read-only, exact integer float64 FORCE
+values distinct from baseline. Force count/terminal-only restrictions removed.
+No same-cycle atomicity or independent causality claimed for overlapping FORCE.
+Native Ubuntu execution is NOT TESTED. RT measurements remain NOT QUALIFIED.

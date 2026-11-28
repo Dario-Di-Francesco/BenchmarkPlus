@@ -1,0 +1,239 @@
+{
+  "active_new_code": [
+    "debug_active_menu.py",
+    "h4_i12_reuse.py",
+    "s05_active_bridge.py",
+    "s05_active_runtime.py",
+    "s05_debug_active_session.py",
+    "s05_h4_selection.py",
+    "s05_h4_udp.py",
+    "suite/launcher/s05_h4_debug_active_entry.sh",
+    "tests/test_s05_active_bridge_offline.py",
+    "tests/test_s05_active_offline.py",
+    "tests/test_s05_discovery_only_offline.py",
+    "tests/test_s05_dynamic_selection_offline.py",
+    "tests/test_s05_h4_reuse_offline.py",
+    "tests/test_s05_h4_udp_offline.py",
+    "tests/test_s05_launcher_heredocs_offline.py",
+    "tests/test_s05_menu_offline.py",
+    "tests/test_s05_private_active_once_offline.py",
+    "s05_active_validation.py",
+    "tests/test_s05_r07_dynamic_active_validation.py",
+    "s05_active_verdict.py",
+    "tests/test_s05_r07_single_verdict.py"
+  ],
+  "edition": "S05_DEBUG_ACTIVE_R0_7_STAGE3_8_ALL_RS_FORCE_SELECTION_OFFLINE_20261122",
+  "files": {
+    "docs/UPSTREAM_CANDIDATE_NOTICES.md": {
+      "sha256": "0d4e45e86170ca34e0e9ba52127223facb5d24dcb71aa6fd0a849d15f8d4e0a4",
+      "source": "BENCHMARK_PLUS_A_R4_ACTIVE_I12_R1_3_TCP_LOOPBACK_NATIVE_PREVIEW_20261120(1).zip:benchmark-plus-r4/docs/R4_NOTICES.md"
+    },
+    "suite/common/environment.sh": {
+      "sha256": "b979b14e22698e38d8b2e385839c1a300ff5cf0fde2ff343bcaaca29348acad0",
+      "source": "BENCHMARK_PLUS_A_R4_ACTIVE_I12_R1_3_TCP_LOOPBACK_NATIVE_PREVIEW_20261120(1).zip:benchmark-plus-r4/common/environment.sh"
+    },
+    "suite/common/marte_runner.sh": {
+      "sha256": "e8abcfbc64520721151c656d3fcb88109e913c3361ec1299fb6962445ca47bd1",
+      "source": "BENCHMARK_PLUS_A_R4_ACTIVE_I12_R1_3_TCP_LOOPBACK_NATIVE_PREVIEW_20261120(1).zip:benchmark-plus-r4/common/marte_runner.sh"
+    },
+    "suite/common/paths.sh": {
+      "sha256": "1049079ae1a43f3f49ec82dee3088e7bf6a138954bc44ae0b0b362896c1a7157",
+      "source": "BENCHMARK_PLUS_A_R4_ACTIVE_I12_R1_3_TCP_LOOPBACK_NATIVE_PREVIEW_20261120(1).zip:benchmark-plus-r4/common/paths.sh"
+    },
+    "suite/launcher/h4_marte_app_wrapper.sh": {
+      "sha256": "5a3e16885e9ece494bbe87748b5583c3289d7ade29f6ec004fb0b7a6657c7246",
+      "source": "S05_H4_DEBUG_IDLE_UBUNTU_PRIVATE_TRIAL_R1_2_LIGHT_20261120(1).zip:overlay/launcher/h4_marte_app_wrapper.sh"
+    },
+    "suite/runtime/MARTe2-components/Build/x86-linux/Components/DataSources/FileDataSource/FileDataSource.so": {
+      "sha256": "215d89438bcfcaf1944589589bcba64aa2c4d1c1f9110563138ada9976dd8b23",
+      "source": "BENCHMARK_PLUS_A_R4_ACTIVE_I12_R1_3_TCP_LOOPBACK_NATIVE_PREVIEW_20261120(1).zip:benchmark-plus-r4/runtime/MARTe2-components/Build/x86-linux/Components/DataSources/FileDataSource/FileDataSource.so"
+    },
+    "suite/runtime/MARTe2-components/Build/x86-linux/Components/DataSources/LinuxTimer/LinuxTimer.so": {
+      "sha256": "2d3837bc8ad0aa1d6708041950f4c0a4f2531e12ec06b9e6f371f1a4fc497188",
+      "source": "BENCHMARK_PLUS_A_R4_ACTIVE_I12_R1_3_TCP_LOOPBACK_NATIVE_PREVIEW_20261120(1).zip:benchmark-plus-r4/runtime/MARTe2-components/Build/x86-linux/Components/DataSources/LinuxTimer/LinuxTimer.so"
+    },
+    "suite/runtime/MARTe2-components/Build/x86-linux/Components/DataSources/LoggerDataSource/LoggerDataSource.so": {
+      "sha256": "15d3afbf2a98ea90bc15df7f3f206e1ac5e240fc58afbebd30e1c3c4d446c67e",
+      "source": "BENCHMARK_PLUS_A_R4_ACTIVE_I12_R1_3_TCP_LOOPBACK_NATIVE_PREVIEW_20261120(1).zip:benchmark-plus-r4/runtime/MARTe2-components/Build/x86-linux/Components/DataSources/LoggerDataSource/LoggerDataSource.so"
+    },
+    "suite/runtime/MARTe2-components/Build/x86-linux/Components/GAMs/ConstantGAM/ConstantGAM.so": {
+      "sha256": "3c14932fe3bfba6bf634b61150fc74972ef02702d5b9af66a331a3a43afb3a5f",
+      "source": "BENCHMARK_PLUS_A_R4_ACTIVE_I12_R1_3_TCP_LOOPBACK_NATIVE_PREVIEW_20261120(1).zip:benchmark-plus-r4/runtime/MARTe2-components/Build/x86-linux/Components/GAMs/ConstantGAM/ConstantGAM.so"
+    },
+    "suite/runtime/MARTe2-components/Build/x86-linux/Components/GAMs/IOGAM/IOGAM.so": {
+      "sha256": "b940891700cc708a4ba4229326a76a026d60e1efb0377168420c2fc886729a53",
+      "source": "BENCHMARK_PLUS_A_R4_ACTIVE_I12_R1_3_TCP_LOOPBACK_NATIVE_PREVIEW_20261120(1).zip:benchmark-plus-r4/runtime/MARTe2-components/Build/x86-linux/Components/GAMs/IOGAM/IOGAM.so"
+    },
+    "suite/runtime/MARTe2/Build/x86-linux/App/MARTeApp.ex": {
+      "sha256": "183d9f4f73ac2da14a8195494606919383ed7e33ff8ad834d32f23b4549b51de",
+      "source": "BENCHMARK_PLUS_A_R4_ACTIVE_I12_R1_3_TCP_LOOPBACK_NATIVE_PREVIEW_20261120(1).zip:benchmark-plus-r4/runtime/MARTe2/Build/x86-linux/App/MARTeApp.ex"
+    },
+    "suite/runtime/MARTe2/Build/x86-linux/Core/MARTe2.so": {
+      "sha256": "f1c39cd2c34211a72f6e164becd8f4baa6e7e1fd037fc2b587fd9a542d66d80b",
+      "source": "BENCHMARK_PLUS_A_R4_ACTIVE_I12_R1_3_TCP_LOOPBACK_NATIVE_PREVIEW_20261120(1).zip:benchmark-plus-r4/runtime/MARTe2/Build/x86-linux/Core/MARTe2.so"
+    },
+    "suite/runtime/marte-debug/Build/x86-linux/Components/Interfaces/DebugService/libDebugService.so": {
+      "sha256": "627f67ef3cbb0a6ef12f2893fded7501d07142ba6266cb4332623265db2ad1d0",
+      "source": "BENCHMARK_PLUS_A_R4_ACTIVE_I12_R1_3_TCP_LOOPBACK_NATIVE_PREVIEW_20261120(1).zip:benchmark-plus-r4/runtime/marte-debug/Build/x86-linux/Components/Interfaces/DebugService/libDebugService.so"
+    },
+    "suite/runtime/marte-debug/Build/x86-linux/Components/Interfaces/TCPLogger/libTcpLogger.so": {
+      "sha256": "c8581ac86a8217cf89ea7c708a2d1f9316f258223fdbf27f932eacc4f6174f0b",
+      "source": "BENCHMARK_PLUS_A_R4_ACTIVE_I12_R1_3_TCP_LOOPBACK_NATIVE_PREVIEW_20261120(1).zip:benchmark-plus-r4/runtime/marte-debug/Build/x86-linux/Components/Interfaces/TCPLogger/libTcpLogger.so"
+    },
+    "suite/scenarios/S05_academic/s05.py": {
+      "sha256": "fefadcbae99b1b6900fb34bbb75e7e97b2ff3cb3182c0eba6d0dca48d4020d2b",
+      "source": "S05_PORTABLE_MODULE_R1_20261120(1).zip:overlay/scenarios/S05_academic/s05.py"
+    },
+    "suite/scenarios/S05_academic/s05_debug_idle_adapter.py": {
+      "sha256": "6f0c7b45fd9243e2090632073f57bc7817c63dc75575442b9b5012847abe114c",
+      "source": "S05_H4_DEBUG_IDLE_UBUNTU_PRIVATE_TRIAL_R1_2_LIGHT_20261120(1).zip:overlay/scenarios/S05_academic/s05_debug_idle_adapter.py"
+    },
+    "suite/scenarios/S05_academic/s05_h4_debug_evidence.py": {
+      "sha256": "02480fecc6154901f513d154cef256c4cc148f708442eab31f65b1b088821d7f",
+      "source": "S05_H4_DEBUG_IDLE_UBUNTU_PRIVATE_TRIAL_R1_2_LIGHT_20261120(1).zip:overlay/scenarios/S05_academic/s05_h4_debug_evidence.py"
+    },
+    "suite/scenarios/S05_academic/scenarios/S05_18fec52d77c2/SHA256SUMS.txt": {
+      "sha256": "84b40bd5b5fd1f5a19bd1974864aeea56cba4ee29d01c26e05838ae74c8f211c",
+      "source": "S05_PORTABLE_MODULE_R1_20261120(1).zip:overlay/scenarios/S05_academic/scenarios/S05_18fec52d77c2/SHA256SUMS.txt"
+    },
+    "suite/scenarios/S05_academic/scenarios/S05_18fec52d77c2/scenario.json": {
+      "sha256": "738cdc632acf41a29537f5001a3145ec62fa0560ee6c1668e0219f39e4ddeaab",
+      "source": "S05_PORTABLE_MODULE_R1_20261120(1).zip:overlay/scenarios/S05_academic/scenarios/S05_18fec52d77c2/scenario.json"
+    },
+    "suite/scenarios/S05_academic/scenarios/S05_18fec52d77c2/scenario.marte": {
+      "sha256": "b1beb7e42d4954b50819b3fe64dea76c40a625f3abc40ee5e3535ebde25aff4a",
+      "source": "S05_PORTABLE_MODULE_R1_20261120(1).zip:overlay/scenarios/S05_academic/scenarios/S05_18fec52d77c2/scenario.marte"
+    },
+    "suite/scenarios/S05_academic/scenarios/S05_18fec52d77c2/scenario_DIAGNOSTIC.marte": {
+      "sha256": "47c38349dd0486419e95bb4e7f2f7cc385a00e0feca7316a398a148626ace128",
+      "source": "S05_PORTABLE_MODULE_R1_20261120(1).zip:overlay/scenarios/S05_academic/scenarios/S05_18fec52d77c2/scenario_DIAGNOSTIC.marte"
+    },
+    "suite/scenarios/S05_academic/scenarios/S05_18fec52d77c2/scenario_TEST.marte": {
+      "sha256": "04107c74d28b7c6e6e15ccfd869a467c661dfaf21e97ac5df6446125259fddfc",
+      "source": "S05_PORTABLE_MODULE_R1_20261120(1).zip:overlay/scenarios/S05_academic/scenarios/S05_18fec52d77c2/scenario_TEST.marte"
+    },
+    "suite/scenarios/S05_academic/scenarios/S05_18fec52d77c2/wiring.txt": {
+      "sha256": "938e80d5c4e216dd3907d6f72f2964d58a53e501af597253343fe1e9bcfc4b11",
+      "source": "S05_PORTABLE_MODULE_R1_20261120(1).zip:overlay/scenarios/S05_academic/scenarios/S05_18fec52d77c2/wiring.txt"
+    },
+    "suite/scenarios/S05_academic/validate_s05_binary.py": {
+      "sha256": "7d5be3481f7c00991833f3102d87b7389cf104f1267e02b13fdcba04e131d4b8",
+      "source": "S05_PORTABLE_MODULE_R1_20261120(1).zip:overlay/scenarios/S05_academic/validate_s05_binary.py"
+    }
+  },
+  "i12_light_archive_sha256": "f3c577c9cc5f6a0197331f104dbe7af5fc0c70027ce013327af8836d95c26986",
+  "input_zips": {
+    "BENCHMARK_PLUS_A_R4_ACTIVE_I12_R1_3_TCP_LOOPBACK_NATIVE_PREVIEW_20261120(1).zip": "1a6ef32a2d04ad29d179666980352c5984c9aa97c5045563f7ce55059005fb09",
+    "S05_CORE_DEBUG_IDLE_MODE_SELECTOR_R0_OFFLINE_LIGHT_20261120.zip": "5abf78a61708d2aff7acf29266cb509257a7a0079b0cd6b76a50f9f261814b37",
+    "S05_H4_DEBUG_IDLE_UBUNTU_PRIVATE_TRIAL_R1_2_LIGHT_20261120(1).zip": "31ed37d9ef8735c849370d525687f651dd1b1887f648e1b95cff00b7812c1e12",
+    "S05_PORTABLE_MODULE_R1_20261120(1).zip": "137b8d6f07c8177fe2074372abdd303e5b4172f1b4a8be750ab87bde97b21a06"
+  },
+  "native_bridge_code_integrated": true,
+  "native_bridge_enabled": false,
+  "native_execution_authorized": false,
+  "new_code": [
+    "debug_active_menu.py",
+    "s05_debug_active_session.py",
+    "h4_i12_reuse.py",
+    "s05_h4_selection.py",
+    "s05_h4_udp.py",
+    "suite/launcher/s05_h4_debug_active_entry.sh",
+    "tests/test_s05_active_offline.py",
+    "tests/test_s05_h4_reuse_offline.py",
+    "tests/test_s05_h4_udp_offline.py",
+    "tests/test_s05_menu_offline.py",
+    "tests/test_s05_r0738_all_rs_force_selection.py"
+  ],
+  "offline_synthetic_test_count": 183,
+  "original_h4_source_embedded_as_text": "docs/reference/S03H4_I12_R1_4_1_TRIAL_ONLY_REFERENCE.txt",
+  "parent_r0_2_zip_sha256": "0bd2f20496a74774a7cbc98981d422f6cae7160bdcb0d07222a3ab0a98e4b414",
+  "private_active_scope": {
+    "discovery": "EXACT_CANONICAL_TYPE_ID_REQUIRED_BEFORE_ANY_FORCE",
+    "enabled": "EXPLICIT_PRIVATE_ONE_SHOT_ONLY",
+    "force_value": "2001 (baseline 1001)",
+    "native_evidence": "NOT_YET_EXECUTED_OR_VALIDATED_ON_UBUNTU",
+    "original_science": "UNMODIFIED",
+    "ownership": "ORIGINAL_H4_I12_LOOPBACK_TCP_LISTENER_AND_ACCEPTED_SOCKET_PIN",
+    "protocol": "H4_TCP_REPLIES_AND_S05_FLOAT64_VALUE_UDP_ADAPTER",
+    "scenario_params": {
+      "CONST_VALUE": 1000,
+      "DURATION_MAX": 30,
+      "DURATION_MIN": 12,
+      "FREQ": 100,
+      "M": 1,
+      "N": 2,
+      "P": 2,
+      "SEED": 12345
+    },
+    "target": "S_1@DDB_1",
+    "unrestricted_execute": "DISABLED"
+  },
+  "r07_stage2_source_note": "S03-H4 R4.2 validator policies reused; original S05 binaries and scientific files unchanged; no H4 fixed-layout parser copied.",
+  "r0_4_delta": {
+    "changed": [
+      "s05_h4_selection.py",
+      "debug_active_menu.py",
+      "start.py",
+      "s05_active_runtime.py",
+      "suite/launcher/s05_h4_debug_active_entry.sh"
+    ],
+    "native_force_authorized": false,
+    "original_h4_functions": "unchanged",
+    "original_s05_science_and_runtime": "unchanged",
+    "scope": "dynamic signal count and bounded plan file only, offline"
+  },
+  "removed_upstream_legacy_entrypoints": [
+    "debug_idle_menu.py",
+    "suite/launcher/s05_h4_debug_idle_entry.sh"
+  ],
+  "runtime_alias_verified": false,
+  "s03_h4_exact_function_reuse": [
+    "TcpReplies",
+    "i11_features",
+    "i11_check_feature_constraints",
+    "_unique_json_pairs",
+    "i12_proc_identity",
+    "i12_record_private_session",
+    "i12_session_members",
+    "i12_linux_tcp_rows",
+    "i12_group_socket_inodes",
+    "i12_attest_force_tcp_owner",
+    "i12_tcp_and_udp_ports_clear",
+    "i12_shutdown_and_audit_owned_session"
+  ],
+  "s03_h4_i12_source_file_sha256": "fee22e9ef51667d3e02c88c7df4c52fe5877ff5e35c1fb1bd40c037d68a25f43",
+  "stage3_7_guided_menu": {
+    "adapted_module": "s05_h4_r42_guided.py",
+    "diagnostic_active_available": false,
+    "filewriter_student_source_prompt": false,
+    "full_unpaginated_signals": true,
+    "h4_r42_reference_sha256": "23574aaf0a90b0fef55db300d2601416d8270dde3b8da5930e600e0753342ca8",
+    "native_scope_expanded": false,
+    "new_focused_tests": 16,
+    "parent_s05_stage3_6_sha256": "90a052622069156898265104ecb9b50aac0ef3ea0481663cba0a7c10e39d919b",
+    "status": "offline candidate; native pending"
+  },
+  "stage3_8_force_policy": {
+    "known_shutdown": "UNALTERED_OFFICIAL_FAIL",
+    "menu_force_candidates": "authenticated float64 R_* and S_* producing DDB, all MINIMAL and TEST",
+    "multiple_force_plans": "OFFLINE_PREVIEW_ONLY",
+    "native_r_or_intermediate_force_qualification": "NOT_PERFORMED",
+    "native_smoke_scope": "UNCHANGED_SINGLE_S_1_2001_PRIVATE_MINIMAL",
+    "original_scientific_validator": "UNCHANGED"
+  },
+  "stage3_9_4_private_h4_live_rate_20261123": {
+    "native_h4_debugservice_rate_limit_cmd_s": 100,
+    "native_verdict": "NOT_YET_QUALIFIED",
+    "new_native_execution": false,
+    "original_scientific_and_h3_runner_unchanged": true,
+    "parent_archive": "S05_STAGE3_9_3_STUDENT_E2E_PRIVATE_CANDIDATE_20261122.zip",
+    "parent_archive_sha256": "132f73f7448f2c9af5c1e884246eb808b040a1c69d768c44ea8738059262a2fb",
+    "plan_sha256_unchanged": "f6c0b974f9864cdefc6c37978e8a414d3842333344645a5c7913dc9d171936cf",
+    "proposed_private_minimum_intercommand_gap_ms": 30,
+    "scope": "OFFLINE_PRIVATE_ONLY_EXACT_33_30",
+    "synthetic_tests_passed": 225
+  },
+  "student_release_authorized": false,
+  "upstream_archive_sha256": "5599cde598272804dbf45794a19864b4b6e39178286f0d255663748291ab00e1",
+  "upstream_edition": "S05_DEBUG_IDLE_R1_1"
+}

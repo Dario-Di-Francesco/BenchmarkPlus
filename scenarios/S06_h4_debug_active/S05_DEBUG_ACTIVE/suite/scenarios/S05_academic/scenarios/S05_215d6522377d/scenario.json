@@ -1,0 +1,670 @@
+{
+  "algorithm_id": "S05-POOL-PYRANDOM-ALLSIGNALS-PROFILES-2",
+  "config_sha256": "534aec1a22cfe3e62de24a94abc8981ac6be8d300bd240c29617f50ad01b5999",
+  "copies": [
+    {
+      "gam": "G_1",
+      "inputs": [
+        {
+          "name": "R_1",
+          "source": "DDB_0",
+          "value": 223,
+          "value_class": 1
+        },
+        {
+          "name": "R_2",
+          "source": "DDB_0",
+          "value": 224,
+          "value_class": 2
+        },
+        {
+          "name": "R_3",
+          "source": "DDB_0",
+          "value": 225,
+          "value_class": 3
+        },
+        {
+          "name": "R_4",
+          "source": "DDB_0",
+          "value": 226,
+          "value_class": 4
+        },
+        {
+          "name": "R_5",
+          "source": "DDB_0",
+          "value": 227,
+          "value_class": 5
+        }
+      ],
+      "outputs": [
+        {
+          "from_signal": "R_1",
+          "name": "S_1",
+          "producer": "G_1",
+          "source": "DDB_1",
+          "value": 223,
+          "value_class": 1
+        },
+        {
+          "from_signal": "R_2",
+          "name": "S_2",
+          "producer": "G_1",
+          "source": "DDB_2",
+          "value": 224,
+          "value_class": 2
+        },
+        {
+          "from_signal": "R_3",
+          "name": "S_3",
+          "producer": "G_1",
+          "source": "DDB_3",
+          "value": 225,
+          "value_class": 3
+        },
+        {
+          "from_signal": "R_4",
+          "name": "S_4",
+          "producer": "G_1",
+          "source": "DDB_4",
+          "value": 226,
+          "value_class": 4
+        },
+        {
+          "from_signal": "R_5",
+          "name": "S_5",
+          "producer": "G_1",
+          "source": "DDB_1",
+          "value": 227,
+          "value_class": 5
+        }
+      ]
+    },
+    {
+      "gam": "G_2",
+      "inputs": [
+        {
+          "name": "R_1",
+          "source": "DDB_0",
+          "value": 223,
+          "value_class": 1
+        },
+        {
+          "name": "R_4",
+          "source": "DDB_0",
+          "value": 226,
+          "value_class": 4
+        },
+        {
+          "name": "S_1",
+          "source": "DDB_1",
+          "value": 223,
+          "value_class": 1
+        },
+        {
+          "name": "S_3",
+          "source": "DDB_3",
+          "value": 225,
+          "value_class": 3
+        },
+        {
+          "name": "S_4",
+          "source": "DDB_4",
+          "value": 226,
+          "value_class": 4
+        }
+      ],
+      "outputs": [
+        {
+          "from_signal": "R_1",
+          "name": "S_6",
+          "producer": "G_2",
+          "source": "DDB_2",
+          "value": 223,
+          "value_class": 1
+        },
+        {
+          "from_signal": "R_4",
+          "name": "S_7",
+          "producer": "G_2",
+          "source": "DDB_3",
+          "value": 226,
+          "value_class": 4
+        },
+        {
+          "from_signal": "S_1",
+          "name": "S_8",
+          "producer": "G_2",
+          "source": "DDB_4",
+          "value": 223,
+          "value_class": 1
+        },
+        {
+          "from_signal": "S_3",
+          "name": "S_9",
+          "producer": "G_2",
+          "source": "DDB_1",
+          "value": 225,
+          "value_class": 3
+        },
+        {
+          "from_signal": "S_4",
+          "name": "S_10",
+          "producer": "G_2",
+          "source": "DDB_2",
+          "value": 226,
+          "value_class": 4
+        }
+      ]
+    },
+    {
+      "gam": "G_3",
+      "inputs": [
+        {
+          "name": "R_1",
+          "source": "DDB_0",
+          "value": 223,
+          "value_class": 1
+        },
+        {
+          "name": "R_2",
+          "source": "DDB_0",
+          "value": 224,
+          "value_class": 2
+        },
+        {
+          "name": "S_3",
+          "source": "DDB_3",
+          "value": 225,
+          "value_class": 3
+        },
+        {
+          "name": "S_7",
+          "source": "DDB_3",
+          "value": 226,
+          "value_class": 4
+        },
+        {
+          "name": "S_9",
+          "source": "DDB_1",
+          "value": 225,
+          "value_class": 3
+        }
+      ],
+      "outputs": [
+        {
+          "from_signal": "R_1",
+          "name": "S_11",
+          "producer": "G_3",
+          "source": "DDB_3",
+          "value": 223,
+          "value_class": 1
+        },
+        {
+          "from_signal": "R_2",
+          "name": "S_12",
+          "producer": "G_3",
+          "source": "DDB_4",
+          "value": 224,
+          "value_class": 2
+        },
+        {
+          "from_signal": "S_3",
+          "name": "S_13",
+          "producer": "G_3",
+          "source": "DDB_1",
+          "value": 225,
+          "value_class": 3
+        },
+        {
+          "from_signal": "S_7",
+          "name": "S_14",
+          "producer": "G_3",
+          "source": "DDB_2",
+          "value": 226,
+          "value_class": 4
+        },
+        {
+          "from_signal": "S_9",
+          "name": "S_15",
+          "producer": "G_3",
+          "source": "DDB_3",
+          "value": 225,
+          "value_class": 3
+        }
+      ]
+    },
+    {
+      "gam": "G_4",
+      "inputs": [
+        {
+          "name": "R_3",
+          "source": "DDB_0",
+          "value": 225,
+          "value_class": 3
+        },
+        {
+          "name": "R_4",
+          "source": "DDB_0",
+          "value": 226,
+          "value_class": 4
+        },
+        {
+          "name": "S_2",
+          "source": "DDB_2",
+          "value": 224,
+          "value_class": 2
+        },
+        {
+          "name": "S_9",
+          "source": "DDB_1",
+          "value": 225,
+          "value_class": 3
+        },
+        {
+          "name": "S_11",
+          "source": "DDB_3",
+          "value": 223,
+          "value_class": 1
+        }
+      ],
+      "outputs": [
+        {
+          "from_signal": "R_3",
+          "name": "S_16",
+          "producer": "G_4",
+          "source": "DDB_4",
+          "value": 225,
+          "value_class": 3
+        },
+        {
+          "from_signal": "R_4",
+          "name": "S_17",
+          "producer": "G_4",
+          "source": "DDB_1",
+          "value": 226,
+          "value_class": 4
+        },
+        {
+          "from_signal": "S_2",
+          "name": "S_18",
+          "producer": "G_4",
+          "source": "DDB_2",
+          "value": 224,
+          "value_class": 2
+        },
+        {
+          "from_signal": "S_9",
+          "name": "S_19",
+          "producer": "G_4",
+          "source": "DDB_3",
+          "value": 225,
+          "value_class": 3
+        },
+        {
+          "from_signal": "S_11",
+          "name": "S_20",
+          "producer": "G_4",
+          "source": "DDB_4",
+          "value": 223,
+          "value_class": 1
+        }
+      ]
+    },
+    {
+      "gam": "G_5",
+      "inputs": [
+        {
+          "name": "S_3",
+          "source": "DDB_3",
+          "value": 225,
+          "value_class": 3
+        },
+        {
+          "name": "S_6",
+          "source": "DDB_2",
+          "value": 223,
+          "value_class": 1
+        },
+        {
+          "name": "S_7",
+          "source": "DDB_3",
+          "value": 226,
+          "value_class": 4
+        },
+        {
+          "name": "S_12",
+          "source": "DDB_4",
+          "value": 224,
+          "value_class": 2
+        },
+        {
+          "name": "S_18",
+          "source": "DDB_2",
+          "value": 224,
+          "value_class": 2
+        }
+      ],
+      "outputs": [
+        {
+          "from_signal": "S_3",
+          "name": "S_21",
+          "producer": "G_5",
+          "source": "DDB_1",
+          "value": 225,
+          "value_class": 3
+        },
+        {
+          "from_signal": "S_6",
+          "name": "S_22",
+          "producer": "G_5",
+          "source": "DDB_2",
+          "value": 223,
+          "value_class": 1
+        },
+        {
+          "from_signal": "S_7",
+          "name": "S_23",
+          "producer": "G_5",
+          "source": "DDB_3",
+          "value": 226,
+          "value_class": 4
+        },
+        {
+          "from_signal": "S_12",
+          "name": "S_24",
+          "producer": "G_5",
+          "source": "DDB_4",
+          "value": 224,
+          "value_class": 2
+        },
+        {
+          "from_signal": "S_18",
+          "name": "S_25",
+          "producer": "G_5",
+          "source": "DDB_1",
+          "value": 224,
+          "value_class": 2
+        }
+      ]
+    }
+  ],
+  "estimated_binary_bytes": 112138,
+  "nominal_period_us": 45454,
+  "params": {
+    "CONST_VALUE": 222,
+    "DURATION": 20,
+    "FREQ": 22,
+    "M": 5,
+    "N": 5,
+    "P": 5,
+    "SEED": 222
+  },
+  "profiles": {
+    "DIAGNOSTIC": {
+      "filename": "scenario_DIAGNOSTIC.marte",
+      "sha256": "30001656171e0bed5c5cba6b4ec554c29f66404899870ed65e6dc1f9e315909d"
+    },
+    "MINIMAL": {
+      "filename": "scenario.marte",
+      "sha256": "534aec1a22cfe3e62de24a94abc8981ac6be8d300bd240c29617f50ad01b5999"
+    },
+    "TEST": {
+      "filename": "scenario_TEST.marte",
+      "sha256": "00c2cb7442ff80924487adb813058e0964dfc09a710dcc710d6d8fdb92647145"
+    }
+  },
+  "python_version": "3.13.5",
+  "roots": [
+    {
+      "name": "R_1",
+      "producer": "ConstantGAM",
+      "source": "DDB_0",
+      "value": 223,
+      "value_class": 1
+    },
+    {
+      "name": "R_2",
+      "producer": "ConstantGAM",
+      "source": "DDB_0",
+      "value": 224,
+      "value_class": 2
+    },
+    {
+      "name": "R_3",
+      "producer": "ConstantGAM",
+      "source": "DDB_0",
+      "value": 225,
+      "value_class": 3
+    },
+    {
+      "name": "R_4",
+      "producer": "ConstantGAM",
+      "source": "DDB_0",
+      "value": 226,
+      "value_class": 4
+    },
+    {
+      "name": "R_5",
+      "producer": "ConstantGAM",
+      "source": "DDB_0",
+      "value": 227,
+      "value_class": 5
+    }
+  ],
+  "scenario_id": "215d6522377d",
+  "schema": "S05-PROFILES-B-POC-1",
+  "unread_outputs": [
+    "S_5",
+    "S_8",
+    "S_10",
+    "S_13",
+    "S_14",
+    "S_15",
+    "S_16",
+    "S_17",
+    "S_19",
+    "S_20",
+    "S_21",
+    "S_22",
+    "S_23",
+    "S_24",
+    "S_25"
+  ],
+  "writer_signals": [
+    {
+      "name": "Counter",
+      "source": "DDB_0",
+      "type": "uint32"
+    },
+    {
+      "name": "Time",
+      "source": "DDB_0",
+      "type": "uint32"
+    },
+    {
+      "name": "State1_Thread1_CycleTime",
+      "source": "Timings",
+      "type": "uint32"
+    },
+    {
+      "name": "R_1",
+      "source": "DDB_0",
+      "type": "float64",
+      "value": 223
+    },
+    {
+      "name": "R_2",
+      "source": "DDB_0",
+      "type": "float64",
+      "value": 224
+    },
+    {
+      "name": "R_3",
+      "source": "DDB_0",
+      "type": "float64",
+      "value": 225
+    },
+    {
+      "name": "R_4",
+      "source": "DDB_0",
+      "type": "float64",
+      "value": 226
+    },
+    {
+      "name": "R_5",
+      "source": "DDB_0",
+      "type": "float64",
+      "value": 227
+    },
+    {
+      "name": "S_1",
+      "source": "DDB_1",
+      "type": "float64",
+      "value": 223
+    },
+    {
+      "name": "S_2",
+      "source": "DDB_2",
+      "type": "float64",
+      "value": 224
+    },
+    {
+      "name": "S_3",
+      "source": "DDB_3",
+      "type": "float64",
+      "value": 225
+    },
+    {
+      "name": "S_4",
+      "source": "DDB_4",
+      "type": "float64",
+      "value": 226
+    },
+    {
+      "name": "S_5",
+      "source": "DDB_1",
+      "type": "float64",
+      "value": 227
+    },
+    {
+      "name": "S_6",
+      "source": "DDB_2",
+      "type": "float64",
+      "value": 223
+    },
+    {
+      "name": "S_7",
+      "source": "DDB_3",
+      "type": "float64",
+      "value": 226
+    },
+    {
+      "name": "S_8",
+      "source": "DDB_4",
+      "type": "float64",
+      "value": 223
+    },
+    {
+      "name": "S_9",
+      "source": "DDB_1",
+      "type": "float64",
+      "value": 225
+    },
+    {
+      "name": "S_10",
+      "source": "DDB_2",
+      "type": "float64",
+      "value": 226
+    },
+    {
+      "name": "S_11",
+      "source": "DDB_3",
+      "type": "float64",
+      "value": 223
+    },
+    {
+      "name": "S_12",
+      "source": "DDB_4",
+      "type": "float64",
+      "value": 224
+    },
+    {
+      "name": "S_13",
+      "source": "DDB_1",
+      "type": "float64",
+      "value": 225
+    },
+    {
+      "name": "S_14",
+      "source": "DDB_2",
+      "type": "float64",
+      "value": 226
+    },
+    {
+      "name": "S_15",
+      "source": "DDB_3",
+      "type": "float64",
+      "value": 225
+    },
+    {
+      "name": "S_16",
+      "source": "DDB_4",
+      "type": "float64",
+      "value": 225
+    },
+    {
+      "name": "S_17",
+      "source": "DDB_1",
+      "type": "float64",
+      "value": 226
+    },
+    {
+      "name": "S_18",
+      "source": "DDB_2",
+      "type": "float64",
+      "value": 224
+    },
+    {
+      "name": "S_19",
+      "source": "DDB_3",
+      "type": "float64",
+      "value": 225
+    },
+    {
+      "name": "S_20",
+      "source": "DDB_4",
+      "type": "float64",
+      "value": 223
+    },
+    {
+      "name": "S_21",
+      "source": "DDB_1",
+      "type": "float64",
+      "value": 225
+    },
+    {
+      "name": "S_22",
+      "source": "DDB_2",
+      "type": "float64",
+      "value": 223
+    },
+    {
+      "name": "S_23",
+      "source": "DDB_3",
+      "type": "float64",
+      "value": 226
+    },
+    {
+      "name": "S_24",
+      "source": "DDB_4",
+      "type": "float64",
+      "value": 224
+    },
+    {
+      "name": "S_25",
+      "source": "DDB_1",
+      "type": "float64",
+      "value": 224
+    }
+  ]
+}

@@ -1,0 +1,20 @@
+S06 MARTe Debug ACTIVE — R1.1.4 UI parity (2026-11-24)
+
+Scope: isolated private/offline work only. No MARTe2, DebugService, TCP/UDP,
+FORCE/UNFORCE, sudo, real target or Ubuntu native campaign was executed.
+
+Package integrity (after editing): 150+ manifest entries; SHA-256 PASS.
+S06 offline unittest discover: 83 tests passed (0 errors, 0 failures).
+Isolated automated student-menu preview: PASS, AD_HOC_TEST=1, FULL,
+S06_ACTIVE_NATIVE_EXECUTED=NO, S06_ACTIVE_PLAN_PREFLIGHT=PASS.
+Main-menu parity with S06 Core/IDLE: 4 options verified.
+MINIMAL/TEST student profile menu: DIAGNOSTIC absent; TEST native blocked.
+Custom archived scenario: no silent substitution or native dispatch.
+Separate Human GO and exact literal confirmation: retained/tested with mocks.
+FULL: original S05 student/debug evidence + run.log + active_session.txt.
+S05 original 130/130 files byte-identical to R1.1.3 reference.
+S06 ACTIVE engine and start.py byte-identical to R1.1.3.
+
+Prior S06 R1.1.3 offline and existing shutdown regression tests remain included.
+Native validation on the user's Ubuntu is still PENDING and must begin only
+with an explicitly authorized AD_HOC_TEST=1 after host/port/process checks.

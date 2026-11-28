@@ -1,0 +1,386 @@
+test_exact_plan_with_10ms_gap_injected_success (test_10ms_comparison.ExactComparisonTests.test_exact_plan_with_10ms_gap_injected_success) ... ok
+test_exact_transcript_plan_and_aligned_budget (test_10ms_comparison.ExactComparisonTests.test_exact_transcript_plan_and_aligned_budget) ... ok
+test_native_disconnect_leaves_uncertainty_and_no_reconnect (test_10ms_comparison.ExactComparisonTests.test_native_disconnect_leaves_uncertainty_and_no_reconnect) ... ok
+test_original_monitor_rejection_not_waived (test_10ms_comparison.ExactComparisonTests.test_original_monitor_rejection_not_waived) ... ok
+test_10ms_gap_and_original_default (test_10ms_comparison.WireTests.test_10ms_gap_and_original_default) ... ok
+test_elapsed_reply_time_is_not_added_to_gap (test_10ms_comparison.WireTests.test_elapsed_reply_time_is_not_added_to_gap) ... ok
+test_no_retries_or_reconnect_on_error (test_10ms_comparison.WireTests.test_no_retries_or_reconnect_on_error) ... ok
+test_concise_omits_original_log_but_keeps_result (test_display.DisplayFixtures.test_concise_omits_original_log_but_keeps_result) ... ok
+test_display_cannot_change_classification (test_display.DisplayFixtures.test_display_cannot_change_classification) ... S06_ACTIVE_DISPLAY_WARNING=DisplayError:UNSAFE_DISPLAY_FILE:run.log
+ok
+test_full_keeps_s05_student_live_event_vocabulary (test_display.DisplayFixtures.test_full_keeps_s05_student_live_event_vocabulary) ... ok
+test_full_mode_includes_s06_idle_style_delimiters (test_display.DisplayFixtures.test_full_mode_includes_s06_idle_style_delimiters) ... ok
+test_historic_campaign_exhaustive_manifest_passes (test_display.DisplayFixtures.test_historic_campaign_exhaustive_manifest_passes) ... ok
+test_history_menu_cancels_without_native_execution (test_display.DisplayFixtures.test_history_menu_cancels_without_native_execution) ... ok
+test_history_parent_escape_refused (test_display.DisplayFixtures.test_history_parent_escape_refused) ... ok
+test_history_read_only_untouched_hashes (test_display.DisplayFixtures.test_history_read_only_untouched_hashes) ... ok
+test_history_symlink_refused (test_display.DisplayFixtures.test_history_symlink_refused) ... ok
+test_history_tampering_refused (test_display.DisplayFixtures.test_history_tampering_refused) ... ok
+test_history_unlisted_file_refused (test_display.DisplayFixtures.test_history_unlisted_file_refused) ... ok
+test_invalid_display_mode_blocks (test_display.DisplayFixtures.test_invalid_display_mode_blocks) ... ok
+test_partial_results_never_claim_pass (test_display.DisplayFixtures.test_partial_results_never_claim_pass) ... ok
+test_verbose_adds_original_s05_summary (test_display.DisplayFixtures.test_verbose_adds_original_s05_summary) ... ok
+test_one_authenticated_synthetic_run_prints_log_and_summary (test_display.SyntheticEngineDisplayIntegration.test_one_authenticated_synthetic_run_prints_log_and_summary) ... ok
+test_custom_known_shutdown_keeps_official_fail (test_dynamic_scope.DynamicScope.test_custom_known_shutdown_keeps_official_fail) ... ok
+test_custom_protocol_event_observation_and_restoration (test_dynamic_scope.DynamicScope.test_custom_protocol_event_observation_and_restoration) ... ok
+test_custom_sealed_clean_and_plan_binding (test_dynamic_scope.DynamicScope.test_custom_sealed_clean_and_plan_binding) ... ok
+test_exact_grant_required (test_dynamic_scope.DynamicScope.test_exact_grant_required) ... ok
+test_no_preliminary_trial_dependency (test_dynamic_scope.DynamicScope.test_no_preliminary_trial_dependency) ... ok
+test_observe_only (test_dynamic_scope.DynamicScope.test_observe_only) ... ok
+test_observe_only_sealed (test_dynamic_scope.DynamicScope.test_observe_only_sealed) ... ok
+test_real_custom_archive_plan (test_dynamic_scope.DynamicScope.test_real_custom_archive_plan) ... ok
+test_root_force_admitted (test_dynamic_scope.DynamicScope.test_root_force_admitted) ... ok
+test_two_leaf_forces_admitted (test_dynamic_scope.DynamicScope.test_two_leaf_forces_admitted) ... ok
+test_acceptance_direct_ten_without_history (test_graph_active.GraphTests.test_acceptance_direct_ten_without_history) ... ok
+test_all_30_sealed_graph_binary_and_protocol (test_graph_active.GraphTests.test_all_30_sealed_graph_binary_and_protocol) ... ok
+test_all_33_30_protocol_pacing_and_cleanup (test_graph_active.GraphTests.test_all_33_30_protocol_pacing_and_cleanup) ... ok
+test_all_force_combinations_and_test_profile (test_graph_active.GraphTests.test_all_force_combinations_and_test_profile) ... ok
+test_campaign_aborts_second_of_ten_no_retry (test_graph_active.GraphTests.test_campaign_aborts_second_of_ten_no_retry) ... ok
+test_common_force_value_is_supported (test_graph_active.GraphTests.test_common_force_value_is_supported) ... ok
+test_deadline_reserves_cleanup (test_graph_active.GraphTests.test_deadline_reserves_cleanup) ... ok
+test_development_direct_three_without_history (test_graph_active.GraphTests.test_development_direct_three_without_history) ... ok
+test_development_known_anomaly_preserves_all_official_fails (test_graph_active.GraphTests.test_development_known_anomaly_preserves_all_official_fails) ... ok
+test_exact_historical_33_30_plan_admitted_in_s06_policy (test_graph_active.GraphTests.test_exact_historical_33_30_plan_admitted_in_s06_policy) ... ok
+test_forged_protocol_per_target_rejected (test_graph_active.GraphTests.test_forged_protocol_per_target_rejected) ... ok
+test_graph_cli_validation_plan_bound_no_socket (test_graph_active.GraphTests.test_graph_cli_validation_plan_bound_no_socket) ... ok
+test_graph_tcp_budget_impossible_plan_refused (test_graph_active.GraphTests.test_graph_tcp_budget_impossible_plan_refused) ... ok
+test_individual_menu_33_30 (test_graph_active.GraphTests.test_individual_menu_33_30) ... ok
+test_individual_menu_mixed_forces_test_profile (test_graph_active.GraphTests.test_individual_menu_mixed_forces_test_profile) ... ok
+test_individual_readonly_menu (test_graph_active.GraphTests.test_individual_readonly_menu) ... ok
+test_lost_ack_cleanup_all_attempted (test_graph_active.GraphTests.test_lost_ack_cleanup_all_attempted) ... ok
+test_mapping_failure_precedes_mutation (test_graph_active.GraphTests.test_mapping_failure_precedes_mutation) ... ok
+test_mixed_transition_is_not_counted_as_stable (test_graph_active.GraphTests.test_mixed_transition_is_not_counted_as_stable) ... ok
+test_no_stable_all_forced_window_rejected (test_graph_active.GraphTests.test_no_stable_all_forced_window_rejected) ... ok
+test_original_menu_operation_reselection (test_graph_active.GraphTests.test_original_menu_operation_reselection) ... ok
+test_original_menu_reselection_and_cancel (test_graph_active.GraphTests.test_original_menu_reselection_and_cancel) ... ok
+test_out_of_order_reentry_rejected (test_graph_active.GraphTests.test_out_of_order_reentry_rejected) ... ok
+test_ownership_loss_blocks_force (test_graph_active.GraphTests.test_ownership_loss_blocks_force) ... ok
+test_root_propagation_and_intermediate_force (test_graph_active.GraphTests.test_root_propagation_and_intermediate_force) ... ok
+test_sealed_verdict_and_engine_closeout (test_graph_active.GraphTests.test_sealed_verdict_and_engine_closeout) ... ok
+test_timing_alias_conflict_refused_before_force (test_graph_active.GraphTests.test_timing_alias_conflict_refused_before_force) ... ok
+test_udp_corruption_cleans_all (test_graph_active.GraphTests.test_udp_corruption_cleans_all) ... ok
+test_unforce_failure_blocks (test_graph_active.GraphTests.test_unforce_failure_blocks) ... ok
+test_unknown_binary_value_rejected (test_graph_active.GraphTests.test_unknown_binary_value_rejected) ... ok
+test_value_mismatch_cleans_all (test_graph_active.GraphTests.test_value_mismatch_cleans_all) ... ok
+test_three_runs_are_not_misrepresented_as_s05_passes (test_known_shutdown.FunctionalCampaignContinuationTests.test_three_runs_are_not_misrepresented_as_s05_passes) ... 
+=== Previous S06 ACTIVE campaigns (read-only) ===
+1) S06_ACTIVE_20261123T211720Z_11223344
+S06_ACTIVE_CAMPAIGN_DIR=/tmp/S06_ACTIVE_SERIAL_2lmcwel9/runs/.s06_active_r1/S06_ACTIVE_20261126T210817Z_84673336
+
+============ RUN 1/3 ============
+S06_ACTIVE_RUN=1/3 CLASSIFICATION=FUNCTIONAL_PASS_KNOWN_SHUTDOWN_ANOMALY OFFICIAL_S05_VERDICT=S05_ACTIVE_FAIL
+
+================================================================
+S06 MARTe DEBUG ACTIVE — RUN 1/3 — AUTHENTICATED
+================================================================
+===== S06 ACTIVE RUN 1/3 -- original S05 student_active.log -- START =====
+fixture only
+===== S06 ACTIVE RUN 1/3 -- original S05 student_active.log -- END =====
+===== S06 ACTIVE RUN 1/3 -- run.log -- NOT AVAILABLE =====
+===== S06 ACTIVE RUN 1/3 -- active_session.txt -- NOT AVAILABLE =====
+===== S06 ACTIVE RUN 1/3 -- original S05 validation.txt -- NOT AVAILABLE =====
+--- S05 SCIENCE / MARTe2 ---
+--- RUN VERDICTS ---
+  Original S05: S05_ACTIVE_FAIL
+  S06 functional: FUNCTIONAL_PASS_KNOWN_SHUTDOWN_ANOMALY
+  Official S05 (as retained by S06): S05_ACTIVE_FAIL
+===== S06 ACTIVE RUN 1/3 END =====
+
+============ RUN 2/3 ============
+S06_ACTIVE_RUN=2/3 CLASSIFICATION=FUNCTIONAL_PASS_KNOWN_SHUTDOWN_ANOMALY OFFICIAL_S05_VERDICT=S05_ACTIVE_FAIL
+
+================================================================
+S06 MARTe DEBUG ACTIVE — RUN 2/3 — AUTHENTICATED
+================================================================
+===== S06 ACTIVE RUN 2/3 -- original S05 student_active.log -- START =====
+fixture only
+===== S06 ACTIVE RUN 2/3 -- original S05 student_active.log -- END =====
+===== S06 ACTIVE RUN 2/3 -- run.log -- NOT AVAILABLE =====
+===== S06 ACTIVE RUN 2/3 -- active_session.txt -- NOT AVAILABLE =====
+===== S06 ACTIVE RUN 2/3 -- original S05 validation.txt -- NOT AVAILABLE =====
+--- S05 SCIENCE / MARTe2 ---
+--- RUN VERDICTS ---
+  Original S05: S05_ACTIVE_FAIL
+  S06 functional: FUNCTIONAL_PASS_KNOWN_SHUTDOWN_ANOMALY
+  Official S05 (as retained by S06): S05_ACTIVE_FAIL
+===== S06 ACTIVE RUN 2/3 END =====
+
+============ RUN 3/3 ============
+S06_ACTIVE_RUN=3/3 CLASSIFICATION=FUNCTIONAL_PASS_KNOWN_SHUTDOWN_ANOMALY OFFICIAL_S05_VERDICT=S05_ACTIVE_FAIL
+
+================================================================
+S06 MARTe DEBUG ACTIVE — RUN 3/3 — AUTHENTICATED
+================================================================
+===== S06 ACTIVE RUN 3/3 -- original S05 student_active.log -- START =====
+fixture only
+===== S06 ACTIVE RUN 3/3 -- original S05 student_active.log -- END =====
+===== S06 ACTIVE RUN 3/3 -- run.log -- NOT AVAILABLE =====
+===== S06 ACTIVE RUN 3/3 -- active_session.txt -- NOT AVAILABLE =====
+===== S06 ACTIVE RUN 3/3 -- original S05 validation.txt -- NOT AVAILABLE =====
+--- S05 SCIENCE / MARTe2 ---
+--- RUN VERDICTS ---
+  Original S05: S05_ACTIVE_FAIL
+  S06 functional: FUNCTIONAL_PASS_KNOWN_SHUTDOWN_ANOMALY
+  Official S05 (as retained by S06): S05_ACTIVE_FAIL
+===== S06 ACTIVE RUN 3/3 END =====
+
+================================================================
+S06 MARTe DEBUG ACTIVE — CAMPAIGN SUMMARY
+================================================================
+  Status: COMPLETED
+  Requested runs: 3
+  Functionally accepted: 3
+  Official S05 PASS: 0
+  Known MARTe2 shutdown anomalies: 3
+  S06 functional classification: FUNCTIONAL_PASS_KNOWN_SHUTDOWN_ANOMALY
+  Abort reason: NONE
+  Native-session qualification: NOT_CLAIMED
+  Timing: NOT_QUALIFIED
+  Measurement eligibility: NO
+  Campaign evidence: /tmp/S06_ACTIVE_SERIAL_2lmcwel9/runs/.s06_active_r1/S06_ACTIVE_20261126T210817Z_84673336
+================================================================
+ok
+test_existing_clean_pass_unchanged (test_known_shutdown.KnownShutdownClassificationTests.test_existing_clean_pass_unchanged) ... ok
+test_extra_force_blocks (test_known_shutdown.KnownShutdownClassificationTests.test_extra_force_blocks) ... ok
+test_extra_official_reason_blocks (test_known_shutdown.KnownShutdownClassificationTests.test_extra_official_reason_blocks) ... ok
+test_false_launcher_pass_blocks (test_known_shutdown.KnownShutdownClassificationTests.test_false_launcher_pass_blocks) ... ok
+test_known_errors_functional_only (test_known_shutdown.KnownShutdownClassificationTests.test_known_errors_functional_only) ... ok
+test_missing_restoration_blocks (test_known_shutdown.KnownShutdownClassificationTests.test_missing_restoration_blocks) ... ok
+test_missing_stop_marker_blocks (test_known_shutdown.KnownShutdownClassificationTests.test_missing_stop_marker_blocks) ... ok
+test_ports_not_clear_blocks (test_known_shutdown.KnownShutdownClassificationTests.test_ports_not_clear_blocks) ... ok
+test_postseal_mismatch_blocks (test_known_shutdown.KnownShutdownClassificationTests.test_postseal_mismatch_blocks) ... ok
+test_process_not_reaped_blocks (test_known_shutdown.KnownShutdownClassificationTests.test_process_not_reaped_blocks) ... ok
+test_unexpected_exit_blocks (test_known_shutdown.KnownShutdownClassificationTests.test_unexpected_exit_blocks) ... ok
+test_unknown_runtime_error_blocks (test_known_shutdown.KnownShutdownClassificationTests.test_unknown_runtime_error_blocks) ... ok
+test_wrong_forced_value_blocks (test_known_shutdown.KnownShutdownClassificationTests.test_wrong_forced_value_blocks) ... ok
+test_alias_without_metadata_rejected (test_named_scenarios.NamingTests.test_alias_without_metadata_rejected) ... ok
+test_forged_parameter_or_date_rejected_even_with_resealed_manifest (test_named_scenarios.NamingTests.test_forged_parameter_or_date_rejected_even_with_resealed_manifest) ... ok
+test_idleness_format_and_internal_hash (test_named_scenarios.NamingTests.test_idleness_format_and_internal_hash) ... ok
+test_legacy_same_scientific_bytes (test_named_scenarios.NamingTests.test_legacy_same_scientific_bytes) ... ok
+test_menu_creation_and_selection (test_named_scenarios.NamingTests.test_menu_creation_and_selection) ... ok
+test_named_archive_plan_and_adapter (test_named_scenarios.NamingTests.test_named_archive_plan_and_adapter) ... ok
+test_negative_const_value (test_named_scenarios.NamingTests.test_negative_const_value) ... ok
+test_run_attribution_accepts_named_identity_not_another_archive (test_named_scenarios.NamingTests.test_run_attribution_accepts_named_identity_not_another_archive) ... ok
+test_same_minute_no_overwrite (test_named_scenarios.NamingTests.test_same_minute_no_overwrite) ... ok
+test_symlink_collision_rejected_without_write (test_named_scenarios.NamingTests.test_symlink_collision_rejected_without_write) ... ok
+test_env_alone_cannot_authorize (test_offline.ApprovalTests.test_env_alone_cannot_authorize) ... ok
+test_menu_cancel (test_offline.ApprovalTests.test_menu_cancel) ... ok
+test_native_denied_by_default (test_offline.ApprovalTests.test_native_denied_by_default) ... ok
+test_no_official_pass_blocks (test_offline.ApprovalTests.test_no_official_pass_blocks) ... ok
+test_nonzero_exit_not_a_pass_even_if_label_pass (test_offline.ApprovalTests.test_nonzero_exit_not_a_pass_even_if_label_pass) ... ok
+test_official_active_fail_blocks (test_offline.ApprovalTests.test_official_active_fail_blocks) ... ok
+test_offline_menu_acceptance (test_offline.ApprovalTests.test_offline_menu_acceptance) ... ok
+test_offline_menu_ad_hoc (test_offline.ApprovalTests.test_offline_menu_ad_hoc) ... ok
+test_offline_menu_purpose (test_offline.ApprovalTests.test_offline_menu_purpose) ... ok
+test_unsupported_menu_selection_is_rejected (test_offline.ApprovalTests.test_unsupported_menu_selection_is_rejected) ... ok
+test_wrong_confirmation_blocks (test_offline.ApprovalTests.test_wrong_confirmation_blocks) ... ok
+test_ad_hoc_one (test_offline.CountTests.test_ad_hoc_one) ... ok
+test_ad_hoc_over_max_blocks (test_offline.CountTests.test_ad_hoc_over_max_blocks) ... ok
+test_ad_hoc_ten (test_offline.CountTests.test_ad_hoc_ten) ... ok
+test_ad_hoc_zero_blocks (test_offline.CountTests.test_ad_hoc_zero_blocks) ... ok
+test_boolean_not_a_run_count (test_offline.CountTests.test_boolean_not_a_run_count) ... ok
+test_no_override_acceptance (test_offline.CountTests.test_no_override_acceptance) ... ok
+test_no_override_development (test_offline.CountTests.test_no_override_development) ... ok
+test_preset_acceptance (test_offline.CountTests.test_preset_acceptance) ... ok
+test_preset_development (test_offline.CountTests.test_preset_development) ... ok
+test_unknown_purpose_blocks (test_offline.CountTests.test_unknown_purpose_blocks) ... ok
+test_cli_native_attempt_without_go_is_still_blocked (test_offline.IntegrationTests.test_cli_native_attempt_without_go_is_still_blocked) ... ok
+test_create_real_s05_single_force_offline_plan (test_offline.IntegrationTests.test_create_real_s05_single_force_offline_plan) ... ok
+test_custom_scenario_test_profile_confirmed_dispatch_is_mocked (test_offline.IntegrationTests.test_custom_scenario_test_profile_confirmed_dispatch_is_mocked) ... ok
+test_direct_menu_and_cancel (test_offline.IntegrationTests.test_direct_menu_and_cancel) ... ok
+test_empty_final_confirmation_never_dispatches (test_offline.IntegrationTests.test_empty_final_confirmation_never_dispatches) ... ok
+test_eof_final_confirmation_never_dispatches (test_offline.IntegrationTests.test_eof_final_confirmation_never_dispatches) ... ok
+test_historical_source_bytes_unchanged (test_offline.IntegrationTests.test_historical_source_bytes_unchanged) ... ok
+test_native_env_without_confirmation_is_blocked (test_offline.IntegrationTests.test_native_env_without_confirmation_is_blocked) ... ok
+test_native_flag_without_external_go_is_blocked_before_marte (test_offline.IntegrationTests.test_native_flag_without_external_go_is_blocked_before_marte) ... ok
+test_offline_campaign_acceptance_does_not_execute (test_offline.IntegrationTests.test_offline_campaign_acceptance_does_not_execute) ... ok
+test_offline_campaign_ad_hoc (test_offline.IntegrationTests.test_offline_campaign_ad_hoc) ... ok
+test_offline_campaign_development_does_not_execute (test_offline.IntegrationTests.test_offline_campaign_development_does_not_execute) ... ok
+test_original_s05_menu_only_initializes_new_private_runs (test_offline.IntegrationTests.test_original_s05_menu_only_initializes_new_private_runs) ... ok
+test_read_only_check_before_registration (test_offline.IntegrationTests.test_read_only_check_before_registration) ... ok
+test_single_y_dispatch_all_purposes_and_return_to_menu (test_offline.IntegrationTests.test_single_y_dispatch_all_purposes_and_return_to_menu) ... ok
+test_tamper_fails_closed (test_offline.IntegrationTests.test_tamper_fails_closed) ... ok
+test_main_menu_has_only_core_idle_four_options (test_offline.MenuNativeDispatchTests.test_main_menu_has_only_core_idle_four_options) ... ok
+test_profile_selection_excludes_diagnostic (test_offline.MenuNativeDispatchTests.test_profile_selection_excludes_diagnostic) ... ok
+test_first_h3_run_has_no_collision_number (test_offline.NativeRunDirectoryAttributionTests.test_first_h3_run_has_no_collision_number) ... ok
+test_h3_collision_suffix_is_allowed (test_offline.NativeRunDirectoryAttributionTests.test_h3_collision_suffix_is_allowed) ... ok
+test_h3_tenth_collision_suffix_is_allowed (test_offline.NativeRunDirectoryAttributionTests.test_h3_tenth_collision_suffix_is_allowed) ... ok
+test_other_profile_cannot_be_attributed (test_offline.NativeRunDirectoryAttributionTests.test_other_profile_cannot_be_attributed) ... ok
+test_other_scenario_cannot_be_attributed (test_offline.NativeRunDirectoryAttributionTests.test_other_scenario_cannot_be_attributed) ... ok
+test_wrong_suffix_cannot_be_attributed (test_offline.NativeRunDirectoryAttributionTests.test_wrong_suffix_cannot_be_attributed) ... ok
+test_zero_collision_suffix_is_not_a_valid_h3_name (test_offline.NativeRunDirectoryAttributionTests.test_zero_collision_suffix_is_not_a_valid_h3_name) ... ok
+test_simulated_no_official_pass_aborts_campaign (test_offline.SimulatedCampaignTests.test_simulated_no_official_pass_aborts_campaign) ... S06_ACTIVE_ORCHESTRATION=COMPLETED
+S06_ACTIVE_RUNS_FUNCTIONALLY_ACCEPTED=3/3
+S06_ACTIVE_RUNS_OFFICIALLY_PASSED=0/3
+S06_ACTIVE_KNOWN_SHUTDOWN_ANOMALIES=3
+S06_ACTIVE_FUNCTIONAL_CLASSIFICATION=FUNCTIONAL_PASS_KNOWN_SHUTDOWN_ANOMALY
+S06_ACTIVE_MANIFEST_SHA256=d95f2088f354efd45a7403cfb24a937d1b7c169ee82d50eb514a0665c920151a
+MEASUREMENT_ELIGIBILITY=NO
+
+=== S06 MARTe Debug ACTIVE — Run mode ===
+1) DEVELOPMENT — 3 runs
+2) ACCEPTANCE — 10 runs
+3) AD_HOC_TEST — Custom runs
+4) Back
+
+=== S06 MARTe Debug ACTIVE — Run mode ===
+1) DEVELOPMENT — 3 runs
+2) ACCEPTANCE — 10 runs
+3) AD_HOC_TEST — Custom runs
+4) Back
+
+=== S06 MARTe Debug ACTIVE — Run mode ===
+1) DEVELOPMENT — 3 runs
+2) ACCEPTANCE — 10 runs
+3) AD_HOC_TEST — Custom runs
+4) Back
+S06_ACTIVE_CAMPAIGN_DIR=/tmp/S06_ACTIVE_FIXTURE_6jslqrta/runs/.s06_active_r1/S06_ACTIVE_20261126T210835Z_ac74f4fe
+
+============ RUN 1/3 ============
+S06_ACTIVE_ABORT=RUN_1:S05_POSTSEAL_VERDICT_CHANGED_OR_INCONSISTENT
+
+================================================================
+S06 MARTe DEBUG ACTIVE — RUN 1/3 — PARTIAL / UNVERIFIED
+================================================================
+===== S06 ACTIVE RUN 1/3 -- original S05 student_active.log -- START =====
+SYNTHETIC: no MARTe2 or FORCE
+===== S06 ACTIVE RUN 1/3 -- original S05 student_active.log -- END =====
+===== S06 ACTIVE RUN 1/3 -- run.log -- NOT AVAILABLE =====
+===== S06 ACTIVE RUN 1/3 -- active_session.txt -- NOT AVAILABLE =====
+===== S06 ACTIVE RUN 1/3 -- original S05 validation.txt -- NOT AVAILABLE =====
+--- S05 SCIENCE / MARTe2 ---
+--- S05 MARTe DEBUG ACTIVE ---
+--- RUN VERDICTS ---
+  Evidence is partial or unverified: NO functional PASS is inferred.
+===== S06 ACTIVE RUN 1/3 END =====
+
+================================================================
+S06 MARTe DEBUG ACTIVE — CAMPAIGN SUMMARY
+================================================================
+  Status: ABORTED
+  Requested runs: 3
+  Functionally accepted: 0
+  Official S05 PASS: 0
+  Known MARTe2 shutdown anomalies: 0
+  S06 functional classification: INCOMPLETE
+  Abort reason: RUN_1:S05_POSTSEAL_VERDICT_CHANGED_OR_INCONSISTENT
+  Native-session qualification: NOT_CLAIMED
+  Timing: NOT_QUALIFIED
+  Measurement eligibility: NO
+  Campaign evidence: /tmp/S06_ACTIVE_FIXTURE_6jslqrta/runs/.s06_active_r1/S06_ACTIVE_20261126T210835Z_ac74f4fe
+================================================================
+ok
+test_simulated_official_fail_aborts_campaign (test_offline.SimulatedCampaignTests.test_simulated_official_fail_aborts_campaign) ... S06_ACTIVE_ORCHESTRATION=ABORTED
+S06_ACTIVE_RUNS_FUNCTIONALLY_ACCEPTED=0/3
+S06_ACTIVE_RUNS_OFFICIALLY_PASSED=0/3
+S06_ACTIVE_KNOWN_SHUTDOWN_ANOMALIES=0
+S06_ACTIVE_FUNCTIONAL_CLASSIFICATION=INCOMPLETE
+S06_ACTIVE_MANIFEST_SHA256=ad00ab41e366627548336c5e30c860c764578c73ef8be94fc98f5f78234164f0
+MEASUREMENT_ELIGIBILITY=NO
+S06_ACTIVE_CAMPAIGN_DIR=/tmp/S06_ACTIVE_FIXTURE_ey3um7sx/runs/.s06_active_r1/S06_ACTIVE_20261126T210835Z_59d19ff8
+
+============ RUN 1/3 ============
+S06_ACTIVE_ABORT=RUN_1:S05_POSTSEAL_VERDICT_CHANGED_OR_INCONSISTENT
+
+================================================================
+S06 MARTe DEBUG ACTIVE — RUN 1/3 — PARTIAL / UNVERIFIED
+================================================================
+===== S06 ACTIVE RUN 1/3 -- original S05 student_active.log -- START =====
+SYNTHETIC: no MARTe2 or FORCE
+===== S06 ACTIVE RUN 1/3 -- original S05 student_active.log -- END =====
+===== S06 ACTIVE RUN 1/3 -- run.log -- NOT AVAILABLE =====
+===== S06 ACTIVE RUN 1/3 -- active_session.txt -- NOT AVAILABLE =====
+===== S06 ACTIVE RUN 1/3 -- original S05 validation.txt -- NOT AVAILABLE =====
+--- S05 SCIENCE / MARTe2 ---
+--- S05 MARTe DEBUG ACTIVE ---
+--- RUN VERDICTS ---
+  Original S05: S05_ACTIVE_FAIL
+  Evidence is partial or unverified: NO functional PASS is inferred.
+===== S06 ACTIVE RUN 1/3 END =====
+
+================================================================
+S06 MARTe DEBUG ACTIVE — CAMPAIGN SUMMARY
+================================================================
+  Status: ABORTED
+  Requested runs: 3
+  Functionally accepted: 0
+  Official S05 PASS: 0
+  Known MARTe2 shutdown anomalies: 0
+  S06 functional classification: INCOMPLETE
+  Abort reason: RUN_1:S05_POSTSEAL_VERDICT_CHANGED_OR_INCONSISTENT
+  Native-session qualification: NOT_CLAIMED
+  Timing: NOT_QUALIFIED
+  Measurement eligibility: NO
+  Campaign evidence: /tmp/S06_ACTIVE_FIXTURE_ey3um7sx/runs/.s06_active_r1/S06_ACTIVE_20261126T210835Z_59d19ff8
+================================================================
+ok
+test_simulated_unattributed_log_aborts_campaign (test_offline.SimulatedCampaignTests.test_simulated_unattributed_log_aborts_campaign) ... S06_ACTIVE_ORCHESTRATION=ABORTED
+S06_ACTIVE_RUNS_FUNCTIONALLY_ACCEPTED=0/3
+S06_ACTIVE_RUNS_OFFICIALLY_PASSED=0/3
+S06_ACTIVE_KNOWN_SHUTDOWN_ANOMALIES=0
+S06_ACTIVE_FUNCTIONAL_CLASSIFICATION=INCOMPLETE
+S06_ACTIVE_MANIFEST_SHA256=a4437d48ac11b4fabd17ef825ddc1789cde0dec46c58b61cc1867aaa84b730ae
+MEASUREMENT_ELIGIBILITY=NO
+S06_ACTIVE_CAMPAIGN_DIR=/tmp/S06_ACTIVE_FIXTURE_hdncktdi/runs/.s06_active_r1/S06_ACTIVE_20261126T210835Z_cb9c634a
+
+============ RUN 1/3 ============
+S06_ACTIVE_ABORT=RUN_1:S05_LOG_NOT_ATTRIBUTED
+
+================================================================
+S06 MARTe DEBUG ACTIVE — RUN 1/3 — PARTIAL / UNVERIFIED
+================================================================
+===== S06 ACTIVE RUN 1/3 -- original S05 student_active.log -- NOT AVAILABLE =====
+===== S06 ACTIVE RUN 1/3 -- run.log -- NOT AVAILABLE =====
+===== S06 ACTIVE RUN 1/3 -- active_session.txt -- NOT AVAILABLE =====
+===== S06 ACTIVE RUN 1/3 -- original S05 validation.txt -- NOT AVAILABLE =====
+--- S05 SCIENCE / MARTe2 ---
+--- RUN VERDICTS ---
+  Original S05: S05_ACTIVE_FAIL
+  Evidence is partial or unverified: NO functional PASS is inferred.
+===== S06 ACTIVE RUN 1/3 END =====
+
+================================================================
+S06 MARTe DEBUG ACTIVE — CAMPAIGN SUMMARY
+================================================================
+  Status: ABORTED
+  Requested runs: 3
+  Functionally accepted: 0
+  Official S05 PASS: 0
+  Known MARTe2 shutdown anomalies: 0
+  S06 functional classification: INCOMPLETE
+  Abort reason: RUN_1:S05_LOG_NOT_ATTRIBUTED
+  Native-session qualification: NOT_CLAIMED
+  Timing: NOT_QUALIFIED
+  Measurement eligibility: NO
+  Campaign evidence: /tmp/S06_ACTIVE_FIXTURE_hdncktdi/runs/.s06_active_r1/S06_ACTIVE_20261126T210835Z_cb9c634a
+================================================================
+ok
+test_missing_utility_blocks (test_student_portability.HostCheckTests.test_missing_utility_blocks) ... ok
+test_all_defaults_create_valid_s06_archive (test_student_portability.RelocationTests.test_all_defaults_create_valid_s06_archive) ... ok
+test_arbitrary_relative_registration_rejected (test_student_portability.RelocationTests.test_arbitrary_relative_registration_rejected) ... ok
+test_legacy_absolute_mismatch_rejected_without_write (test_student_portability.RelocationTests.test_legacy_absolute_mismatch_rejected_without_write) ... ok
+test_moved_initialized_tree_and_evidence (test_student_portability.RelocationTests.test_moved_initialized_tree_and_evidence) ... ok
+test_plan_preflight_after_move (test_student_portability.RelocationTests.test_plan_preflight_after_move) ... ok
+test_registration_is_fixed_marker (test_student_portability.RelocationTests.test_registration_is_fixed_marker) ... ok
+test_shell_registration_resolves_current_tree (test_student_portability.RelocationTests.test_shell_registration_resolves_current_tree) ... ok
+test_symlink_package_rejected (test_student_portability.RelocationTests.test_symlink_package_rejected) ... ok
+test_unicode_read_only_check (test_student_portability.RelocationTests.test_unicode_read_only_check) ... ok
+test_unsafe_package_component_rejected (test_student_portability.RelocationTests.test_unsafe_package_component_rejected) ... ok
+test_utf8_runner_materialization (test_student_portability.RelocationTests.test_utf8_runner_materialization) ... ok
+test_exact_blocked_plan_admitted_without_mutation (test_tcp_budget_alignment.BudgetAlignmentTests.test_exact_blocked_plan_admitted_without_mutation) ... ok
+test_exact_plan_injected_protocol_and_cleanup (test_tcp_budget_alignment.BudgetAlignmentTests.test_exact_plan_injected_protocol_and_cleanup) ... ok
+test_legacy_and_invalid_opt_in (test_tcp_budget_alignment.BudgetAlignmentTests.test_legacy_and_invalid_opt_in) ... ok
+test_no_force_and_single_leaf_route_uses_10ms (test_tcp_budget_alignment.BudgetAlignmentTests.test_no_force_and_single_leaf_route_uses_10ms) ... ok
+test_runtime_overrun_still_aborts_and_attempts_owned_cleanup (test_tcp_budget_alignment.BudgetAlignmentTests.test_runtime_overrun_still_aborts_and_attempts_owned_cleanup) ... ok
+
+----------------------------------------------------------------------
+Ran 153 tests in 30.602s
+
+OK
+S06_ACTIVE_ORCHESTRATION=ABORTED
+S06_ACTIVE_RUNS_FUNCTIONALLY_ACCEPTED=0/3
+S06_ACTIVE_RUNS_OFFICIALLY_PASSED=0/3
+S06_ACTIVE_KNOWN_SHUTDOWN_ANOMALIES=0
+S06_ACTIVE_FUNCTIONAL_CLASSIFICATION=INCOMPLETE
+S06_ACTIVE_MANIFEST_SHA256=4866df51602f6676b31edcc9a748f613e5f4ecade73b66060a079ca0324b60de
+MEASUREMENT_ELIGIBILITY=NO

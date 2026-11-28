@@ -1,0 +1,268 @@
+$HelloWorldApp = {
+    Class = RealTimeApplication
+    +Functions = {
+        Class = ReferenceContainer
+        +GAMTimer = {
+            Class = IOGAM
+            InputSignals = {
+                Counter = {
+                    DataSource = Timer
+                    Type = uint32
+                }
+                Time = {
+                    Frequency = 10
+                    DataSource = Timer
+                    Type = uint32
+                }
+            }
+            OutputSignals = {
+                Counter = {
+                    DataSource = DDB1
+                    Type = uint32
+                }                
+                Time = {
+                    DataSource = DDB1
+                    Type = uint32
+                }            
+            }
+        }
+        +SentinelProducer = {
+            Class = ConstantGAM
+            OutputSignals = {
+                SentinelScalarA = {
+                    DataSource = DDB1
+                    Type = uint32
+                    NumberOfElements = 1
+                    Default = 324508639
+                }
+                SentinelScalarB = {
+                    DataSource = DDB1
+                    Type = uint32
+                    NumberOfElements = 1
+                    Default = 610839776
+                }
+                SentinelVector = {
+                    DataSource = DDB1
+                    Type = uint32
+                    NumberOfDimensions = 1
+                    NumberOfElements = 3
+                    Default = {16909060 286397204 555885348}
+                }
+            }
+        }
+        +GAMDisplay = {
+            Class = IOGAM
+            InputSignals = {
+                Counter = {
+                    DataSource = DDB1
+                    Type = uint32
+                }
+                Time = {
+                    DataSource = DDB1
+                    Type = uint32
+                }
+                State1_Thread1_CycleTime = {
+                    Alias = State1.Thread1_CycleTime
+                    DataSource = Timings
+                    Type = uint32
+                }
+                SentinelScalarA = {
+                    DataSource = DDB1
+                    Type = uint32
+                    NumberOfElements = 1
+                }
+                SentinelScalarB = {
+                    DataSource = DDB1
+                    Type = uint32
+                    NumberOfElements = 1
+                }
+                SentinelVector = {
+                    DataSource = DDB1
+                    Type = uint32
+                    NumberOfDimensions = 1
+                    NumberOfElements = 3
+                }
+            }
+            OutputSignals = {
+                Counter = {
+                    DataSource = Display
+                    Type = uint32
+                }
+                Time = {
+                    DataSource = Display
+                    Type = uint32
+                }
+                State1_Thread1_CycleTime = {
+                    DataSource = Display
+                    Type = uint32
+                }
+                SentinelScalarA = {
+                    DataSource = Display
+                    Type = uint32
+                    NumberOfElements = 1
+                }
+                SentinelScalarB = {
+                    DataSource = Display
+                    Type = uint32
+                    NumberOfElements = 1
+                }
+                SentinelVector = {
+                    DataSource = Display
+                    Type = uint32
+                    NumberOfDimensions = 1
+                    NumberOfElements = 3
+                }
+            }
+        }
+        +IOGAM_Writer = {
+            Class = IOGAM
+            InputSignals = {
+                Counter = {
+                    DataSource = DDB1
+                    Type = uint32
+                }
+                Time = {
+                    DataSource = DDB1
+                    Type = uint32
+                }
+                State1_Thread1_CycleTime = {
+                    Alias = State1.Thread1_CycleTime
+                    DataSource = Timings
+                    Type = uint32
+                }
+                SentinelScalarA = {
+                    DataSource = DDB1
+                    Type = uint32
+                    NumberOfElements = 1
+                }
+                SentinelScalarB = {
+                    DataSource = DDB1
+                    Type = uint32
+                    NumberOfElements = 1
+                }
+                SentinelVector = {
+                    DataSource = DDB1
+                    Type = uint32
+                    NumberOfDimensions = 1
+                    NumberOfElements = 3
+                }
+            }
+            OutputSignals = {
+                Counter = {
+                    DataSource = FileWriter
+                    Type = uint32
+                }
+                Time = {
+                    DataSource = FileWriter
+                    Type = uint32
+                }
+                State1_Thread1_CycleTime = {
+                    DataSource = FileWriter
+                    Type = uint32
+                }
+                SentinelScalarA = {
+                    DataSource = FileWriter
+                    Type = uint32
+                    NumberOfElements = 1
+                }
+                SentinelScalarB = {
+                    DataSource = FileWriter
+                    Type = uint32
+                    NumberOfElements = 1
+                }
+                SentinelVector = {
+                    DataSource = FileWriter
+                    Type = uint32
+                    NumberOfDimensions = 1
+                    NumberOfElements = 3
+                }
+            }
+        }
+    }
+    +Data = {
+        Class = ReferenceContainer
+        DefaultDataSource = DDB1
+        +DDB1 = {
+            Class = GAMDataSource
+       	}        
+        +Display = {
+            Class = GAMDataSource
+        }
+        +Timings = {
+            Class = TimingDataSource
+        }
+        +Timer = {
+            Class = LinuxTimer
+            SleepNature = "Default"
+            Signals = {
+                Counter = {
+                    Type = uint32
+                }
+                Time = {
+                    Type = uint32
+                }
+            }
+        }        
+        +FileWriter = {
+            Class = FileDataSource::FileWriter
+            NumberOfBuffers = 100
+            CPUMask = 0x1
+            StackSize = 10000000
+            Filename = "__MARTE_RUN_DIR__/s03_output.bin"
+            Overwrite = "yes"
+            FileFormat = "binary"
+            StoreOnTrigger = 0
+            RefreshContent = 0
+            Signals = {
+                Counter = {
+                    Type = uint32
+                }
+                Time = {
+                    Type = uint32
+                }
+                State1_Thread1_CycleTime = {
+                    Type = uint32
+                }
+                SentinelScalarA = {
+                    Type = uint32
+                    NumberOfElements = 1
+                }
+                SentinelScalarB = {
+                    Type = uint32
+                    NumberOfElements = 1
+                }
+                SentinelVector = {
+                    Type = uint32
+                    NumberOfDimensions = 1
+                    NumberOfElements = 3
+                }
+            }
+        }
+    }
+    +States = {
+        Class = ReferenceContainer
+        +State1 = {
+            Class = RealTimeState
+            +Threads = {
+                Class = ReferenceContainer
+                +Thread1 = {
+                    Class = RealTimeThread
+                    CPUs = 0x1
+                    Functions = {GAMTimer SentinelProducer GAMDisplay IOGAM_Writer}
+                }
+            }
+        }        
+    }
+    +Scheduler = {
+        Class = GAMScheduler
+        TimingDataSource = Timings
+    }
+}
+
++DebugService = {
+    Class = DebugService
+    ControlPort = 8080
+    UdpPort = 8081
+    LogPort = 0
+    StreamIP = "127.0.0.1"
+}
