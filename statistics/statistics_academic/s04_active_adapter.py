@@ -17,7 +17,7 @@ import sys
 # SHA of the UNMODIFIED R4.2-B source manifest shipped inside the English
 # portable student R1 candidate. A matching user-supplied manifest alone is
 # never trusted: its own bytes must first match this independently pinned SHA.
-R42B_MANIFEST_SHA256 = '0a028a1966d8fac1e5b54db0016babef7a79f35aec6b516ff95ce13804a999e9'
+R42B_MANIFEST_SHA256 = 'f52b0dd17b90ee8a3e9aad81cd45ba7e53d8460dc9bf56512fd5dc5680ff1669'
 REQUIRED = frozenset({
     'S04_ACTIVE/s04h4_active_validator_v2.py',
     'S04_ACTIVE/s04h4_validator_v2.py',

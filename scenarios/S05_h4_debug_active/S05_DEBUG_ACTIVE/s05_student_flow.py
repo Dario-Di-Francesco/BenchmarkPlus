@@ -411,8 +411,8 @@ def _general_run_scenario(s05, catalog, runs_root, *, scenario_name=None):
     review(plan, catalog, scope)
     print('The generic route uses the selected plan, not a historical replay.')
     print('Previously tested settings do not imply a new functional/semantic PASS.')
-    answer = input('Run this private experiment? [y/N; p = prepare offline]: ').strip().lower()
-    if answer in ('y','p'):
+    answer = input('Next step [1 = technical checks, p = prepare offline, 0 = cancel]: ').strip().lower()
+    if answer in ('1','p'):
         label = {} if scenario_name is None else {'scenario_name': scenario_name}
         launch(s05, runs_root, plan, catalog, scope, prepare_only=(answer=='p'), display_mode=view, **label)
     else:
@@ -757,6 +757,7 @@ def show_help():
     print('Run: choose a saved scenario and MINIMAL or TEST, then select Debug operations.')
     print('All valid inside-region scenarios can attempt the general private experiment, regardless of historical identity.')
     print('Choose tested settings when available, or your own operations. The native window is shown before confirmation.')
+    print('Choose 1 for technical checks or p for offline preparation. After checks, y at Start simulation? explicitly authorizes one local run.')
     print('Original technical preflight, local confirmation, ownership, and restoration checks apply; outside-region legacy restrictions remain unchanged.')
     print('New scenarios and experiment directories use S05_DEBUG_ACTIVE names with parameters and local minute timestamps.')
     print('Results and detailed logs are retained in the registered external S05_DEBUG_ACTIVE results directory.')

@@ -47,8 +47,12 @@ class StudentView:
             extra = f' period={fields["period_ms"]} ms' if 'period_ms' in fields else ''
             self.show(f'{kind.replace("_", " ")} {label}{extra}')
         elif kind in ('TRACE_UDP_PHASE','MONITOR_UDP_PHASE'):
-            status = 'OBSERVED' if fields.get('observed') else 'INCOMPLETE'
-            self.show(f'{kind.replace("_", " ")} {status} ({fields.get("count", 0)} targets)')
+            # A zero-target phase is not an incomplete observation.
+            if type(fields.get('count')) is int and fields['count'] == 0 and fields.get('observed') is False:
+                self.show(f'{kind.split("_", 1)[0]}: NOT REQUESTED')
+            else:
+                status = 'OBSERVED' if fields.get('observed') else 'INCOMPLETE'
+                self.show(f'{kind.replace("_", " ")} {status} ({fields.get("count", 0)} targets)')
         elif kind == 'UDP_TRANSITION_QUIET':
             self.show(f'{fields["phase"]} UDP transition complete: '
                       f'{fields["residual_frames"]} residual datagrams retained; '

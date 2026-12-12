@@ -1,6 +1,6 @@
-# Comparative Statistics — student guide (integrated DEV)
+# Comparative Statistics — student reference (R4 Licensed, consolidated technical revision)
 
-**DEV candidate. Native integrated Ubuntu acceptance is pending.**
+See the [complete student guide](BENCHMARK_PLUS_COMPLETE_USER_GUIDE.md) for the end-to-end workflow. Later local testing exercised Concise and Extended for both S04 and S06. The final display-only correction did not republish those native reports. Extended was a conditional design preview; S04 profiles/durations and S06 native exposure differ across modes. No causal overhead conclusion or real-time qualification follows. Keep the original registered evidence and use exact supported producer lineage; do not migrate or edit evidence.
 
 Comparative Statistics analyses existing, locally registered benchmark campaigns. It does not launch a benchmark or change debugger operations. Open the installed Benchmark+ main menu, choose 16 (Statistics), then 7 (Comparative Statistics). The submenu is:
 

@@ -1,6 +1,19 @@
 # Known issues and qualification limits
 
-- Candidate only: student release approval and fresh Ubuntu qualification are pending.
+## Current limitations and observed outcomes (12 December 2026)
+
+- The original R4 Licensed GitHub download, external/internal integrity checks, installation and Host Check succeeded on 7 December. Gitea access and the final consolidated release assets are not verified; no formal clearance or second-host qualification follows.
+- Reusing a prior results root blocked S05 IDLE (`S05_START_BLOCKED=[Errno 17] File exists`, child RC 3). The operator reported switching to an empty root via option 17; the later DIAGNOSTIC run verified functional/semantic data with a known shutdown anomaly. Choose a distinct empty results root at installation. Option 17 is conditional on no S05/S06 Debug results registration; no migration/deletion.
+- The original S05 ACTIVE attempt (B workload, MINIMAL, 33 selected signals, 100 ms MONITOR) failed with 32/33 MONITOR ACK, `ACTIVATION_INCOMPLETE`, `EXPLORATORY_FAILED` and RC 4 despite verified FORCE effects/restoration. Later diagnostics returned zero MONITOR registrations and zero UNMONITOR removals on the never-registered CycleTime signal. `RegisterMonitorSignal()` can split the hierarchical path at the last dot and look for the wrong DataSource. The bundled debugger is unchanged; MONITOR remains selectable. TRACE + VALUE on CycleTime (operation 5) was used in the later exercised S06 plan; it is not a universal workaround, automatic retry or debugger fix. The FileWriter still records CycleTime. Frequency or saturation is not established as the cause.
+- The original `CLOSEOUT_UNVERIFIED` / `UNEXPECTED_MEMBER_IN_PRIVATE_SESSION` / `native_evidence_closed=false` result remains unchanged. The targeted Benchmark+ closeout correction accepts only a verified owned terminal zombie with matching identity, group/session and four UIDs despite root-owned proc stat. No relaxation for live/foreign members. Later cases include clean completion and scoped termination with missing finalized evidence. `CLEAN` external closeout is distinct from internal shutdown anomalies. STOP on unverified closeout or missing required evidence; preserve the evidence, no bypass or automatic retry.
+- S05 ordinary general ACTIVE uses `1` technical checks, `p` offline preparation, `0` cancel; final `Start simulation? [y/N]:` requires explicit y. S06 has separate campaign consent. Zero requested TRACE/MONITOR targets are displayed as `NOT REQUESTED`; `INCOMPLETE` for a requested phase is not accepted. The FORCE-aware applicable check must pass and the original static status stays visible. Resource DEGRADED can reflect the 90-second sampler cap or other quality limits, not the experiment verdict.
+- Later local S04 and S06 tests admitted 3/3 runs for each of Core/IDLE/ACTIVE, and exercised individual Statistics and Concise/Extended for both families. S04 profile/duration differed across modes; S06 ACTIVE native window exceeded nominal duration. S06 ACTIVE remained exploratory, with 3 known shutdown anomalies and 0 official S05 passes. Extended was `PUBLISHED_CONDITIONAL_DESIGN_PREVIEW`. RAW unit/common scale are unverified, zeros retained, no causal overhead conclusion or RT qualification. The final display-only change was checked offline; it did not rerun or republish the native campaigns.
+
+See the [complete student guide](BENCHMARK_PLUS_COMPLETE_USER_GUIDE.md) for the full documented scope. Historical evidence and legal notices retain their original status.
+
+## Historical checkpoint limitations (retained)
+
+- At the earlier candidate checkpoint, student release approval and fresh Ubuntu qualification were pending.
 - R4.1.1 updates the option-7 engine pin and rejects an unexpected logger
   basename in the earlier DebugService search directory. Offline review only.
 - R4.1 uses pinned H4 libraries through `LD_LIBRARY_PATH` plus basename-only
@@ -28,11 +41,9 @@
   as part of this student-readiness documentation update.
 - The developer's R3 campaign counts are reported historical background, not
   independently re-audited evidence included with this candidate.
-- Third-party license texts, exact corresponding binary sources and Benchmark+
-  redistribution rights remain unresolved. No student/public release yet.
+- At the earlier checkpoint, third-party licence/source and distribution obligations remained unresolved. The current notices and guide describe available source companions, observed public access and still-unestablished formal clearance.
 - The seven R2 core/component binaries differ from A1. Embedded historical build
-  paths in ELF debug/diagnostic data remain, with no loader RPATH/RUNPATH. Exact
-  corresponding source/build provenance is still a release gate.
+  paths in ELF debug/diagnostic data remain, with no loader RPATH/RUNPATH. Available source/artifact mapping is documented; no independent historical rebuild is established.
 - Package B is separate and is not installed or rebuilt by this A installer.
 - Integrity assumes a trusted external archive digest. An owner able to rewrite
   both the code and trust metadata can bypass local hashes; they are not signatures.

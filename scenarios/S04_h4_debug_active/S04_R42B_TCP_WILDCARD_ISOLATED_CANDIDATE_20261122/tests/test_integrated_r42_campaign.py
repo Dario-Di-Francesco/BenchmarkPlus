@@ -40,7 +40,7 @@ class IntegratedCandidateTests(unittest.TestCase):
     def test_r42b_source_hash_is_pinned(self):
         source=HERE/'S03H4_R42/tools/h4_active_student_one_run_R1_7_INTERACTIVE.py'
         self.assertEqual(hashlib.sha256(source.read_bytes()).hexdigest(),
-                         'c294f6b855055415f605a6f4a739bd7006eb813ad9b6f91809c6cb1c0f299fbc')
+                         '1be2aaf0cc4837a4c6c51439d7cafe674d5d3b587bce2e9ebd31472cf82d8049')
 
     def test_original_five_signals_and_15_operation_choices(self):
         h4=load_owner()

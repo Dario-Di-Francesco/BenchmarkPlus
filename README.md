@@ -1,12 +1,13 @@
 # Benchmark+ — Academic framework for MARTe2
 
+**Start here: [Complete student user guide](docs/BENCHMARK_PLUS_COMPLETE_USER_GUIDE.md).** Follow one English guide from the release download and integrity checks through installation, all scenario menus, Statistics and interpretation of results. Choose a distinct empty results directory for each installation. The guide distinguishes demonstrated local behavior from exploratory plans and known limitations.
+
 ## Author
 
 **Dario Di Francesco**
 
 - **Degree Programme:** Automation and Robotics Engineering
 - **University:** University of Naples Federico II
-- **Student ID:** P38000171
 
 Benchmark+ was designed and developed by Dario Di Francesco as an academic project to provide a configurable, reproducible, and user-friendly framework for functional testing and performance analysis of MARTe2 applications.
 
@@ -22,13 +23,16 @@ own copyright, attribution, and applicable licence terms. No MARTe Debug
 authorship or ownership is attributed to the Benchmark+ author. See
 [Third-party notices](docs/R4_NOTICES.md) and the [original EUPL 1.1 text](licenses/EUPL-1.1-EN.pdf).
 
-The repository and intended release assets are hosted at
-https://git.ferrarinas.it/dario/BenchmarkPlus. The corresponding source
-companions must be made accessible with the distribution once cleared.
+The repositories are [Gitea](https://git.ferrarinas.it/dario/BenchmarkPlus) and
+[GitHub](https://github.com/Dario-Di-Francesco/BenchmarkPlus). The original R4 Licensed executable and both source companion ZIPs with their receipts were downloaded from GitHub on 7 December 2026. This is a historical download reference; the consolidated revision has no assigned/verified public tag or asset names. Obtain the maintainer-approved executable ZIP and matching receipt; do not use automatically generated tag source archives. See the complete guide and the unchanged notices for redistribution obligations.
 
 ## Current status
 
-**Functionally frozen PATH-002; distribution preparation candidate.** The reference platform is Ubuntu 22.04.5 amd64. Local native functional testing on one Ubuntu PC was reported successful on 27 November 2026; the owner also reported successful end-to-end student-experience testing on 28 November 2026. Independent second-machine qualification and public redistribution clearance have not been established. Real-time measurement eligibility is **NO**. Known MARTe2 shutdown anomalies remain open. Historical integration notes below describe their respective checkpoints, not new release approval.
+**R4 Licensed with consolidated Benchmark+ technical corrections.** Reference platform: Ubuntu 22.04.5 amd64. The original 7 December local installation confirmed GitHub download, integrity and Host Check, selected scenario/campaign results and the need for distinct empty results directories. Later local tests exercised S04 and S06 Core/IDLE/ACTIVE (three runs per mode), individual Statistics and both comparative formats. S06 ACTIVE admitted exploratory functional/semantic results with three known internal shutdown anomalies and zero official S05 passes. The later display-only correction was checked offline, not by another native campaign. All 45 original runtime ELF files remain unchanged.
+
+For S05 ordinary general ACTIVE, choose `1` technical checks, `p` offline preparation or `0` cancel; only explicit `y` at `Start simulation? [y/N]:` authorizes one simulation. S06 retains its own campaign confirmation. The known debugger CycleTime MONITOR limitation remains: use TRACE + VALUE for CycleTime in the exercised plan. The narrow owned-zombie closeout correction does not waive safety checks; incomplete evidence or unverified closeout must not be accepted. Resource coverage and applicable FORCE-aware validation are distinct from an experiment verdict. Read the complete guide for demonstrated configurations and limits. Real-time qualification and measurement eligibility remain **NO**; no causal overhead claim, second-machine qualification, formal clearance or new publication is implied.
+
+Historical integration notes and pinned module guides below describe their original checkpoints. Use the complete guide for current menu numbering, S05/S06 consent and closeout behavior. Do not copy or migrate earlier evidence to force Statistics admission.
 
 ## Current menu
 
@@ -49,7 +53,7 @@ Statistics **16** offers **1 S04 Core, 2 S04 Debug Idle, 3 S04 Debug ACTIVE,
 4 S06 Core, 5 S06 Debug Idle, 6 S06 Debug ACTIVE, 7 Comparative Statistics,
 0 Back**. Comparative Statistics offers Concise (screen or terminal) and
 Extended (PDF, JSON and SHA-256 manifest) after the S04/S06 family choice.
-Use [Student quick start](docs/R4_STUDENT_QUICKSTART.md) for installation and
+Use the [complete student guide](docs/BENCHMARK_PLUS_COMPLETE_USER_GUIDE.md) for installation and
 [Comparative Statistics](docs/COMPARATIVE_STATISTICS_EN.md) for analysis of
 locally registered campaigns.
 
@@ -68,29 +72,23 @@ locally registered campaigns.
   (typically the `xdg-utils` package) and a configured default PDF viewer.
   PDF generation is independent of these viewer components.
 
-**Student installation and launching:** run `bash ./install.sh` once from an
-extracted distribution. It authenticates the entire payload, requests a separate
+**Student installation and launching:** follow the explained installer commands in the complete guide, from an authenticated extracted distribution. It authenticates the entire payload, requests a separate
 results directory, installs the bundled runtime, Statistics, validators and menus,
 checks host dependencies without changing them, and offers to open the menu.
-New default locations are `~/Benchmark Suite` and `~/Benchmark Results`, not
-machine-specific absolute paths.
+Default locations are `~/Benchmark Suite` and `~/Benchmark Results`. A new installation should instead use a distinct fresh prefix and explicitly select a new empty results folder at the installer prompt. Reusing an old results root can cause a private producer collision.
 An installed `run-benchmark.sh` supports normal launch, `--verify-only` and
 `--check-host` from the same installation. No separate Statistics setup is needed.
 
-Open **`docs/R4_STUDENT_QUICKSTART.md` first**; then read
-`docs/R4_REQUIREMENTS.md`, `docs/R4_INSTALLER_MANUAL.md`,
-`docs/STATISTICS_IN_MENU.md`, `docs/R4_KNOWN_ISSUES.md`, `docs/R4_NOTICES.md`, and the S06-specific
-the included `scenarios/S06_core/README.md`.
+Open the **[complete student guide](docs/BENCHMARK_PLUS_COMPLETE_USER_GUIDE.md) first**. The [quick start](docs/R4_STUDENT_QUICKSTART.md), requirements, installer manual, Statistics reference, known issues, notices and S06-specific guide are supplementary references.
 
 ## Integrity, installer and paths
 
-Verify the ZIP using the separately published SHA-256 digest, then verify
-extracted files using `sha256sum --check SHA256SUMS.txt`. Local digests are not
+Verify the ZIP against its separately obtained SHA-256 receipt, then verify the extracted files using the read-only commands explained in the complete guide. Local digests are not
 cryptographic signatures. The installer verifies the exact expected payload
 before writing, installs only in a **fresh/empty private prefix**, asks for a
-separate user-owned results root and explicit `yes`, and registers the path in
+separate user-owned results root (choose a new empty folder) and explicit `yes`, and registers the path in
 `common/runs_root.path`. The resulting *installed* directory is machine-specific;
-**distribute the source ZIP and run the installer separately on each PC**.
+**Use the approved complete source ZIP and run the installer separately on each PC**.
 
 There is no embedded hard-coded dependency on the original developer's HOME in
 the operational Python/shell application paths. Some of the 45 unchanged ELF files retain historical compilation/debug strings.
@@ -99,7 +97,7 @@ path restrictions, including the physical HOME path.
 
 The installer uses no sudo/network and never starts MARTe2. It can open the
 menu after explicit consent. Simulations require separate confirmation. The unchanged **Core** path uses registered S04 Core
-campaigns and writes only to `~/Benchmark Statistics Reports P4`. The new
+campaigns and writes only to `~/Benchmark Statistics Reports P4`. The
 **Debug Idle** path reads complete, locally registered S04-H4 Standalone V2
 campaigns and writes only to `~/Benchmark Statistics Reports Debug Idle`.
 There is no private-copy mechanism, producer execution from Statistics or
@@ -119,9 +117,7 @@ Known MARTe2 shutdown warnings remain open, and real-time performance is NOT
 qualified. The menu word ACCEPTANCE is a preset, not release approval.
 
 All 45 bundled ELF files have documented source/artifact traceability, but
-historical builds were not independently reproduced. Full third-party notice
-review, source availability and MARTe Debug redistribution permission remain
-pending; see `docs/R4_NOTICES.md`. Keep this candidate private until cleared.
+historical builds were not independently reproduced. GitHub source companion access was observed on 7 December; public availability does not establish comprehensive licence or formal redistribution clearance. See `docs/R4_NOTICES.md`. No new publication or release update is implied by this documentation revision.
 
 ## Campaign names and H4 Statistics (local direct-read candidate)
 
@@ -143,8 +139,7 @@ H4 V2 native validator and read-only sample integrity checks remain mandatory.
 The H4 source is validated again after acquisition and before publication.
 Only local campaigns whose recorded root and suite match the active installation
 are eligible. Statistics never writes to original evidence, and reports are
-published under `~/Benchmark Statistics Reports Debug Idle`. This is a candidate
-for Ubuntu verification, not approved student redistribution.
+published under `~/Benchmark Statistics Reports Debug Idle`. The current guide describes the integrated route; further qualification and formal clearance are separate.
 
 ## Historical S05 Core and S06 Core Ubuntu checkpoint
 
@@ -153,13 +148,13 @@ Menu option 13 opens S06 Core: create an S05 scenario with the same generator, o
 
 The strict suite integrity admission recognizes new student-created S05 scenario folders only if they match the exact six-file archive contract and pass S05's original semantic/SHA-256 checks. No arbitrary extra files, symlinks or edits to the shipped baseline are accepted.
 
-**DEVELOPMENT CHECKPOINT — NOT A RELEASE:** The S06 Core development candidate with the targeted Python child-cache fix was exercised on the owner's isolated Ubuntu 22.04 PC: DEVELOPMENT 3/3 MINIMAL, ACCEPTANCE 10/10 TEST and AD_HOC_TEST 3/3 TEST each achieved scientific and repeatability PASS in the observed logs (16 run results total). Installed-suite integrity was checked after the initial campaign and again after later campaigns. These results do not establish a clean MARTe2 shutdown, real-time qualification, fresh-student-host portability, or general release approval. The development candidate SHA-256 and the version-pinned S04/S05 interface are recorded in the separate S06 installer handoff. The standalone S06 student guide is `scenarios/S06_core/README.md` in this documentation overlay; its inclusion in a future installable payload requires installer allowlist and hash reconciliation by the packaging owner. Redistribution licensing and runtime build-path hygiene remain open.
+**DEVELOPMENT CHECKPOINT — NOT A RELEASE:** The S06 Core development candidate with the targeted Python child-cache fix was exercised on the owner's isolated Ubuntu 22.04 PC: DEVELOPMENT 3/3 MINIMAL, ACCEPTANCE 10/10 TEST and AD_HOC_TEST 3/3 TEST each achieved scientific and repeatability PASS in the observed logs (16 run results total). Installed-suite integrity was checked after the initial campaign and again after later campaigns. These results do not establish a clean MARTe2 shutdown, real-time qualification, fresh-student-host portability, or general release approval. The development candidate SHA-256 and the version-pinned S04/S05 interface are recorded in the separate S06 installer handoff. The standalone S06 student guide is included in the authenticated current payload at `scenarios/S06_core/README.md`; the later 7 December local campaign is documented in the complete guide. Redistribution licensing and runtime build-path hygiene remain open.
 
 This integrated local candidate retains the previously tested S05 Core submenu and private archive-creation permissions. Slot 6 reuses the authenticated R4.2-B ACTIVE controller and adjacent validator already bundled for S04, in a fresh loopback-only network namespace.
 
-## S03-H4 ACTIVE — R4.2-B isolated interactive DDB1 reuse (not a student release)
+## S03-H4 ACTIVE — R4.2-B isolated interactive DDB1 reuse
 
-Option 6 invokes the existing S04 R4.2-B one-session controller in the R5.2 runtime profile, with mandatory rootless network isolation and no host-network fallback. The student must explicitly confirm one session; direct FORCE is available only for DDB1 uint32 SentinelScalarA and SentinelScalarB, and UNFORCE restoration is verified. The authoritative result is H4_ACTIVE_SINGLE_VERDICT_V2, not the historical H4 baseline validator output. See `docs/S03H4_ACTIVE_R42_INTEGRATION.md`. The separate successful private R13 native trial does not demonstrate qualification on the installed R5.2 distribution. Native R5.2 validation and student-release approval remain outstanding.
+Option 6 invokes the existing S04 R4.2-B one-session controller in the R5.2 runtime profile, with mandatory rootless network isolation and no host-network fallback. The student must explicitly confirm one session; direct FORCE is available only for DDB1 uint32 SentinelScalarA and SentinelScalarB, and UNFORCE restoration is verified. The authoritative result is H4_ACTIVE_SINGLE_VERDICT_V2, not the historical H4 baseline validator output. See `docs/S03H4_ACTIVE_R42_INTEGRATION.md`. The earlier R13 trial concerned a different checkpoint. On 7 December one local integrated S03-H4 ACTIVE session reported H4_ACTIVE_PASS; RT qualification and formal release clearance are not established.
 
 ## S04 MARTe Debug ACTIVE R4.2-B / R1 — separate isolated DEV module
 
@@ -177,9 +172,7 @@ host-network fallback. The global Benchmark+ minimum host profile did not
 previously include namespaces. Read `docs/S04_ACTIVE_HOST_REQUIREMENTS.md`
 and `docs/S04_ACTIVE_R42B_INTEGRATION.md`.
 
-This integrated R1 source has only offline menu/installer qualification. The
-original B engine's 14/14 native functional PASS runs did not exercise this new
-integrated menu. The parent menu will not claim PASS from an exit code alone
+At the R1 integration checkpoint only offline menu/installer qualification existed; the original B engine's 14/14 native functional PASS runs did not exercise the integrated menu. On 7 December the integrated S04 ACTIVE DEVELOPMENT campaign reported 3/3 validated. Later local integrated S04 testing admitted 3/3 runs per mode, with CLEAN external ACTIVE closeout; Core/IDLE were MINIMAL 8 s, ACTIVE TEST 20 s, not matched. No RT qualification. The parent menu will not claim PASS from an exit code alone
 because user cancellation can also exit zero. No independent scientific replay,
 real-time qualification, student release or redistributability is claimed.
 
@@ -190,7 +183,7 @@ Its campaign results are under `<RESULTS_ROOT>/S06_DEBUG_IDLE`; the private
 registration is stored inside the installed producer. See
 [the S06 Debug IDLE integration guide](docs/S06_DEBUG_IDLE_R041_INTEGRATION.md).
 
-This is an offline integration candidate, not a native Ubuntu or student release.
+The 23 November integration record was offline; the 7 December logs did not establish a new S06 IDLE campaign. A later local S06 IDLE DEVELOPMENT/MINIMAL campaign with the common B parameters admitted three of three runs. See the complete guide.
 The identified newer Statistics S06 context/diagram R2 supplement is NOT
 included because its exact authenticated archive was not supplied; the
 existing Statistics modules remain unmodified apart from local producer routing.
@@ -204,15 +197,12 @@ Its external results directory is `<RESULTS_ROOT>/S05_DEBUG_IDLE`. Set the
 central results root with option **17** before any S05/S06 Debug IDLE or
 ACTIVE producer registers its own results.
 
-**Benchmark+ R5 DEV — readable S05 Debug IDLE scenario names:** New scenarios use `S05_DEBUG_IDLE_N5_M5_P5_SEED555_C222_F20_D20_241120261120` (example: local creation time 24 November 2026 11:20). All seven input parameters appear in the archive name. Same-minute duplicates receive `_01`, `_02`, etc., without overwriting. Existing `S05_<12 lowercase hex>` archives remain selectable and verifiable; their names and bytes are not migrated. The internal scientific digest and three profile configurations are unchanged for identical parameters. Results remain in the installer-registered external `S05_DEBUG_IDLE` directory. Native regression on the reference host remains pending.
+**Benchmark+ R5 DEV — readable S05 Debug IDLE scenario names:** New scenarios use `S05_DEBUG_IDLE_N5_M5_P5_SEED555_C222_F20_D20_241120261120` (example: local creation time 24 November 2026 11:20). All seven input parameters appear in the archive name. Same-minute duplicates receive `_01`, `_02`, etc., without overwriting. Existing `S05_<12 lowercase hex>` archives remain selectable and verifiable; their names and bytes are not migrated. The internal scientific digest and three profile configurations are unchanged for identical parameters. Results remain in the installer-registered external `S05_DEBUG_IDLE` directory. That was the historical naming checkpoint. The 7 December integrated DIAGNOSTIC run is described in the complete guide.
 
 On first launch, S05 records its absolute private results root. Keep the final
 installed suite at the same physical ASCII-safe writable location thereafter.
 `start.py --check` checks static files only; it does not launch MARTe2 or
-qualify native results. Previous human Ubuntu evidence demonstrated only
-R1.2.1 DIAGNOSTIC scientific PASS **with a known shutdown anomaly**;
-MINIMAL, TEST, and the new integrated Ubuntu path remain unqualified.
-Timing and student distribution remain NOT QUALIFIED / NOT APPROVED.
+qualify native results. Earlier standalone evidence and the 7 December integrated DIAGNOSTIC run demonstrated data PASS **with a known shutdown anomaly**. The new log confirms DEBUG_IDLE_RESULT_VERIFICATION=PASS after a results-root collision was resolved. Other profiles are not established by that observation; timing and formal redistribution qualification remain open.
 Read `docs/S05_DEBUG_IDLE_R121_INTEGRATION.md` before a native trial.
 
 
@@ -221,7 +211,7 @@ Read `docs/S05_DEBUG_IDLE_R121_INTEGRATION.md` before a native trial.
 R3 introduced the independent S05 MARTe Debug ACTIVE integration. The
 current student interface uses option **12** and writes results to
 `<RESULTS_ROOT>/S05_DEBUG_ACTIVE`. See
-[the R12 guide](docs/S05_DEBUG_ACTIVE_INTEGRATION_R12.md) for current usage.
+[the historical R12 integration note](docs/S05_DEBUG_ACTIVE_INTEGRATION_R12.md); use the complete guide for current usage.
 
 ## Historical R6 private DEV menu
 
@@ -235,21 +225,20 @@ New interactive S05 and S06 Debug ACTIVE scenario archives use the existing
 `S05_DEBUG_ACTIVE_N..._M..._P..._SEED..._C..._F..._D..._<DDMMYYYYHHMM>` convention.
 New S06 ACTIVE campaigns use `S06_ACTIVE_<UTC>_<actual scenario archive>_<profile>_<purpose>_<unique suffix>`, matching Core/IDLE. Existing legacy archive IDs remain valid; their verified parameters may be shown as `LEGACY_<hash>` labels, not fabricated dates or new directory names. The S06 individual and comparative menus retain the real original campaign paths and mark all listings as not yet admitted. No historical evidence is renamed or migrated. Fixed S05 demonstrations retain their original identifiers and native gates.
 
-## R12 DEV — S05 ACTIVE Student Semantic
+## Historical R12 DEV — S05 ACTIVE Student Semantic
 
 Main menu option 12 now uses the approved four-choice student interface and
 the generalized private experiment route. The original scientific validator
 remains independent of the new Counter-bounded dynamic assessment. The
 central results binding and R10 descriptive naming remain in force. Other
 menu options, S06 ACTIVE and all Statistics (including Central Zoom) are
-unchanged. See `docs/S05_DEBUG_ACTIVE_INTEGRATION_R12.md`. Native and release
-gates remain open.
+unchanged at that checkpoint. See `docs/S05_DEBUG_ACTIVE_INTEGRATION_R12.md`. The original 7 December S05 ACTIVE failure and unverified closeout remain historical outcomes. The CycleTime MONITOR limitation persists, while the later targeted Benchmark+ zombie-credential correction addresses a specific closeout mismatch; it does not retrospectively change that verdict or guarantee clean closeout. See the complete guide for current behavior.
 
 ## Historical R13–R15 integration and current SEMANTIC workflow
 
 Main menu 15 now opens the frozen SEMANTIC producer, adapted solely to the
 central Benchmark+ result registration. Option 12 retains R12 S05 ACTIVE.
-See [current S06 integration instructions](docs/S06_DEBUG_ACTIVE_INTEGRATION_R13.md).
+See [the historical S06 integration record](docs/S06_DEBUG_ACTIVE_INTEGRATION_R13.md) and the complete guide for the current workflow.
 The frozen producer uses second-based descriptive S05 aliases and its original
 short S06 campaign IDs; R10's longer S06 campaign ID is historical.
 This was the R13 integration state. R14 adds the frozen S06 ACTIVE Statistics
@@ -259,4 +248,4 @@ in its original location. All three modes and direct viewer return are kept.
 R15 integrates the authorized R2.5.1 Comparative Statistics consumer. Both
 three-way routes use the authenticated shared Statistics adapters; S06 SEMANTIC
 reports distinguish configured duration, planned windows and recorded samples.
-Do not repin, migrate or rename historical evidence to obtain admission.
+Later S06 ACTIVE local evidence was admitted under the corresponding authenticated producer lineage; the final display-only correction preserves the historical pins. Do not repin, migrate or rename historical evidence to obtain admission.

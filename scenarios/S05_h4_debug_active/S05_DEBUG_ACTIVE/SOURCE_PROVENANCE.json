@@ -235,5 +235,20 @@
   },
   "student_release_authorized": false,
   "upstream_archive_sha256": "5599cde598272804dbf45794a19864b4b6e39178286f0d255663748291ab00e1",
-  "upstream_edition": "S05_DEBUG_IDLE_R1_1"
+  "upstream_edition": "S05_DEBUG_IDLE_R1_1",
+  "closeout_uid_fix_20261211": {
+    "baseline_archive_sha256": "e0aa5769d6f4bd193941f315af919c627671935399779972ae4fbc28f7114384",
+    "parent_diagnostic_archive_sha256": "3665c42e76e1e16cccdc8a3b75268fc2c278e569c63203c0baabc87b2c27a511",
+    "original_module_sha256": "c9d7089d8dbee80f773e734bda228ee69951cbd0d68cde9c45fc07cdf30ef153",
+    "corrected_module_sha256": "4338b42abb630228bf88fe681e615f6932161eabd8f0ef0efe45b9074bbe3240",
+    "derived_functions": [
+      "i12_proc_identity",
+      "i12_session_members",
+      "i12_shutdown_and_audit_owned_session",
+      "_i12_verified_zombie_uids"
+    ],
+    "scope": "Closeout-only, verified terminal Z UID discrepancy; prior exact reuse list is historical",
+    "native_validation": "PENDING",
+    "elf_change": false
+  }
 }

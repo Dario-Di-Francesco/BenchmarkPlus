@@ -1,5 +1,7 @@
 # Statistics in Benchmark+ — local Core, Debug IDLE and Debug ACTIVE
 
+For the complete current student workflow see [Complete student user guide](BENCHMARK_PLUS_COMPLETE_USER_GUIDE.md). Later local integrated S04/S06 tests exercised all six sources and both comparative formats. Earlier observations retain their original scope; the final display-only correction did not rerun native campaigns or republish comparative reports. Admission requires exact authenticated local producer evidence.
+
 Select **16) Statistics**, then **1) S04 Core**, **2) S04 MARTe Debug Idle**,
 **3) S04 MARTe Debug ACTIVE**, **4) S06 Core**, **5) S06 MARTe Debug Idle** or **6) S06 MARTe Debug ACTIVE**. Select **7) Comparative Statistics** for a three-mode comparison. S04 and S06 Core Statistics
 read their locally registered campaign results. S06 Debug IDLE Statistics
@@ -61,9 +63,7 @@ PDF and requests the desktop viewer; a request is not a proof that it opened.
 imported/historical campaigns, which retain separate governance. No hostile
 same-UID concurrent writer is assumed; unexpected ordinary changes are checked
 at the file and native-validator layers. Raw timing units remain UNKNOWN and
-real-time measurements NOT QUALIFIED. Known shutdown anomalies and missing
-redistribution rights are not resolved. This is an offline candidate for
-Ubuntu validation, not permission for student/public release.
+real-time measurements NOT QUALIFIED. Known shutdown anomalies and unresolved formal redistribution conditions remain. This guide does not establish public-release clearance or RT qualification.
 
 The installer deploys both Statistics implementations as part of the same
 authenticated suite; no separate Statistics installation or configuration is
@@ -82,7 +82,7 @@ Statistics supplement was **not** included because its authenticated source
 archive was unavailable during this integration. Do not claim its new R2
 functions until it is provided, independently reviewed and qualified.
 
-## Option 3 — S04 MARTe Debug ACTIVE (R2.3-style DEV integration)
+## Option 3 — S04 MARTe Debug ACTIVE (R2.3-style integration)
 
 This Statistics entry is separate from the main menu **9)**
 S04 Debug ACTIVE campaign producer. The entry dynamically lists actual
@@ -114,11 +114,9 @@ scientific PASS is **NOT_CLAIMED**, RT is **NOT QUALIFIED**, SAME_CYCLE is
 **NOT_VERIFIED**, and raw CycleTime UINT32 physical units remain **UNKNOWN**.
 Zeros are retained. There is no execution of MARTe2 or FORCE from Statistics.
 
-This integrated DEV candidate requires Ubuntu 22.04.5 amd64, Python 3.10+, and
+The integrated route requires Ubuntu 22.04.5 amd64, Python 3.10+, and
 NumPy/Matplotlib for chart/PDF modes; a compatible graphical desktop and PDF
-viewer are optional. The new ACTIVE Statistics workflow still requires native
-post-integration Ubuntu acceptance on both historical registered evidence and
-new genuine campaigns. No student or real-time release approval is implied.
+viewer are optional. Later local S04 ACTIVE Statistics was exercised; the exact current producer pin is required. Earlier R4 campaigns remain in their corresponding installations, not migrated into the current one. No blanket compatibility, formal or real-time release approval is implied.
 
 ## Statistics selector outcomes and safe automation (current candidate)
 
@@ -129,7 +127,7 @@ The parent selector prints `STATISTICS_SELECTION_STATUS` and returns the
 operational child return code when a child actually fails. The main
 Benchmark+ menu remains open and prints `STATISTICS_PARENT_CHILD_RC` and
 `STATISTICS_PARENT_STATUS`. `CANCELLED` (selection 0) means no analysis was
-launched; `NO_CAMPAIGNS` means the expected S06 Debug IDLE input is missing;
+launched; `NO_CAMPAIGNS` can mean the expected S06 Debug IDLE or ACTIVE input is missing;
 `CHILD_ERROR` means a child reported a failure or was refused. A value
 `RETURNED_RESULT_NOT_SCIENTIFIC_PASS` is **not** a scientific PASS:
 some older child menus return zero when no campaign was selected or when
@@ -142,14 +140,14 @@ available. When a supported directly launched viewer remains attached,
 return can follow viewer process exit. A generic `xdg-open` request may
 return before the PDF window is closed; this **cannot** guarantee the same
 wait behavior on every desktop. The PDF location is shown even when no
-viewer opens. A real Ubuntu GUI acceptance test is still required.
+viewer opens. Viewer behavior on other desktops is not qualified.
 
 All report destinations must remain separate from the installed suite and
 original evidence directories. Do not move S05/S06 producer installations or external results after
 their paths have been registered. Central option 17 refuses subsequent
 results-root changes rather than silently migrating those paths.
 
-## Option 6 — S06 MARTe Debug ACTIVE (R1.2 DEV)
+## Option 6 — S06 MARTe Debug ACTIVE (R1.2 integration)
 
 Reads the authenticated integrated SEMANTIC R1.2.0 producer and its registered external
 `S06_DEBUG_ACTIVE/.s06_active_r1` campaigns; lists names before admission. Both registration
@@ -158,12 +156,11 @@ registered results tree, under `~/Benchmark Statistics Reports P4`. Three existi
 (one run JSON/charts, campaign JSON/charts, campaign JSON/PDF) are retained. A direct
 viewer process is awaited where available; headless hosts retain the PDF. No MARTe2 or
 FORCE is executed. Original S05 verdicts and distinct S06 functional classifications
-remain unchanged; measurement eligibility NO, timing not qualified. Native integrated
-Ubuntu acceptance remains open. Original static FAIL and bounded dynamic PASS are
+remain unchanged; measurement eligibility NO, timing not qualified. Later local S06 ACTIVE Statistics admitted three exploratory runs, 31,490 ACTIVE samples, three known shutdown anomalies and zero official S05 passes. Specific historical campaign readmission was also checked offline; other campaigns still require admission. Original static FAIL and bounded dynamic PASS are
 reported separately; historical evidence retains its original bindings.
 
 
-## Option 7 — Comparative Statistics (R2.5.1 DEV)
+## Option 7 — Comparative Statistics (R2.5.1 integration)
 
 Choose S04 or S06, then **Concise** for the summary table or **Extended** for
 the PDF/JSON bundle. Both formats use the same authenticated campaigns, native

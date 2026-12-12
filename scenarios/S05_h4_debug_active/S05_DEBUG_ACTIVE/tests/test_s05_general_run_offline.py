@@ -35,6 +35,58 @@ class GeneralRunTests(unittest.TestCase):
             result=fn(*args,**kwargs)
         return result,out.getvalue()
 
+    def test_student_final_confirmation(self):
+        for value in ('y', 'Y', ' y '):
+            self.assertTrue(self.capture(general._confirm_student_launch,[value])[0])
+        for value in ('', 'n', 'N', '1', 'yes', 'RUN S05 PRIVATE ONCE', 'p'):
+            self.assertFalse(self.capture(general._confirm_student_launch,[value])[0])
+        with patch('builtins.input',side_effect=EOFError):
+            self.assertFalse(general._confirm_student_launch())
+
+    def test_student_summary_force_and_partial_resources(self):
+        result = dict(status='EXPLORATORY_COMPLETE', native_evidence_closed=True,
+                      closeout={'status':'CLEAN'},
+                      scientific_validation={'FUNCTIONAL_BINARY_STATUS':'PASS','SEMANTIC_BINARY_STATUS':'FAIL'},
+                      dynamic_scientific_validation={'DYNAMIC_SEMANTIC_BINARY_STATUS':'PASS_BOUNDED_TRANSITIONS'},
+                      resources={'status':'DEGRADED','elapsed_s':90,'duration_limit_reached':True,
+                                 'complete_process_cpu_intervals':174,'group_cpu_valid_intervals':176})
+        saved = copy.deepcopy(result)
+        _, out = self.capture(general._print_student_summary,[],result,{'force_values':{'R_1':'1'}},{'native_s':105})
+        self.assertEqual(result,saved)
+        for text in ('Unforced static comparison: FAIL','COMPLETE (applicable checks passed)',
+                     'PASS_BOUNDED_TRANSITIONS','exact intra-cycle order is not demonstrated',
+                     'duration limit reached','174/176','90.000 s','105 s','DEGRADED'):
+            self.assertIn(text,out)
+
+    def test_student_summary_does_not_hide_failed_or_missing_validation(self):
+        for dynamic in ('FAIL','NOT_DEMONSTRATED','PASS'):
+            result = dict(status='EXPLORATORY_FAILED', native_evidence_closed=False,
+                          closeout={'status':'CLOSEOUT_UNVERIFIED'},
+                          scientific_validation={'FUNCTIONAL_BINARY_STATUS':'PASS','SEMANTIC_BINARY_STATUS':'FAIL'},
+                          dynamic_scientific_validation={'DYNAMIC_SEMANTIC_BINARY_STATUS':dynamic})
+            _,out = self.capture(general._print_student_summary,[],result,{'force_values':{'R_1':'1'}},{'native_s':20})
+            self.assertIn('NOT ACCEPTED',out);self.assertIn('CLOSEOUT_UNVERIFIED',out)
+            self.assertIn('Resource sampling: NOT AVAILABLE',out)
+        result['status']='EXPLORATORY_COMPLETE'
+        _,out=self.capture(general._print_student_summary,[],result,{'force_values':{}},{'native_s':20})
+        self.assertIn('No FORCE was requested. The static check did not establish a PASS.',out)
+        self.assertIn('NOT ACCEPTED',out)
+        result['scientific_validation']['SEMANTIC_BINARY_STATUS']='PASS'
+        result['closeout']={'status':'CLEAN'};result['native_evidence_closed']=True
+        _,out=self.capture(general._print_student_summary,[],result,{'force_values':{}},{'native_s':20})
+        self.assertIn('COMPLETE (applicable checks passed)',out)
+
+    def test_student_summary_resource_warning_is_not_always_duration_limit(self):
+        result=dict(status='EXPLORATORY_FAILED',closeout={'status':'RESIDUAL_SESSION_TERMINATED'},
+                    resources={'status':'DEGRADED','elapsed_s':2,'duration_limit_reached':False,
+                               'complete_process_cpu_intervals':1,'group_cpu_valid_intervals':2,
+                               'samples_with_warnings':1,'sampler_errors':[]})
+        _,out=self.capture(general._print_student_summary,[],result,{'force_values':{}},{'native_s':20})
+        self.assertIn('Sampler warnings or errors',out);self.assertIn('1/2',out)
+        self.assertIn('not a normal CLEAN closeout',out)
+        self.assertNotIn('duration limit reached',out)
+        self.assertIn('NOT ACCEPTED',out)
+
     def test_all_five_historical_positive_plans_admitted(self):
         for k in (61,62,63,64,71):
             case=self.history[k];cat=self.cat(case['params']);scope=general.eligibility(s05,case['plan'],cat)
@@ -49,7 +101,7 @@ class GeneralRunTests(unittest.TestCase):
         self.assertEqual({k:scope['budget']['counts'][k] for k in prudential.LOAD},dict(trace=45,monitor=26,force=26,value=45))
         self.assertEqual(scope['mode'],'SEQUENTIAL_PHASES');self.assertTrue(scope['budget']['feasible'])
         with patch.object(flow,'select_signals',return_value=(plan,'verbose')),patch.object(general,'launch') as launch:
-            _,out=self.capture(flow.run_scenario,['1','0','y'],s05,cat['scenario_id'],self.runs)
+            _,out=self.capture(flow.run_scenario,['1','0','1'],s05,cat['scenario_id'],self.runs)
         launch.assert_called_once_with(s05,self.runs,plan,cat,scope,prepare_only=False,display_mode='verbose')
         self.assertIn('Prudential region: INSIDE',out);self.assertNotIn('NATIVE_EXECUTION=BLOCKED',out)
 

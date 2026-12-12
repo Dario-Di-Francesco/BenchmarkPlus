@@ -61,11 +61,11 @@ Select the display mode: CONCISE retains the full native log while showing the m
 
 The review displays your operation counts, exact FORCE values, the monitor period, nominal scenario duration, estimated TCP budget, and the private native/active windows. The native window can be longer than the requested scenario duration because startup, discovery, Debug operations and closeout need time. If the original minimum scenario duration is not met, S05 asks whether to create a new scenario with that minimum; declining cancels. No parameter is silently changed.
 
-At `Run this private experiment? [y/N; p = prepare offline]:`:
+At `Next step [1 = technical checks, p = prepare offline, 0 = cancel]:`:
 
 - `p`: regenerate and authenticate the configuration and plan in a private workspace, without launching MARTe2 or connecting to DebugService.
-- `y`: proceed to the technical preflight. A local normal-user Ubuntu terminal and the final typed confirmation `RUN S05 PRIVATE ONCE` are required for the generalized route. Do not confirm a native run unless it is permitted in your laboratory.
-- `n` or Enter: cancel. No native run.
+- `1`: proceed to the technical preflight. A local normal-user Ubuntu terminal is required. After preflight, `Start simulation? [y/N]:` is the single explicit launch authorization: enter `y` only if a native run is permitted in your laboratory. Any other input cancels.
+- `0` or Enter: cancel. No native run.
 
 Technical prerequisites include intact files, valid paths, available executable/library files, adequate storage, a bounded control window, available loopback ports, no foreign MARTe process, complete discovery/mapping and positive private TCP ownership. No automatic retry or reconnect is performed after failure. Do not bypass a preflight or a STOP.
 

@@ -1,4 +1,6 @@
-# Benchmark+ — Host platform and prerequisites (current DEV candidate)
+# Benchmark+ — Host platform and prerequisites (R4 Licensed, consolidated technical revision)
+
+For the ordinary workflow and current examples see the [complete student guide](BENCHMARK_PLUS_COMPLETE_USER_GUIDE.md).
 
 ## Declared host platform
 
@@ -70,7 +72,7 @@ has been validated.
 
 | Menu path | Required beyond the reference OS and base utilities | Scope of check |
 | --- | --- | --- |
-| 1–4, 7, 10, 12 | Bundled MARTe2 ELF dependencies, writable separate local folders | Static ELF lookup; native tests remain necessary |
+| 1–4, 7, 10, 13 | Bundled MARTe2 ELF dependencies, writable separate local folders | Static ELF lookup; native tests remain necessary |
 | 5, 8 | DebugService and local ports TCP 8080 / UDP 8081 as required by the module | A ready host cannot guarantee ports will still be free at execution |
 | 6 and 9 — S03/S04 Debug ACTIVE | `unshare`, `ip`, `sh`, `/proc/net/tcp`, `/proc/net/udp`; rootless `unshare -Urn`, private loopback only | Mandatory no-host-network fallback; separate module gate remains authoritative |
 | 11 — S05 Debug IDLE | `ss` (iproute2), original S05 producer and its separate runtime/pins | Original `start.py --check` is required as a further admission |
@@ -132,12 +134,12 @@ reachability of stored strings remain unverified. A separate clean Ubuntu machin
 The reference PC passed selected local S04 Core/Statistics functional tests;
 **fresh-target portability and real-time timing are not qualified**.
 Known shutdown anomalies remain. Distribution license/source obligations remain
-open; read `R4_NOTICES.md`. This is a review candidate, **not a student release**.
+open; read `R4_NOTICES.md`. GitHub download was observed on 7 December; that does not establish formal redistribution clearance.
 
 ## Integrated installer and host diagnostics
 
 The installer checks host prerequisites after completing an authenticated copy.
-On a default installation, rerun that diagnostic from any directory with:
+On a default installation, rerun that diagnostic from any directory with the quoted launcher and `--check-host` (checks host readiness without installing software or launching MARTe2; the temporary private loopback probe does not alter host networking). Stop if the needed feature is refused:
 
 ```bash
 "$HOME/Benchmark Suite/run-benchmark.sh" --check-host
@@ -154,7 +156,7 @@ its own private namespace and does not use those host ports. Optional graphical
 capabilities are verified at display time. These checks neither start payload
 binaries for native runs nor qualify performance.
 
-New installations default to `~/Benchmark Suite` and `~/Benchmark Results`.
+New installations default to `~/Benchmark Suite` and `~/Benchmark Results`. For each fresh installation select a distinct empty results folder explicitly; do not reuse an old producer registration.
 The installer does not fetch or install Python packages, libraries, or viewers.
 
 ## Separate S05 Debug IDLE R1.2.1 host gate
@@ -169,5 +171,4 @@ S05 Debug IDLE writes run data under the private external
 `<RESULTS_ROOT>/S05_DEBUG_IDLE` directory. Its registration and scenario
 archives stay in the installed producer. Each run requires explicit
 confirmation. R1.2.1 has standalone DIAGNOSTIC scientific evidence with known
-shutdown anomaly; integrated native, MINIMAL, TEST, RT qualification and
-student redistribution are NOT demonstrated.
+shutdown anomaly. The 7 December integrated DIAGNOSTIC run also reported functional/semantic PASS and DEBUG_IDLE_RESULT_VERIFICATION=PASS after a new results root was selected. Other profiles and RT qualification are not established by that observation; formal redistribution clearance is separate.

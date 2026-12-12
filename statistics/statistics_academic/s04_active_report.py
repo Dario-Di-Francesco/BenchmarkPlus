@@ -69,7 +69,7 @@ def build_report(context, raw):
                    'native_validation': context['native']['status'],
                    'manifest_sha256': context['manifest_sha256'],
                    'producer_manifest_sha256':
-                   '0a028a1966d8fac1e5b54db0016babef7a79f35aec6b516ff95ce13804a999e9',
+                   'f52b0dd17b90ee8a3e9aad81cd45ba7e53d8460dc9bf56512fd5dc5680ff1669',
                    'origin_independently_attested': 'NO'},
         'scope': {'runs_requested': context['native']['runs_requested'],
                   'runs_validated': context['native']['runs_validated'],

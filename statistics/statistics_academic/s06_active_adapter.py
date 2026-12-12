@@ -132,7 +132,7 @@ def _producer(root, snapshots):
     tag, pin = matches[0]
     # The exact derived package manifest has separate pins. Its SEMANTIC
     # campaign schema, registration and scientific admission are still R13.
-    if tag == PORTABLE_R13_PIN:
+    if tag in (PORTABLE_R13_PIN, 'R1.2.0-R13-R4-CLOSEOUT-DEV', 'R1.2.0-R13-R4-CLOSEOUT-UX-DEV', 'R1.2.0-R13-R4-CLOSEOUT-UX-FINAL-TECH-DEV'):
         tag = SEMANTIC_LINEAGES[1]
     require(_manifest(raw) == pin['files'], 'PRODUCER_MANIFEST_MISMATCH')
     for name, sha in pin['files'].items():

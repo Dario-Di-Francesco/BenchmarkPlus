@@ -2343,9 +2343,18 @@ def i12_proc_identity(pid):
     fields = raw[end + 2:].split()  # field 3 is fields[0]
     if len(fields) < 20:
         raise ProtocolError("TRUNCATED_PROCESS_STAT")
-    return {"pid": int(pid), "pgrp": int(fields[2]), "sid": int(fields[3]),
-            "starttime": int(fields[19]), "uid": path.stat().st_uid,
-            "state": fields[0]}
+    record = {"pid": int(pid), "pgrp": int(fields[2]), "sid": int(fields[3]),
+              "starttime": int(fields[19]), "uid": path.stat().st_uid,
+              "state": fields[0]}
+    # Diagnostic-only metadata from the SAME stat read. Never use as authority.
+    # A missing/malformed optional value must not change the original decision.
+    begin = raw.find("(")
+    record["comm"] = raw[begin + 1:end] if 0 <= begin < end else None
+    try:
+        record["ppid"] = int(fields[1])
+    except ValueError:
+        record["ppid"] = None
+    return record
 
 
 def i12_record_private_session(process):
@@ -2360,7 +2369,73 @@ def i12_record_private_session(process):
             "leader_starttime": record["starttime"]}
 
 
-def i12_session_members(session):
+def _i12_verified_zombie_uids(entry, expected_uid):
+    """Return four exact credentials for a stable Z identity, or None.
+
+    Linux may change /proc/PID/stat ownership to root when mm disappears.
+    Only closeout may use this narrow exception to the proc-owner check.
+    Anchor all extra reads in ONE proc PID directory; a vanished/reused PID,
+    inconsistent snapshot, inaccessible/malformed status or foreign credential
+    is NOT proof. Never use a terminal record as a live signal target.
+    """
+    if entry["state"] != "Z" or entry["uid"] != 0 or expected_uid <= 0:
+        return None
+    pid = entry["pid"]
+    expected = (pid, entry["pgrp"], entry["sid"], entry["starttime"], "Z")
+    try:
+        directory = os.open(Path("/proc") / str(pid),
+                            os.O_RDONLY | os.O_DIRECTORY | os.O_NOFOLLOW | os.O_CLOEXEC)
+        try:
+            def read(name):
+                fd = os.open(name, os.O_RDONLY | os.O_NOFOLLOW | os.O_CLOEXEC,
+                             dir_fd=directory)
+                with os.fdopen(fd, "rb") as stream:
+                    owner = os.fstat(stream.fileno()).st_uid
+                    data = stream.read(1024 * 1024 + 1)
+                    if len(data) > 1024 * 1024:
+                        raise ValueError("PROC_IDENTITY_TOO_LARGE")
+                    return data, owner
+
+            def stat_identity():
+                raw, owner = read("stat")
+                begin, end = raw.find(b"("), raw.rfind(b")")
+                if begin <= 0 or end <= begin or owner not in (0, expected_uid):
+                    raise ValueError("INVALID_TERMINAL_STAT")
+                fields = raw[end + 2:].split()
+                if len(fields) < 20:
+                    raise ValueError("TRUNCATED_TERMINAL_STAT")
+                return (int(raw[:begin].strip()), int(fields[2]), int(fields[3]),
+                        int(fields[19]), fields[0].decode("ascii"))
+
+            if stat_identity() != expected:
+                return None
+            status, _ = read("status")
+            selected = {}
+            for row in status.splitlines():
+                key, sep, values = row.partition(b":")
+                if sep and key in (b"Uid", b"Pid", b"Tgid"):
+                    if key in selected:
+                        return None
+                    selected[key] = values.split()
+            if set(selected) != {b"Uid", b"Pid", b"Tgid"}:
+                return None
+            if selected[b"Pid"] != [str(pid).encode("ascii")] or \
+                    selected[b"Tgid"] != [str(pid).encode("ascii")]:
+                return None
+            uids = selected[b"Uid"]
+            if len(uids) != 4 or any(not item.isdigit() for item in uids):
+                return None
+            credentials = [int(item) for item in uids]
+            if credentials != [expected_uid] * 4 or stat_identity() != expected:
+                return None
+            return credentials
+        finally:
+            os.close(directory)
+    except (OSError, ValueError, UnicodeError):
+        return None
+
+
+def i12_session_members(session, *, terminal_audit=None):
     """Only exact session+process-group members; no process-name search or kill."""
     pid = session["pid"]
     found = []
@@ -2373,8 +2448,33 @@ def i12_session_members(session):
             continue  # Process exited during the snapshot.
         if entry["pgrp"] != pid and entry["sid"] != pid:
             continue
-        if entry["pgrp"] != pid or entry["sid"] != pid or entry["uid"] != session["uid"]:
-            raise ProtocolError("UNEXPECTED_MEMBER_IN_PRIVATE_SESSION")
+        uid_matches = entry["uid"] == session["uid"]
+        # Never change live/attestation checks. Only the closeout caller supplies
+        # terminal_audit. Require BOTH group and session and the pinned leader
+        # identity before considering the narrowly verified Zombie exception.
+        if (not uid_matches and terminal_audit is not None and
+                entry["state"] == "Z" and entry["uid"] == 0 and
+                entry["pgrp"] == pid and entry["sid"] == pid and
+                (entry["pid"] != pid or entry["starttime"] == session["leader_starttime"])):
+            credentials = _i12_verified_zombie_uids(entry, session["uid"])
+            if credentials is not None:
+                uid_matches = True
+                item = dict(entry, process_uids=credentials, expected_uid=session["uid"])
+                if item not in terminal_audit:
+                    terminal_audit.append(item)
+        if entry["pgrp"] != pid or entry["sid"] != pid or not uid_matches:
+            error = ProtocolError("UNEXPECTED_MEMBER_IN_PRIVATE_SESSION")
+            expected = {"pgrp": pid, "sid": pid, "uid": session["uid"]}
+            error.session_mismatch = {
+                "actual": dict(entry),
+                "expected": expected,
+                "leader_pid": pid,
+                "leader_starttime": session["leader_starttime"],
+                "mismatch_fields": [key for key in ("pgrp", "sid", "uid")
+                                    if entry[key] != expected[key]],
+                "snapshot_complete": False,
+            }
+            raise error
         if entry["pid"] == pid and entry["starttime"] != session["leader_starttime"]:
             raise ProtocolError("LAUNCHER_PID_REUSED")
         if entry["state"] not in ("Z", "X"):
@@ -2509,31 +2609,46 @@ def i12_shutdown_and_audit_owned_session(process, session, wait_s=2.0):
     if process is None or session is None:
         return {"status": "OWNER_UNVERIFIED", "remaining_pids": [],
                 "reason": "MISSING_OWNED_SESSION_PROOF"}
+    terminal_audit = []
+    audit_stage = "INITIAL_MEMBERS"
     try:
-        initial = i12_session_members(session)
+        initial = i12_session_members(session, terminal_audit=terminal_audit)
         if initial:
             # Session PGID is exactly the unique setsid launcher PID. No global process-name termination.
             os.killpg(session["pid"], signal.SIGTERM)
             deadline = time.monotonic() + wait_s
-            while time.monotonic() < deadline and i12_session_members(session):
+            audit_stage = "AFTER_SIGTERM_WAIT"
+            while time.monotonic() < deadline and i12_session_members(session, terminal_audit=terminal_audit):
                 time.sleep(0.05)
-            if i12_session_members(session):
+            audit_stage = "AFTER_SIGTERM_CHECK"
+            if i12_session_members(session, terminal_audit=terminal_audit):
                 # The same verified session still exists. Never target others.
                 os.killpg(session["pid"], signal.SIGKILL)
                 deadline = time.monotonic() + wait_s
-                while time.monotonic() < deadline and i12_session_members(session):
+                audit_stage = "AFTER_SIGKILL_WAIT"
+                while time.monotonic() < deadline and i12_session_members(session, terminal_audit=terminal_audit):
                     time.sleep(0.05)
-        remaining = i12_session_members(session)
+        audit_stage = "FINAL_MEMBERS"
+        remaining = i12_session_members(session, terminal_audit=terminal_audit)
         ports_clear = i12_tcp_and_udp_ports_clear()
     except (OSError, ProtocolError, ValueError) as exc:
-        return {"status": "CLOSEOUT_UNVERIFIED", "remaining_pids": [],
-                "reason": str(exc)}
+        report = {"status": "CLOSEOUT_UNVERIFIED", "remaining_pids": [],
+                  "reason": str(exc)}
+        diagnostic = getattr(exc, "session_mismatch", None)
+        if diagnostic is not None:
+            report["audit_diagnostic"] = dict(diagnostic, audit_stage=audit_stage)
+        if terminal_audit:
+            report["verified_zombie_uid_mismatches"] = terminal_audit
+        return report
     status = ("CLEAN" if not initial and not remaining and ports_clear else
               "RESIDUAL_SESSION_TERMINATED" if initial and not remaining and ports_clear else
               "RESIDUAL_SESSION_OR_PORT")
-    return {"status": status, "remaining_pids": remaining,
+    report = {"status": status, "remaining_pids": remaining,
             "residual_pids_before_closeout": initial, "ports_clear": ports_clear,
             "signals_scoped_to_pgid": session["pid"] if initial else None}
+    if terminal_audit:
+        report["verified_zombie_uid_mismatches"] = terminal_audit
+    return report
 
 
 def i12_finalize_nonforce_closeout(evidence, result, student_view, process, session):

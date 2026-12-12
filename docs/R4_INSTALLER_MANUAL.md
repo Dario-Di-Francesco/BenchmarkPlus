@@ -1,7 +1,6 @@
-# Benchmark+ — Installer manual (current DEV candidate)
+# Benchmark+ — Installer manual (R4 Licensed, consolidated technical revision)
 
-**Do not release this candidate to students before licensing and qualification
-are complete.** For approved local testing, use the following workflow.
+For the full, source-checked student workflow and fresh-directory examples see the [complete student guide](BENCHMARK_PLUS_COMPLETE_USER_GUIDE.md). Use the suite only in authorized local academic scope. Public asset access does not establish formal release clearance or qualification. Use only a maintainer-approved matching executable ZIP and receipt; the consolidated revision has no verified public asset names yet. Do not overlay this revision on an earlier installation.
 
 ## 1. Prepare the host
 
@@ -14,16 +13,13 @@ included. **No dependencies are fetched or installed by this installer.**
 
 ## 2. Check source integrity (no installation)
 
-The following commands inspect local files and do not launch MARTe2:
+From the authenticated extracted `benchmark-plus-r4` source directory, `sha256sum --check SHA256SUMS.txt` reads the listed files and checks their digests; `bash ./install.sh --help` prints help and does not install. Verify the external ZIP digest first. These commands do not write files or launch MARTe2; stop on a hash failure:
 
 ```bash
 sha256sum --check SHA256SUMS.txt
 bash ./install.sh --help
 ```
 
-Run both from the **extracted `benchmark-plus-r4` source directory**. The first
-checks the internal manifest; additionally check the ZIP against the externally
-provided SHA-256 digest before extraction. The second prints installer help.
 File hashes attest byte integrity against the supplied digest; they are not
 signatures or licensing approval.
 
@@ -31,17 +27,14 @@ signatures or licensing approval.
 
 The next command **writes files** into a new, empty user-owned directory; it
 must not point to an existing populated installation. Run it from the same
-extracted source directory:
+extracted source directory: `bash` executes the installer and `--prefix` sets its destination. Before confirmation choose a separate empty results directory for this installation, not an old default:
 
 ```bash
 bash ./install.sh --prefix "$HOME/Benchmark Suite P4 Student Test"
 ```
 
-`bash` executes the packaged installer; `--prefix` chooses its destination.
 The installer asks for the results directory and prints Source, Prefix and
-Results. Inspect each location before typing the exact word **`yes`**. Choosing
-the proposed default results folder is allowed if it is physically disjoint
-from source and prefix. The installer checks available space on the chosen
+Results. Enter the actual absolute path of a distinct empty results folder, then inspect each location before typing the exact word **`yes`**. A shell variable called RESULTS does not change the prompt. The installer may accept a disjoint populated results folder, but this can block later private producer registration; do not reuse it for a new installation. The installer checks available space on the chosen
 filesystems before copying the payload or writing the registration. No MARTe2
 process starts during installation. After the files are installed,
 it runs `host_check.py` in read-only diagnostic mode and asks whether to open
@@ -67,9 +60,7 @@ registration from one computer to another.
 
 ## 4. Start, verify and diagnose the host (no simulation required)
 
-From any directory, run these commands in order. The first reads the installed
-suite, the second checks host readiness, and the third opens the interactive menu.
-Each runs without starting a simulation:
+From any directory, run these commands in order. The first quoted launcher with `--verify-only` checks installed bytes, the second with `--check-host` checks host readiness without installing software, and the third opens the interactive menu. Each runs without starting a simulation. Stop on integrity or relevant host-check failure before continuing:
 
 ```bash
 "$HOME/Benchmark Suite P4 Student Test/run-benchmark.sh" --verify-only
@@ -139,5 +130,4 @@ registration is stored in the installed producer. Do not relocate the installed 
 thereafter or copy another user's results registration. The parent menu
 launches this S05 in foreground and clears only inherited Core-specific
 runtime overrides in the S05 child; other menu branches remain unchanged.
-Only DIAGNOSTIC standalone has R1.2.1 human Ubuntu scientific evidence;
-full integrated native and licensing gates remain open.
+Earlier standalone DIAGNOSTIC and the 7 December integrated DIAGNOSTIC run have local data PASS with a known shutdown anomaly. A prior results-root collision was resolved by selecting a fresh root before private registration; no other data were migrated. The complete guide gives exact markers and the current limitations.

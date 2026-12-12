@@ -75,7 +75,7 @@ def verify_package():
     require(len(seen) >= 100 and {'S05_DEBUG_ACTIVE/SHA256SUMS.txt','S05_DEBUG_ACTIVE/STUDENT_RUNTIME_SHA256SUMS.txt','S05_DEBUG_ACTIVE/s05_general_run.py','S06_ACTIVE/start.py','S06_ACTIVE/s06_active_engine.py','S06_ACTIVE/s06_active_standalone.py','S06_ACTIVE/s06_active_display.py'} <= seen, 'INCOMPLETE_PACKAGE_MANIFEST')
     application=SOURCE/'SHA256SUMS.txt'
     runtime=SOURCE/'STUDENT_RUNTIME_SHA256SUMS.txt'
-    require(len(application.read_text('ascii').splitlines())==88 and len(runtime.read_text('ascii').splitlines())==59 and digest(runtime)=='d5db9b74ed323a795422e70646d590bbd3430e139d9f191323c61ffb2203162d','S05_SEMANTIC_MANIFEST_CONTRACT_MISMATCH')
+    require(len(application.read_text('ascii').splitlines())==88 and len(runtime.read_text('ascii').splitlines())==59 and digest(runtime)=='c2c2736f4a339b91f754a9891f65372e5b4e9566e0e501456d6d06f4c5ea1e9e','S05_SEMANTIC_MANIFEST_CONTRACT_MISMATCH')
     require(all('S05_DEBUG_ACTIVE/'+row.split('  ',1)[1] in seen for row in application.read_text('ascii').splitlines()),'S05_APPLICATION_MEMBER_NOT_PINNED')
     for name, expected in REFERENCE_PINS.items():
         path = HERE / 'reference_s04' / name

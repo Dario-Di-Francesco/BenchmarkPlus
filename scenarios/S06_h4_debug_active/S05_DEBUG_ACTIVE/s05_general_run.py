@@ -366,6 +366,71 @@ def requested_observations_ok(control, sets):
             set(control.get('baseline_observed', {})) == expected_names)
 
 
+def _print_student_summary(result, plan, scope):
+    """Explain already-recorded results; do not modify evidence or acceptance."""
+    validation = result.get('scientific_validation', {})
+    dynamic = result.get('dynamic_scientific_validation', {})
+    has_force = bool(plan['force_values'])
+    functional = validation.get('FUNCTIONAL_BINARY_STATUS', 'NOT_DEMONSTRATED')
+    static = validation.get('SEMANTIC_BINARY_STATUS', 'NOT_DEMONSTRATED')
+    dynamic_status = dynamic.get('DYNAMIC_SEMANTIC_BINARY_STATUS',
+                                 'NOT_DEMONSTRATED' if has_force else 'NOT_APPLICABLE_NO_FORCE')
+    applicable = dynamic_status if has_force else static
+    print('\n=== EXPERIMENT SUMMARY ===')
+    print('Observation/control workflow: ' + result['status'])
+    print('Functional binary validation: ' + functional)
+    print('Applicable signal-value validation: ' + applicable +
+          (' (FORCE-aware dynamic check)' if has_force else ' (unforced static check)'))
+    if has_force:
+        print('Unforced static comparison: ' + static + ' (retained for reference)')
+        if static == 'FAIL':
+            print('The static validator compares against the unforced baseline. FORCE can intentionally change those values.')
+        if dynamic_status == 'PASS_BOUNDED_TRANSITIONS':
+            print('The dynamic check passed within permitted transition bounds; exact intra-cycle order is not demonstrated.')
+        elif dynamic_status == 'PASS':
+            print('The applicable dynamic check passed.')
+        else:
+            print('The applicable dynamic check did not establish a PASS. A FORCE request does not excuse a real mismatch.')
+    else:
+        if static != 'PASS':
+            print('No FORCE was requested. The static check did not establish a PASS.')
+        else:
+            print('Dynamic validation is not applicable: no FORCE was requested.')
+    accepted = (result['status'] == 'EXPLORATORY_COMPLETE' and functional == 'PASS'
+                and (applicable in ('PASS', 'PASS_BOUNDED_TRANSITIONS') if has_force else applicable == 'PASS'))
+    print('Exploratory result: ' + ('COMPLETE (applicable checks passed)' if accepted
+                                    else 'NOT ACCEPTED (see technical results below)'))
+    closeout = result.get('closeout', {}).get('status', 'NOT_DEMONSTRATED')
+    print('Session closeout: ' + closeout)
+    if closeout == 'RESIDUAL_SESSION_TERMINATED':
+        print('Owned residual processes were terminated; this is not a normal CLEAN closeout.')
+    elif closeout == 'CLOSEOUT_UNVERIFIED':
+        print('Session closeout could not be verified. Preserve evidence; do not retry automatically.')
+    print('Native evidence closure: ' + ('VERIFIED' if result.get('native_evidence_closed') is True else 'NOT VERIFIED'))
+    resources = result.get('resources')
+    if not isinstance(resources, dict):
+        print('Resource sampling: NOT AVAILABLE')
+    else:
+        status = resources.get('status', 'NOT_DEMONSTRATED')
+        print('Resource sampling: ' + str(status))
+        elapsed = resources.get('elapsed_s')
+        if type(elapsed) in (int, float):
+            print(f'  Sampling elapsed: {elapsed:.3f} s; private native window: {scope["native_s"]} s.')
+        if resources.get('duration_limit_reached') is True:
+            print('  Sampling duration limit reached: resource measurements do not cover the full experiment.')
+        complete = resources.get('complete_process_cpu_intervals')
+        valid = resources.get('group_cpu_valid_intervals')
+        if type(complete) is int and type(valid) is int and complete < valid:
+            print(f'  Complete process CPU coverage: {complete}/{valid} valid group CPU intervals.')
+        if resources.get('samples_with_warnings') or resources.get('sampler_errors'):
+            print('  Sampler warnings or errors are recorded; consult resource_summary.json.')
+        if status == 'DEGRADED':
+            print('  DEGRADED means limited diagnostic resource coverage or quality, not an experiment verdict.')
+        print('  Resource measurements are diagnostic, not real-time qualification.')
+    print('Real-time qualification: NO; official ACTIVE pass: NO.')
+    print('=== ORIGINAL TECHNICAL RESULTS ===')
+
+
 def _run(root, work, api, original, derived, evidence, plan, catalog, scope, env, display_mode):
     """Generalized orchestration of the existing original EXTREME controller.
 
@@ -575,6 +640,7 @@ def _run(root, work, api, original, derived, evidence, plan, catalog, scope, env
             for path in files:
                 original.physical(path)
                 f.write(original.sha(path)+'  '+path.relative_to(work).as_posix()+'\n')
+        _print_student_summary(result, plan, scope)
         print('GENERAL_RESULT='+result['status'])
         validation=result.get('scientific_validation',{})
         print('FUNCTIONAL_BINARY_STATUS='+str(validation.get('FUNCTIONAL_BINARY_STATUS','NOT_DEMONSTRATED')))

@@ -1,6 +1,6 @@
-# Benchmark+ — Student quick start (current DEV candidate)
+# Benchmark+ — Student quick start (R4 Licensed, consolidated technical revision)
 
-**This build is for owner-approved local evaluation, not general student release.**
+**Start with the [complete student guide](BENCHMARK_PLUS_COMPLETE_USER_GUIDE.md)** for downloads, exact command explanations, and every scenario. This supplementary quick start describes authorized local academic use, not formal release or RT qualification.
 It targets Ubuntu 22.04.5 LTS x86-64/amd64. Read `R4_REQUIREMENTS.md` for the
 full host prerequisites. The archive includes MARTe2 and Statistics, but
 **NumPy/Matplotlib and the optional PDF viewer are supplied by the PC**, not
@@ -16,7 +16,7 @@ by the installer.
 3. Run `bash ./install.sh` from that same folder. You may also select a fresh
    prefix with `--prefix "ABSOLUTE_PATH"`. By default the installer uses
    `~/Benchmark Suite` and `~/Benchmark Results`. The installer authenticates its source,
-   proposes a user-owned results directory, prints all destinations, then requires
+   proposes a user-owned results directory; explicitly enter a distinct new empty results path for this installation, review all destinations, then provide
    the exact word `yes`. **It never overwrites an existing populated prefix.**
 4. The installer automatically checks reference OS/architecture, required tools,
    installed NumPy/Matplotlib, bundled ELF library lookup, and optional PDF
@@ -26,14 +26,13 @@ by the installer.
    leave the installation complete and start it later using the exact path
    printed for `run-benchmark.sh`. Opening the menu never starts MARTe2 itself.
 
-For example, when a custom prefix is wanted, from the extracted distribution:
+For example, from the authenticated extracted source, `bash` runs the installer and `--prefix` sets a fresh user-owned destination. This writes an installation only after consent; never use an existing populated prefix. The complete guide explains how to prepare separate empty results and enter the actual absolute path at the prompt:
 
 ```bash
 bash ./install.sh --prefix "$HOME/Benchmark Suite Student"
 ```
 
-After installation, the following commands work from any directory. Replace the
-prefix if you selected another installation destination:
+After installation, from any directory, the first quoted launcher with `--verify-only` checks suite integrity without MARTe2; the second with `--check-host` checks prerequisites without installing software or starting MARTe2; the third opens the main menu, not a simulation. Replace the prefix with the actual installed destination. Stop on integrity or relevant feature-check failure before the next command. Simulations later need their own confirmation:
 
 ```bash
 "$HOME/Benchmark Suite Student/run-benchmark.sh" --verify-only
@@ -74,18 +73,17 @@ work around this limit. See `R4_REQUIREMENTS.md`.
 | 17 | Change registered results directory |
 | 0 | Exit |
 
-A simulation does not begin until its independent confirmation. S04 purposes:
+A simulation does not begin until its independent confirmation. S04 Core and IDLE purposes:
 DEVELOPMENT (3 runs, 8 seconds), ACCEPTANCE (10 runs, 8 seconds) and AD_HOC_TEST
 (explicit positive run count and duration). The word **ACCEPTANCE** is only a
-menu preset, not an independent scientific or release authorization. H4 supports
-MINIMAL/TEST/DIAGNOSTIC profiles and its defined limits; use `0` to exit.
+menu preset, not an independent scientific or release authorization. Core and IDLE support MINIMAL/TEST/DIAGNOSTIC; H4 ACTIVE uses MINIMAL/TEST with a separately selected duration and different purpose numbering in option 9. See the complete guide. Use `0` to exit the main menu.
 
 ## Choose the right feature — short student guide
 
 - **S01–S03 (1–3):** Learn the basic timing, file recording and signal checks.
 - **S03-H3 and S03-H4 (4–6):** Explore execution profiles and Debug IDLE/ACTIVE.
   S03-H4 ACTIVE reuses the S04 R4.2-B controller in a mandatory unprivileged
-  network namespace. Its new route still needs supervised native qualification;
+  network namespace. One integrated session passed locally on 7 December;
   do not mistake a VALUE-only PASS for FORCE validation.
 - **S04 Core / Debug IDLE / Debug ACTIVE (7–9):** Run a batch of the same
   benchmark, using either Core, passive Debug or isolated interactive Debug.
@@ -147,11 +145,11 @@ installation is intact but one or more required OS capabilities are missing.
 The optional PDF viewer is not guaranteed to keep the menu waiting until its
 window closes; PDF creation and viewer behavior are separate checks.
 
-## Use S06 Core (option 13; development candidate)
+## Use S06 Core (option 13)
 
 Option **13** opens the autonomous S06 menu with **1) Create scenario**, **2) Run simulation**, **3) Help**, and **4) Exit**. Select an archived S05 scenario, verify its parameters, then choose **DEVELOPMENT (3 serial runs)**, **ACCEPTANCE (10)** or **AD_HOC_TEST (positive custom run count)**, followed by one of MINIMAL/TEST/DIAGNOSTIC. Each run uses the same unchanged scenario and profile; confirm explicitly before any execution. Enter **4** to exit the S06 submenu; the general Benchmark+ menu uses **0** for exit.
 
-S06 reuses the version-pinned S04 orchestrator and analyzer together with S05's scientific runner and validator. Campaign results are recorded under the student's locally registered results root; shutdown anomalies are retained separately from scientific outcomes. The source DEV candidate (not this newly merged package) has local Ubuntu evidence for 16 S06 runs but no clean second-machine qualification or real-time measurement approval. Read `scenarios/S06_core/README.md` for the dedicated S06 student guide which is included in this locally merged package. This candidate refreshes the authenticated installer allowlist and hashes; it does not alter an existing installed suite.
+S06 reuses the version-pinned S04 orchestrator and analyzer together with S05's scientific runner and validator. Campaign results are recorded under the student's locally registered results root; shutdown anomalies are retained separately from scientific outcomes. The historical DEV candidate had local evidence for 16 S06 runs. The 7 December R4 Licensed DEVELOPMENT/MINIMAL campaign recorded 3/3 scientific PASS with three known shutdown anomalies, repeatability and integrity PASS, RT not qualified. Read the included S06 guide and the complete guide for parameters and precise markers.
 
 ## Use S06 MARTe Debug IDLE (option 14)
 
@@ -222,14 +220,13 @@ or modify old runs. Do not edit the registration file manually.
 Known MARTe2 `pthread_mutex_destroy`/EventSem/RealTimeApplication shutdown
 warnings remain open. A successful functional analysis does **not** certify
 real-time performance. No REAL/CODAC/Golden target is involved or authorized.
-The candidate remains **not approved for student/public redistribution**;
-licensing and clean-machine qualification are still open.
+GitHub access was observed on 7 December; Gitea access and formal redistribution/licensing clearance are separate. Clean-machine and real-time qualification remain open.
 
 ## S05 Core student-readable scenario names (local integration)
 
 New S05 scenarios are saved as `S05_CORE_N3_M2_P2_SEED222_C1000_F333_D2_211120261345` (DDMMYYYYHHMM local creation time). The seven actual inputs are always shown. If created again in the same minute, a suffix such as `_01` prevents overwrites. Historical `S05_` hash-named archives remain accessible and are not renamed; the original internal digest continues to identify reproducible scientific parameters. S06 uses the same verified S05 archives.
 
-## Use S05 MARTe Debug IDLE (option 11 — offline integrated candidate)
+## Use S05 MARTe Debug IDLE (option 11)
 
 Choose **11** from the main Benchmark+ menu. The authenticated standalone S05
 menu offers **1) Create S05 scenario**, **2) Run S05 scenario**,
@@ -244,14 +241,17 @@ S05 R1.2.1 uses a private bundled runtime and writes to its own external `S05_DE
 first use. Use the original menu for help and inspect
 `docs/S05_DEBUG_IDLE_R121_INTEGRATION.md` for host restrictions and evidence
 limits. R1.2.1 DIAGNOSTIC has a previous standalone Ubuntu scientific PASS,
-with a known shutdown anomaly. MINIMAL, TEST and this integrated menu's
-native performance are NOT DEMONSTRATED. Real-time performance is NOT QUALIFIED.
+with a known shutdown anomaly. The 7 December integrated DIAGNOSTIC run also passed data verification with a known shutdown anomaly after an existing results namespace collision was resolved with a fresh root. MINIMAL/TEST are not demonstrated by this new observation. Real-time performance is NOT QUALIFIED.
 
 For option **16 → 3**, the three original modes (one run/whole campaign JSON
 plus charts, or whole campaign JSON plus PDF), native R4.2-B authentication,
 RAW BIN/CSV checks and desktop viewer limits are documented in
-`docs/STATISTICS_IN_MENU.md`. This is DEV only, not a student release.
+`STATISTICS_IN_MENU.md`. Later local integrated tests exercised all six sources and both comparative formats; the 7 December logs alone did not establish those tests. No measurement eligibility or RT qualification.
 
 ## S06 MARTe Debug ACTIVE (15)
 
-Private DEV only, original four-option console. Results are external under `S06_DEBUG_ACTIVE`. See `S06_DEBUG_ACTIVE_R113_INTEGRATION.md`; no native campaign is authorized by this guide.
+Exploratory SEMANTIC route, original four-option console. Results are external under `S06_DEBUG_ACTIVE`. See the [complete guide](BENCHMARK_PLUS_COMPLETE_USER_GUIDE.md) and `S06_DEBUG_ACTIVE_R13_INTEGRATION.md`. The later local S06 ACTIVE campaign accepted three of three exploratory runs with zero official S05 passes and three known shutdown anomalies; see the exact example in the complete guide. CycleTime MONITOR remains a known debugger limitation: choose TRACE + VALUE on CycleTime in that exercised plan. The targeted owned-zombie closeout correction does not waive ownership or evidence checks. S06 retains `Start benchmark? [y/N]:`.
+
+## Current ordinary S05 Debug ACTIVE (option 12)
+
+After the plan review select `1` for technical checks, `p` to prepare offline or `0` to cancel. Only explicit `y` at `Start simulation? [y/N]:` after checks authorizes one local run. Historical restricted routes retain separate confirmations. Read the complete guide for the CycleTime limitation, applicable FORCE-aware validation, `NOT REQUESTED` versus `INCOMPLETE`, resource coverage and STOP/closeout rules. Do not retry automatically.
