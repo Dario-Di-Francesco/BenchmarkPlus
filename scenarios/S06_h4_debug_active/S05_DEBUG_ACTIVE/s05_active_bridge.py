@@ -41,7 +41,7 @@ def revalidate_plan(s05, plan):
     return catalog
 
 
-def _safe_same_memory_alias(item, canonical, other):
+def _safe_same_memory_alias(item, canonical, other, profile=None):
     """Allow known S05 broker aliases for ONE runtime memory-ID only.
 
     MARTe Debug's RegisterSignal() assigns one ID per memory address and adds
@@ -57,6 +57,21 @@ def _safe_same_memory_alias(item, canonical, other):
         return False
     prefix = alias[:-(len(item['signal']) + 1)]
     point = item['source']
+    # TEST adds GAMDisplay's read broker at the original DataSource, and
+    # its distinct output broker at Display. Admit only the exact observed
+    # scalar alias shape, never a different signal, source or FORCE target.
+    if (profile == 'TEST' and item['elements'] == 1 and
+            type(other.get('dimensions')) is int and other['dimensions'] == 0):
+        name, dtype = item['signal'], item['type']
+        scientific = dtype == 'float64' and re.fullmatch(r'[RS]_[1-9][0-9]*', name, re.ASCII)
+        timer = dtype == 'uint32' and name in ('Counter', 'Time')
+        cycle = dtype == 'uint32' and name == 'State1.Thread1_CycleTime'
+        if prefix == 'HelloWorldApp.Functions.GAMDisplay.In':
+            return bool((scientific and re.fullmatch(r'DDB_[0-9]+', point, re.ASCII)) or
+                        (timer and point == 'DDB_0') or (cycle and point == 'Timings'))
+        if prefix == 'HelloWorldApp.Functions.GAMDisplay.Out':
+            return bool(point == 'Display' and (scientific or timer or
+                        (dtype == 'uint32' and name == 'State1_Thread1_CycleTime')))
     if point.startswith('DDB_'):
         if prefix == 'HelloWorldApp.Functions.IOGAM_Writer.In':
             return True
@@ -79,7 +94,7 @@ def _safe_same_memory_alias(item, canonical, other):
         return prefix == 'HelloWorldApp.Functions.IOGAM_Writer.Out'
     if point == 'Timings':
         return prefix == 'HelloWorldApp.Functions.IOGAM_Writer.In'
-    # Display and other points must first be characterized in a native proof.
+    # All other aliases remain unsupported.
     return False
 
 
@@ -133,7 +148,9 @@ def resolve_discovery(chunks, plan):
             if (str(other.get('type', '')).lower() != expected_type or
                     type(other.get('elements')) is not int or
                     other['elements'] != expected_elements or
-                    not _safe_same_memory_alias(item, expected, other)):
+                    (other['name'].startswith('HelloWorldApp.Functions.GAMDisplay.') and
+                     (type(row.get('dimensions')) is not int or row['dimensions'] != 0)) or
+                    not _safe_same_memory_alias(item, expected, other, plan.get('profile'))):
                 raise ActiveError('DISCOVER incompatible/ambiguous shared ID: ' + expected)
         pair = (item['source'], item['signal'])
         if pair in selected:

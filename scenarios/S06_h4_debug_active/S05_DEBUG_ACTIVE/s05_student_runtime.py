@@ -14,7 +14,7 @@ import sys
 
 ROOT = Path(__file__).absolute().parent
 RUNTIME_MANIFEST = 'STUDENT_RUNTIME_SHA256SUMS.txt'
-RUNTIME_MANIFEST_SHA = 'c2c2736f4a339b91f754a9891f65372e5b4e9566e0e501456d6d06f4c5ea1e9e'
+RUNTIME_MANIFEST_SHA = 'ad03d725168d075379a72d7c961d2cf698b728fe653c8d0d1ba271d414cfc0a2'
 RUNTIME_COUNT = 59
 EXECUTABLES = ('suite/common/environment.sh', 'suite/common/marte_runner.sh', 'suite/common/paths.sh', 'suite/launcher/h4_marte_app_wrapper.sh', 'suite/launcher/s05_h4_debug_active_entry.sh', 'suite/launcher/s05_h4_experimental_d30p100_entry.sh', 'suite/launcher/s05_h4_experimental_exact33_entry.sh', 'suite/runtime/MARTe2/Build/x86-linux/App/MARTeApp.ex')
 DIAGNOSTIC_PINS = {'s05_diag65_discovery.py': 'ddcbf9e3db6f1729598b76cd4b78546a0ae216fdb5a70dafe07370df43806802', 's05_diag65_metrics.py': '6713bb7ddec17ae50c136269d1e74f9748e3a6f65f2fa8dd63f97d7f9b810412', 's05_extreme.py': '0159fa8f81b978c7e272b4cbbd258284754a2f3c6e4d166786d547b9a811c797'}

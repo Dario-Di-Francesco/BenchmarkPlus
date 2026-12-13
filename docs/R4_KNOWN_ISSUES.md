@@ -71,3 +71,9 @@ missing NumPy/Matplotlib, system libraries or GUI tools, and it does not relax
 the inherited F02 ASCII-only physical-path restrictions. Ubuntu 22.04 amd64
 remains the reference platform. Fresh second-machine and real-time qualification
 remain open, as do redistribution license/source obligations.
+
+## R4 follow-up correction candidate (13 December 2026)
+
+- S05/S06 ACTIVE TEST: admit the exact observed scalar GAMDisplay broker aliases for the authenticated source and TEST profile, retaining canonical-name, shared-ID, type, element-count and ownership checks. The external CycleTime MONITOR limitation is unchanged.
+- S06 ACTIVE: compare every scientific generator metadata field and configuration hash, allowing only the recorded Python interpreter version to differ. Both original metadata records remain unchanged; the campaign prints the two versions when different. Previously aborted campaigns remain aborted.
+- Offline replay and regression checks do not constitute a native TEST-profile qualification, RT qualification, or publication approval.

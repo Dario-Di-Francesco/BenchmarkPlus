@@ -1,6 +1,67 @@
 # Benchmark+ — Academic framework for MARTe2
 
-**Start here: [Complete student user guide](docs/BENCHMARK_PLUS_COMPLETE_USER_GUIDE.md).** Follow one English guide from the release download and integrity checks through installation, all scenario menus, Statistics and interpretation of results. Choose a distinct empty results directory for each installation. The guide distinguishes demonstrated local behavior from exploratory plans and known limitations.
+> **Documentation update — 13 December 2026 (R4.1).** The targeted DISCOVER and cross-Python scientific metadata compatibility corrections were validated in the eight native follow-up runs described in the operating-domain section. This evidence is limited to the exercised configurations. Other procedural walkthroughs retain the 12 December technical reference unless stated otherwise. Use the guide matching your installed version. No official ACTIVE PASS or real-time qualification is implied.
+
+Benchmark+ helps students generate, execute and analyse reproducible MARTe2 workloads on an authorized local Ubuntu workstation. It bundles the runtime and validators, so you can learn the benchmark without compiling or separately installing MARTe2. Functional and semantic results, Debug observations and descriptive statistics are distinct from real-time qualification.
+
+## Start here
+
+| If you want to… | Read |
+| --- | --- |
+| Download, install and run your first scenario | **[Student Quick Start](docs/R4_STUDENT_QUICKSTART.md)** |
+| Learn every menu, configure a workload and use Debug or Statistics | **[Complete Student User Guide](docs/BENCHMARK_PLUS_COMPLETE_USER_GUIDE.md)** |
+| Check the computer and installation prerequisites | [Host requirements](docs/R4_REQUIREMENTS.md) and [installer manual](docs/R4_INSTALLER_MANUAL.md) |
+| Analyse saved campaigns and understand the comparison reports | [Statistics in the menu](docs/STATISTICS_IN_MENU.md) and [Comparative Statistics](docs/COMPARATIVE_STATISTICS_EN.md) |
+| Understand limitations or investigate a refused run | [Known issues](docs/R4_KNOWN_ISSUES.md) |
+| Check authorship, licences and third-party material | [Licence](LICENSE) and [notices](docs/R4_NOTICES.md) |
+
+## What you can do
+
+| Learning goal | Benchmark+ feature |
+| --- | --- |
+| Observe the basic application and verify recorded signals | S01–S03 |
+| Explore execution profiles and the presence or use of MARTe Debug | S03-H3 / S03-H4 |
+| Repeat fixed workloads under Core, Debug IDLE or Debug ACTIVE | S04 |
+| Generate a configurable workload, then run one scenario | S05 |
+| Repeat a configurable workload in a serial campaign | S06 |
+| Analyse eligible saved campaigns, or compare the three modes of one family | Statistics and Comparative Statistics |
+
+**Suggested learning order:** Quick Start → S01 → S02/S03 → profiles → S05 Core → S04/S06 Core campaigns → individual Statistics → Debug IDLE/ACTIVE → Comparative Statistics. Read the relevant complete-guide section before changing profiles or requesting Debug operations. ACTIVE is not a default beginner task.
+
+## Download and first use
+
+Use the maintainer-approved executable ZIP and its matching SHA-256 receipt, not the automatically generated repository source archive. The optional source companions are for source/provenance inspection, not additional installations. The Quick Start gives a complete, quoted-terminal workflow, including the host prerequisites and a fresh, separate results directory. A shell variable called RESULTS does not by itself register a directory: enter the actual new path at the installer prompt.
+
+The declared reference is Ubuntu 22.04.5 LTS, x86-64/amd64, with Bash 5 and Python 3.10+. Use a normal user account and ASCII-safe physical paths. The installer does not install system dependencies or execute MARTe2. Confirm simulations separately; never bypass a refused integrity, ownership, isolation or closeout gate.
+
+
+## Nominal Operating Domain and Experimental Evidence
+
+![Benchmark+ nominal operating domain](docs/images/BENCHMARK_PLUS_NOMINAL_OPERATING_DOMAIN.png)
+
+For S05 and S06, the total number of recorded signals is:
+
+`S = (M + 1) × P + 3`
+
+The extra three signals are **Counter**, **Time** and **CycleTime**. The unchanged prudential boundary used by Benchmark+ documentation is:
+
+`f_max = 189.95 − (199/378) × S`
+
+The exact implemented inside-region condition is:
+
+`3780 × FREQ + 1990 × S ≤ 718011`
+
+- **Green — Prudential operating region:** the configuration is inside the documentary prudential boundary.
+- **Yellow — Prudential margin:** the configuration lies between the prudential boundary and the original experimental reference line through historical cases 69 and 77.
+- **Grey — Outside the prudential region:** beyond the experimental reference line (the yellow margin is also outside the green region).
+
+This figure combines the authenticated historical S05 exploratory catalog (25 observations: 13 exploratory functional PASS, 7 functional FAIL and 5 STOP/partial; cases 56–79, including both attempts of case 68) with R4 follow-up observations and the separate R4.1 native validation series through **13 December 2026**. Overlapping symbols denote different observations at the same or nearby coordinates, not a change to an earlier verdict. The **S05 CORE PASS** at **423 recorded signals / 222 Hz** is not evidence for ACTIVE operation at the same coordinates.
+
+**R4.1 targeted native validation — 33 recorded and selected signals, 22 Hz.** The common workload used N=M=P=5, SEED=222, CONST_VALUE=222 and DURATION=20 s. The reported results are S05 ACTIVE MINIMAL 1/1, S05 ACTIVE TEST 1/1, S06 ACTIVE MINIMAL 3/3 and S06 ACTIVE TEST 3/3: **8/8 exploratory completions**, each with `EXPLORATORY_COMPLETE`, `CLEAN` closeout and `PASS_BOUNDED_TRANSITIONS`. In total, 18,322 samples were recorded, 549,660 values checked by the dynamic validator, zero incompatible values reported and 230/230 FORCE/restoration operations verified. Both targeted corrections succeeded in these configurations; all 45 original runtime ELF identities remained unchanged. Earlier R4 DISCOVER stops and campaign metadata refusal remain part of the evidence. See the complete guide for the separate version-specific results and limitations.
+
+The operating-domain figure is an **advisory and documentary tool only**. It is **not** a guarantee of successful execution, scientific qualification, measurement eligibility, or real-time certification. A configuration outside the green region is not automatically impossible to run. Likewise, historical DISCOVER stops and metadata refusal, and the subsequent R4.1 corrections validated for the exercised configurations, do **not** redefine the prudential boundary.
+
+For a step-by-step student explanation of how to choose `N`, `M`, `P` and `FREQ`, read the **[Student Quick Start](docs/R4_STUDENT_QUICKSTART.md)**. For the full mathematical explanation, the experimental methodology, and the interpretation of S05/S06 evidence, read the **[Complete Student User Guide](docs/BENCHMARK_PLUS_COMPLETE_USER_GUIDE.md)**.
 
 ## Author
 
@@ -24,9 +85,9 @@ authorship or ownership is attributed to the Benchmark+ author. See
 [Third-party notices](docs/R4_NOTICES.md) and the [original EUPL 1.1 text](licenses/EUPL-1.1-EN.pdf).
 
 The repositories are [Gitea](https://git.ferrarinas.it/dario/BenchmarkPlus) and
-[GitHub](https://github.com/Dario-Di-Francesco/BenchmarkPlus). The original R4 Licensed executable and both source companion ZIPs with their receipts were downloaded from GitHub on 7 December 2026. This is a historical download reference; the consolidated revision has no assigned/verified public tag or asset names. Obtain the maintainer-approved executable ZIP and matching receipt; do not use automatically generated tag source archives. See the complete guide and the unchanged notices for redistribution obligations.
+[GitHub](https://github.com/Dario-Di-Francesco/BenchmarkPlus). The original R4 Licensed executable and both source companion ZIPs with their receipts were downloaded from GitHub on 7 December 2026. This is a historical download reference. The consolidated R4 predecessor was released as `r4-final` on both repositories on 12 December 2026. For R4.1, the prepared executable is `BENCHMARK_PLUS_R41_FINAL_CANDIDATE_20261213.zip` with its matching `.zip.sha256` receipt; use it only from a maintainer-approved distribution location. The R4.1 public tag and asset availability are not asserted by this document. Obtain the maintainer-approved executable ZIP and matching receipt; do not use automatically generated tag source archives. See the complete guide and the unchanged notices for redistribution obligations.
 
-## Current status
+## Status of the 12 December technical reference
 
 **R4 Licensed with consolidated Benchmark+ technical corrections.** Reference platform: Ubuntu 22.04.5 amd64. The original 7 December local installation confirmed GitHub download, integrity and Host Check, selected scenario/campaign results and the need for distinct empty results directories. Later local tests exercised S04 and S06 Core/IDLE/ACTIVE (three runs per mode), individual Statistics and both comparative formats. S06 ACTIVE admitted exploratory functional/semantic results with three known internal shutdown anomalies and zero official S05 passes. The later display-only correction was checked offline, not by another native campaign. All 45 original runtime ELF files remain unchanged.
 
@@ -34,7 +95,7 @@ For S05 ordinary general ACTIVE, choose `1` technical checks, `p` offline prepar
 
 Historical integration notes and pinned module guides below describe their original checkpoints. Use the complete guide for current menu numbering, S05/S06 consent and closeout behavior. Do not copy or migrate earlier evidence to force Statistics admission.
 
-## Current menu
+## Menu of the 12 December technical reference
 
 ```text
 1) S01                   9) S04 MARTe Debug ACTIVE
@@ -79,7 +140,7 @@ Default locations are `~/Benchmark Suite` and `~/Benchmark Results`. A new insta
 An installed `run-benchmark.sh` supports normal launch, `--verify-only` and
 `--check-host` from the same installation. No separate Statistics setup is needed.
 
-Open the **[complete student guide](docs/BENCHMARK_PLUS_COMPLETE_USER_GUIDE.md) first**. The [quick start](docs/R4_STUDENT_QUICKSTART.md), requirements, installer manual, Statistics reference, known issues, notices and S06-specific guide are supplementary references.
+For a first installation, follow the **[Quick Start](docs/R4_STUDENT_QUICKSTART.md)**. The [complete student guide](docs/BENCHMARK_PLUS_COMPLETE_USER_GUIDE.md) is the authoritative detailed workflow for the corresponding technical reference. Requirements, installer manual, Statistics reference, known issues, notices and S06-specific guide provide additional detail.
 
 ## Integrity, installer and paths
 
@@ -118,6 +179,10 @@ qualified. The menu word ACCEPTANCE is a preset, not release approval.
 
 All 45 bundled ELF files have documented source/artifact traceability, but
 historical builds were not independently reproduced. GitHub source companion access was observed on 7 December; public availability does not establish comprehensive licence or formal redistribution clearance. See `docs/R4_NOTICES.md`. No new publication or release update is implied by this documentation revision.
+
+
+<details>
+<summary>Technical history and original integration checkpoints (reference only)</summary>
 
 ## Campaign names and H4 Statistics (local direct-read candidate)
 
@@ -249,3 +314,5 @@ R15 integrates the authorized R2.5.1 Comparative Statistics consumer. Both
 three-way routes use the authenticated shared Statistics adapters; S06 SEMANTIC
 reports distinguish configured duration, planned windows and recorded samples.
 Later S06 ACTIVE local evidence was admitted under the corresponding authenticated producer lineage; the final display-only correction preserves the historical pins. Do not repin, migrate or rename historical evidence to obtain admission.
+
+</details>

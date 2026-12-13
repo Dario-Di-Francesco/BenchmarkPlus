@@ -213,3 +213,35 @@ class BinaryDagTests(unittest.TestCase):
             self.assertEqual(resolver.call_args.args[1]['selected'][0]['type'],'uint32')
             with self.assertRaises(ActiveError):bd.counter_binding(['fixture'],{('DDB_2','S_27'):('fixture',6)})
         with self.assertRaises(ActiveError):bd.counter_binding([],{bd.COUNTER_KEY:('wrong',6)})
+
+    def test_test_profile_display_alias_and_auxiliary_counter(self):
+        import json
+        from s05_active_bridge import resolve_discovery
+        from s05_exact33_native import map_exact_forcing_and_passive
+        item = dict(signal='R_1', source='DDB_0', type='float64', elements=1,
+                    canonical_candidate='HelloWorldApp.Data.DDB_0.R_1')
+        def row(name, id, dtype='float64'):
+            return dict(name=name, id=id, type=dtype, elements=1, dimensions=0)
+        rows = [row(item['canonical_candidate'], 1),
+                row('HelloWorldApp.Functions.GAMDisplay.In.R_1', 1),
+                row('HelloWorldApp.Data.Display.R_1', 2),
+                row('HelloWorldApp.Functions.GAMDisplay.Out.R_1', 2),
+                row(bd.COUNTER_NAME, 3, 'uint32'),
+                row('HelloWorldApp.Functions.GAMDisplay.In.Counter', 3, 'uint32')]
+        chunks = [json.dumps({'Signals': rows})]
+        plan = dict(profile='TEST', selected=[item], force_values={'R_1':'2'})
+        ids, missing = map_exact_forcing_and_passive(chunks, plan, matrix_mode=True)
+        self.assertEqual(ids, {('DDB_0','R_1'):(item['canonical_candidate'],1)})
+        self.assertEqual(missing, [])
+        self.assertEqual(bd.counter_binding(chunks, ids, 'TEST'), (bd.COUNTER_NAME,3))
+        with self.assertRaises(ActiveError): resolve_discovery(chunks, dict(plan, profile='MINIMAL'))
+        with self.assertRaises(ActiveError): bd.counter_binding(chunks, ids, 'MINIMAL')
+        for change in (dict(name='HelloWorldApp.Functions.GAMDisplay.Out.R_1'),
+                       dict(name='HelloWorldApp.Functions.GAMDisplay.In.R_2'),
+                       dict(type='uint32'), dict(elements=2), dict(dimensions=1)):
+            bad = [dict(r) for r in rows]; bad[1].update(change)
+            with self.assertRaises(ActiveError):
+                resolve_discovery([json.dumps({'Signals':bad})], plan)
+        display = dict(item,source='Display',canonical_candidate='HelloWorldApp.Data.Display.R_1')
+        self.assertEqual(resolve_discovery(chunks,dict(plan,selected=[display])),
+                         {('Display','R_1'):(display['canonical_candidate'],2)})

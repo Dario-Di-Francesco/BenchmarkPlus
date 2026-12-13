@@ -24,7 +24,7 @@ FAMILIES = {'S04': ('S04 Core', 'S04 Debug Idle', 'S04 Debug ACTIVE'),
 S06_ACTIVE_LABEL = 'S06 Debug ACTIVE'
 S06_ACTIVE_FAMILY = (*FAMILIES['S06'], S06_ACTIVE_LABEL)
 ACTIVE_REUSE = Path(__file__).resolve().parents[2] / 'statistics/statistics_academic'
-ACTIVE_REUSE_PINS = {'s06_active_adapter.py': '843a3ebab9da4f37f018e89e3ac5c1687e3a496b42956e73dc901230e49d4f46', 's06_active_pins.json': '8dd2e5051445b79b6e4cf5497081d16a64ffacceecd1ea7e6a5e3413d82d3f8f', 's06_active_semantic.py': '42f1649bb20c0519b5f32a8c60d764ab22ecc28d6284ed3b1301ced14acd55bf'}
+ACTIVE_REUSE_PINS = {'s06_active_adapter.py': 'f25293ff5fc3d467c984bf7c42ea9c69e9d34b60e90cb5e2a2b53f23b6f6d79e', 's06_active_pins.json': '2ef7df53620193a0fffe98e781f0b7bf3c3fa50ef61b14d7a3028d73fa36fe9a', 's06_active_semantic.py': '42f1649bb20c0519b5f32a8c60d764ab22ecc28d6284ed3b1301ced14acd55bf'}
 _ACTIVE_ADAPTER = None
 _ACTIVE_SEMANTIC = None
 

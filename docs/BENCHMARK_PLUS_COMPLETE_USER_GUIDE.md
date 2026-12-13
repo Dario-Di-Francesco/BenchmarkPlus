@@ -1,8 +1,26 @@
-# Benchmark+ R4 — Complete student user guide
+# Benchmark+ R4.1 — Complete student user guide
 
-**Documentation revision:** 12 December 2026 · **Reference:** R4 Licensed with consolidated Benchmark+ technical corrections · **Platform:** Ubuntu 22.04.5 LTS, amd64
+**Documentation revision:** 13 December 2026 (R4.1 native validation update) · **Operational walkthrough reference:** 12 December documentary delta, R4 Licensed with consolidated Benchmark+ technical corrections · **Platform:** Ubuntu 22.04.5 LTS, amd64
+
+> **Documentation update — 13 December 2026 (R4.1).** The targeted DISCOVER and cross-Python scientific metadata compatibility corrections were validated in the eight native follow-up runs described in the operating-domain section. This evidence is limited to the exercised configurations. Other procedural walkthroughs retain the 12 December technical reference unless stated otherwise. Use the guide matching your installed version. No official ACTIVE PASS or real-time qualification is implied.
 
 Benchmark+ is an academic framework for generating, executing and analysing MARTe2 workloads. It includes a prebuilt runtime, benchmark scenarios, original validators and Statistics tools. You do not need to compile or separately install MARTe2. The practical route is download → verify → prepare host → install → run selected scenarios → analyse admitted evidence. This guide describes the existing program; it does not extend its functionality or qualify real-time performance.
+
+### How to use this guide
+
+If this is your first installation, complete the [Student Quick Start](R4_STUDENT_QUICKSTART.md) first. It includes a complete download-to-S01 path. You can then use this manual as a reference instead of reading all thirteen sections in order.
+
+| Stage | What to learn | Where to read |
+| --- | --- | --- |
+| First session | Obtain, verify, install and open the program | Sections 1–3; Quick Start |
+| Basic experiments | Read the main menu, run S01–S03 and understand original results | Sections 4–5 |
+| Design a workload | Choose S05 parameters and distinguish scenario generation from execution | Section 7 |
+| Repeat an experiment | Create fixed S04 or configurable S06 serial campaigns | Sections 6 and 8 |
+| Observe or intervene | Understand Debug IDLE, TRACE, VALUE, MONITOR and eligible FORCE | Sections 5–8, including all launch gates |
+| Analyse | Select admitted campaigns and read the numerical reports | Sections 9–10 |
+| Repeat safely | Keep your directories and evidence intact; interpret status markers | Sections 11–12 |
+
+A **scenario** defines what may be executed. A **run** is one actual execution and its evidence. A **campaign** is a specified group of serial runs. A **report** is offline analysis of admitted evidence. These objects are not interchangeable. In particular, creating a scenario or displaying a report does not mean a simulation was executed successfully.
 
 ## Contents
 
@@ -26,7 +44,7 @@ Benchmark+ is an academic framework for generating, executing and analysing MART
 
 ### Which file?
 
-Obtain the **complete executable distribution ZIP and its matching SHA-256 receipt** from the release or distribution location explicitly approved by the maintainer. The final public tag, asset filenames and download URLs for the consolidated revision have not yet been assigned/verified. Do not assume it has replaced a published archive. If you have not received an approved matching pair, stop at this step.
+Obtain the **complete executable distribution ZIP and its matching SHA-256 receipt** from the release or distribution location explicitly approved by the maintainer. The R4.1 executable prepared for this guide is `BENCHMARK_PLUS_R41_FINAL_CANDIDATE_20261213.zip` with its matching `.zip.sha256` receipt. Its public tag and download availability are not asserted here. The earlier `r4-final` release was published on 12 December 2026; it is a separate revision. If you have not received an approved matching pair, stop at this step.
 
 | Asset | Purpose |
 | --- | --- |
@@ -192,6 +210,41 @@ MINIMAL reduces ordinary observability/output; TEST provides additional testing 
 
 A successful workflow/exit code, successful evidence integrity, functional/semantic validation and timing qualification are different results. Always read the original launcher/validator/controller summary. Some submenus return zero when the student exits without any successful run; known shutdown anomalies can coexist with data PASS. A run may have correct data and ineligible timing, or partial Debug evidence and no admitted scientific result. Never classify solely from console previews.
 
+### Understand the experiment before choosing a mode
+
+The following is a teaching diagram of the ordinary workflow, not a screenshot or a new runtime architecture:
+
+```text
+Configuration / archived scenario
+              |
+              v
+      Review and confirmation
+              |
+              v
+       One local native run
+              |
+              v
+    Original evidence + validation
+              |
+      (repeat for campaigns)
+              |
+              v
+     Admission to Statistics
+              |
+              v
+    Descriptive tables / reports
+```
+
+Think of the application as a repeated data-copy workload. Data sources hold values; the IOGAMs copy signals between the configured source and destination locations. The timer drives the application cycles, and the recording and validation paths supply evidence. Debug choices change the conditions being observed, not the distinction between an execution and its validation.
+
+| Mode | Student-friendly meaning | Question to investigate |
+| --- | --- | --- |
+| Core | Run the workload without the Debug operations of the corresponding active experiment | Did the workload produce the expected data? |
+| Debug IDLE | The debug capability is present, but no ACTIVE observation/forcing commands are requested | Did the passive-debug workload meet its own contract? |
+| Debug ACTIVE | Selected observations or interventions occur under a reviewed, private operation plan | Were the requested operations and restoration verified, and was the session closed? |
+
+Do not assume these modes automatically share identical capture windows, runtime context or scientific units. ACTIVE can request FORCE on eligible signals; that is an intentional intervention, not an ordinary timing measurement. Begin with the nonintrusive routes and read the exact scenario-specific instructions before proceeding. No demonstration substitutes for the native checks.
+
 ## 5. S01 to S03-H4
 
 ### Options 1–5: introductory native runs
@@ -240,6 +293,24 @@ The 7 December S04 ACTIVE log records a DEVELOPMENT campaign of 3 sessions, all 
 
 S05 generates an immutable scenario before any native execution. N is the number of DDB pools; M is the number of copy IOGAMs; P is the number of input/output signal pairs per IOGAM; SEED controls reproducible wiring; FREQ is requested frequency in Hz; DURATION is requested seconds; CONST_VALUE is the known constant for correctness checks. Profiles and metadata are generated and validated together. The requested duration is stored in the scenario, not chosen again at Run. Do not edit archived configurations or their hashes. A new selection produces a new scenario; a timestamped readable name or a legacy hash name identifies it. Do not confuse the name with a successful execution.
 
+### Learn the seven parameters
+
+Use the prompt order in the existing menu, rather than assuming the order of the words in a scenario filename. All seven settings identify the generated experiment. Changing a parameter creates a different workload definition; select the correct archived scenario instead of editing an old one.
+
+| Parameter | Meaning | What changing it changes |
+| --- | --- | --- |
+| N | Number of DDB pools (data sources) | The available pools and wiring topology; it is not the number of IOGAMs |
+| M | Number of copy IOGAMs | The number of copy functions in the workload |
+| P | Input/output signal pairs per IOGAM | The amount of nominal copy work per function and the generated signal geometry |
+| SEED | Reproducible wiring seed | The generated connections; keep it fixed when reproducing a workload |
+| FREQ | Requested cycles per second, in Hz | The nominal period; higher requested frequency means a shorter nominal period, not proof it is achieved |
+| DURATION | Requested duration in seconds | The nominal experiment length; an ACTIVE protocol may have a different native window |
+| CONST_VALUE | Known constant used for value checks | The expected unforced value of relevant recorded signals |
+
+For example, the workload B below uses N=M=P=5. The advisory geometry is `S=(M+1)*P+3`, giving `S=33`. The original guide identifies 30 scientific R/S signals plus Counter, Time and CycleTime for this geometry. N is the number of pools, not the count of recorded signals. The nominal copy-pair count for the configured copy IOGAMs is M times P (25 here); this is not a count of all runtime instructions or bytes copied. At 100 Hz, the requested period is 10 ms; over 20 s the nominal cycle count is 2,000. The original Core and IDLE observations for B reported 1,996 complete samples, illustrating why configured duration and frequency do not determine the observed sample count exactly. Do not turn this calculation into an expected validator threshold or a real-time guarantee.
+
+When learning, change one setting at a time and record the full tuple, profile and mode. A different seed, signal selection, operation plan or duration changes the experiment. Keep these contexts visible in any later comparison. The prudential region and protocol estimates later in this section are advisory checks, not permission to override a gate.
+
 For learning, the following parameter sets are useful. Enter values **in prompt order** (not shell commands).
 
 | Parameter | Proposed modest example A | Observed workload B, 7 December |
@@ -286,9 +357,81 @@ The general route requests the MONITOR period before FORCE values when MONITOR i
 
 Resource diagnostics are separate. The sampler has a 90-second cap, so a private native window of 105 seconds can legitimately outlast resource coverage. `Resource sampling: DEGRADED` indicates limited coverage/quality, not the experiment verdict. Inspect actual sampling elapsed time, the private native window, complete process CPU intervals and warnings in `resource_summary.json`; do not extrapolate partial coverage into full-run utilization. Resource diagnostics do not qualify real-time performance.
 
-#### Prudential region and temporal feasibility
+#### Nominal operating domain, prudential region and temporal feasibility
 
-The existing advisory geometry uses `S=(M+1)*P+3` and admits the inside-region coordinate if `3780*FREQ + 1990*S <= 718011`. At S=33, the estimated boundary is about 172.6 Hz, so both examples A and B are inside. This empirical/advisory line is not a measured safe maximum frequency, resource saturation threshold, scientific verdict, or RT guarantee. The planner separately estimates the time needed by the selected operations, command pacing, restoration and evidence window. A positive margin is only an estimate. A SEMANTIC native window may exceed nominal duration. Never override a blocked plan.
+The nominal operating-domain chart used by the public documentation is shown below.
+
+![Benchmark+ nominal operating domain](images/BENCHMARK_PLUS_NOMINAL_OPERATING_DOMAIN.png)
+
+The total number of recorded signals is:
+
+`S = (M + 1) × P + 3`
+
+The extra three signals are **Counter**, **Time** and **CycleTime**. In other words, `M` and `P` determine the chart coordinate on the x-axis, while `FREQ` gives the y-axis coordinate. `N` still changes the workload, but it does not change the value of `S` used by this prudential model.
+
+The unchanged prudential boundary is:
+
+`f_max = 189.95 − (199/378) × S`
+
+The exact implemented inside-region condition is:
+
+`3780 × FREQ + 1990 × S ≤ 718011`
+
+The original experimental reference line passes through historical cases **69** (21 signals, 200 Hz) and **77** (399 signals, 1 Hz). Its equation is `f_ref = 200 − (199/378) × (S − 21)`. Scaling both coordinates by 0.9 preserves the slope and reduces the intercept to 189.95 Hz. This is the unchanged prudential construction, not a regression fit or a confidence interval. The exact integer inequality is equivalent to the line for valid integer coordinates. The generator constraints remain separate.
+
+For example, at N=M=P=5, S=33 and the model gives f_max ≈ 172.577 Hz. A nominal frequency of 22 Hz gives `3780 × 22 + 1990 × 33 = 148830`, below 718011. Frequencies of 172 and 173 Hz fall on opposite sides of the implemented integer membership check at that S. This is a geometric example only; it is not a recommendation to test near the boundary.
+
+The public chart therefore distinguishes three documentary regions:
+
+- **Green — Prudential operating region:** inside the prudential boundary.
+- **Yellow — Prudential margin:** between the prudential boundary and the experimental reference line.
+- **Grey — Outside the prudential region:** beyond the experimental reference line (the yellow margin is also outside the green region).
+
+This chart is an **advisory/documentary model only**. It does **not** guarantee successful execution, scientific qualification, real-time behaviour, or measurement eligibility. A point outside the green region is **not automatically impossible** to run. The software behaviour and the documentary graph must be kept separate: DISCOVER stops, metadata refusal, Python-version mismatch, MONITOR incompleteness, or later R4.1 corrective work do **not** redefine the boundary.
+
+The chart combines three different evidence layers:
+
+1. **Historical S05 exploratory catalog:** 25 authenticated observations from cases **56–79** (including the two attempts of case 68), classified as **13 exploratory functional PASS**, **7 functional FAIL**, and **5 STOP/partial**.
+2. **R4 follow-up observations:** later positive observations, technical stops, and separate Core/IDLE results, preserving their original classifications.
+3. **R4.1 targeted native validation (13 December 2026):** eight additional exploratory completions at exactly 33 recorded signals and 22 Hz, represented by a separate outline marker. No historical point is removed or shifted. At crowded coordinates, overlapping symbols represent different tests; the version-specific tables below give the exact frequencies and outcomes.
+
+The historical catalog includes simultaneous protocols; later student/SEMANTIC workflows use different operation phases and evidence contracts. A point on this graph records only signal count and nominal frequency, not N, topology/seed, profile, operation set, pacing, duration, actual native window, software revision or host state. Do not pool these experiments or treat the diagram as a probability-of-success map. For comparisons and reproduction, use the actual plan, producer, protocol, profile and evidence, not just matching coordinates.
+
+The main R4 follow-up observations integrated into the chart are summarised below. The newer R4.1 series is shown separately.
+
+| Scenario | Recorded signals | Frequency | Profile | Observed outcome | How to read it |
+| --- | ---: | ---: | --- | --- | --- |
+| S06 ACTIVE | 33 | 20 Hz | MINIMAL | 3/3 accepted | Later positive ACTIVE observation |
+| S06 ACTIVE | 113 | 20 Hz | MINIMAL | 1/1 accepted | Later positive ACTIVE observation |
+| S06 ACTIVE | 171 | 77 Hz | MINIMAL | 11/11 accepted | Later positive ACTIVE observation at the same coordinates as historical case 71 |
+| S05 ACTIVE | 7 | 10 Hz | MINIMAL | Completed | Later positive ACTIVE observation |
+| S05 ACTIVE | 33 | 100 Hz | MINIMAL | Positive runs and technical stops | Positive and technical-stop evidence both exist at the same coordinates |
+| S06 CORE | 33 | 100 Hz | MINIMAL | 3/3 | Later positive CORE campaign |
+| S06 IDLE | 33 | 100 Hz | MINIMAL | 3/3 | Later positive IDLE campaign |
+| S06 ACTIVE | 33 | 100 Hz | MINIMAL | 3/3 accepted | Later positive ACTIVE campaign |
+| S05 CORE | 423 | 222 Hz | TEST | Functional and semantic PASS | A CORE result only; **not** evidence for ACTIVE at the same coordinates |
+| S05 ACTIVE | 33 | 55 Hz | MINIMAL | 2/2 completed | Later positive ACTIVE observation |
+| S05 ACTIVE | 33 | 55 Hz | TEST | Three DISCOVER stops | Technical-stop evidence at the same coordinates |
+| S06 ACTIVE | 33 | 22 Hz | MINIMAL | Successful individual run, campaign metadata refusal | Positive single-run evidence, but not a clean campaign admission |
+| S06 ACTIVE | 33 | 22 Hz | TEST | DISCOVER stop | Technical-stop evidence |
+
+**R4.1 — targeted native validation on 13 December 2026**
+
+Both targeted corrections (DISCOVER and cross-Python scientific metadata compatibility) succeeded in the exercised native configurations. The reviewed native-validation results use this common scenario: N=M=P=5, SEED=222, CONST_VALUE=222, FREQ=22 Hz, DURATION=20 s, 33 recorded signals and 33 selected signals. The nominal duration is not a statement about the actual private/native window.
+
+| Scenario | Profile | Functionally completed runs |
+| --- | --- | ---: |
+| S05 ACTIVE | MINIMAL | 1/1 |
+| S05 ACTIVE | TEST | 1/1 |
+| S06 ACTIVE | MINIMAL | 3/3 |
+| S06 ACTIVE | TEST | 3/3 |
+| **Total** | | **8/8** |
+
+All eight reported runs achieved `EXPLORATORY_COMPLETE`, `CLEAN` closeout and `PASS_BOUNDED_TRANSITIONS`. The reported totals are **18,322 recorded samples**, **549,660 dynamically checked values**, **0 reported incompatible values** and **230/230 verified FORCE/restoration operations**. The original 45 ELF identities remained unchanged. These are aggregate results of the reviewed validation series, not statistics inferred from the chart or a specification of the per-run operation plan. The exact selection and command plan must still be reviewed for each new experiment. In all eight native runs Counter was selected; the auxiliary Counter-discovery path used when FORCE is requested without selecting Counter was covered by offline tests only.
+
+The earlier R4 individual success, campaign metadata refusal and TEST DISCOVER stop at 33 / 22 Hz are retained with their original classifications. The R4.1 observations establish success of the targeted corrections for the exercised configurations, not universal compatibility, resolution of every DISCOVER failure, an official ACTIVE PASS or real-time qualification. They do not establish native validation for other R4.1 configurations, including the earlier 33 / 55 Hz TEST stops. The historical catalog and prudential frontier are unchanged.
+
+The planner separately estimates the time needed by the selected operations, command pacing, restoration and evidence window. A positive temporal margin is only an estimate. A SEMANTIC native window may exceed the nominal duration. Never override a blocked plan.
 
 #### Known CycleTime MONITOR limitation and session closeout
 
@@ -315,7 +458,7 @@ Read `Session closeout` and `Native evidence closure` separately from functional
 
 ## 8. S06 repeated workloads
 
-S06 is a serial campaign over one archived scenario/profile, not a sweep of different parameter tuples. Core uses the original S05 Core generator and scientific validator through the S04 serial backend. IDLE and ACTIVE use independently pinned producers; create or select the correct archive inside each menu. Copying an archive or registration between producers is not the workflow. Use identical input values for an intended comparison, but keep evidence from each producer separate. S06 submenus use **4 Exit**, not 0 (0 commonly cancels the scenario selection).
+S06 is a serial campaign over one archived scenario/profile, not a sweep of different parameter tuples. Core uses the original S05 Core generator and scientific validator through the S04 serial backend. IDLE and ACTIVE use independently pinned producers; create or select the correct archive inside each menu. Copying an archive or registration between producers is not the workflow. Use identical input values for an intended comparison, but keep evidence from each producer separate. The same signal formula and prudential-domain interpretation described in section 7 still apply: `S=(M+1)×P+3`, and the documentary operating-domain chart remains an aid for planning, not a guarantee. S06 submenus use **4 Exit**, not 0 (0 commonly cancels the scenario selection).
 
 ### Option 13 — S06 Core
 
@@ -336,6 +479,8 @@ The registered results namespace is `<RESULTS_ROOT>/S06_DEBUG_ACTIVE/.s06_active
 **Exercised advanced S06 comparison (later technical revision, not a required beginner load).** Use workload B in the separate Core, IDLE and ACTIVE producers: N=M=P=5, SEED=555, CONST_VALUE=222, FREQ=100 Hz, DURATION=20 s; DEVELOPMENT, MINIMAL, three serial runs in each mode. In the ACTIVE plan select all 33 signals using their displayed names. Choose operation 5 TRACE + VALUE for `State1_Thread1_CycleTime`; operation 11 TRACE + VALUE + MONITOR for Counter and Time; operation 15 TRACE + VALUE + MONITOR + FORCE for the 30 eligible R/S signals. The observed plan used FORCE values 1 through 30 for the eligible R/S targets, not Counter, Time or CycleTime, with a 100 ms MONITOR period. The exact target-to-value mapping is not specified here: review and record the actual mapping you select, and do not claim exact reproduction of the observed plan merely from matching the value range or parameter tuple. The reviewed private native window was 105 s and the active window 30 s, while Core and IDLE used 20 s native windows. Those windows are not scientifically matched. The program's timing estimate is not RT qualification.
 
 The later local evidence recorded 3/3 admitted runs in each mode; S06 ACTIVE accepted 3/3 functionally/semantically exploratory runs, with 31,490 recorded ACTIVE samples in the admitted campaign, three known internal shutdown anomalies, zero official S05 passes and CLEAN external closeout. Read the actual markers `S06_ACTIVE_RUNS_FUNCTIONALLY_ACCEPTED=3/3`, `S06_ACTIVE_RUNS_OFFICIALLY_PASSED=0/3`, `S06_ACTIVE_KNOWN_SHUTDOWN_ANOMALIES=3` and the classification/manifest. Do not turn the exploratory classification or a clean external closeout into scientific equivalence, measurement eligibility or RT qualification. The specific observed plan is not a guarantee of other plans; the CycleTime MONITOR limitation remains.
+
+**R4.1 follow-up:** the 33-signal / 22 Hz MINIMAL and TEST S06 ACTIVE campaigns each completed 3/3 runs in the targeted native validation. See [the operating-domain evidence](#nominal-operating-domain-prudential-region-and-temporal-feasibility) for the shared parameters, aggregate outcomes and preserved R4 stops. This is not a new verdict for the earlier 100 Hz or 55 Hz cases.
 
 ## 9. Individual Statistics
 
@@ -363,6 +508,35 @@ The original independent verifier is specific to the source: S04 IDLE rechecks c
 
 Read `STATISTICS_CLI_RC` (S04 Core/IDLE), `STATISTICS_S06_CLI_RC` / `STATISTICS_S06_IDLE_CLI_RC` where applicable, `STATISTICS_S04_ACTIVE_PUBLICATION=PASS` if actually issued, and the published report/receipt. `STATISTICS_PARENT_STATUS=RETURNED_NOT_SCIENTIFIC_PASS` or selection status `RETURNED_RESULT_NOT_SCIENTIFIC_PASS` is an operational return, not a scientific PASS. `NO_CAMPAIGNS`, `CHILD_ERROR` and refusals require diagnosis; check `STATISTICS_SELECTION_STATUS` and the actual source result. The adapter may refuse `REGISTERED_SUITE_ROOT_MISMATCH` when recorded producer/suite identity is not the current installation. Do not edit registration or move authenticated input. See [Statistics in Benchmark+](STATISTICS_IN_MENU.md) for branch-specific detail.
 
+### Read an individual report in the right order
+
+1. Identify the admitted campaign and run set, then read the configuration and original verdicts. Ask: what was requested, what actually completed, and what does the validator permit?
+2. Check observed sample counts, retained zeros and any missing evidence or resource coverage. Ask: what was actually recorded? A missing resource observation is not a measured zero.
+3. Read the descriptive metrics and figures with their own labels and units. Do not interpret a raw number as microseconds merely because a theoretical period can be calculated from FREQ.
+4. Check publication and the saved report path. A chart, a zero process return code or a published PDF cannot promote a failed scientific or closeout verdict.
+
+| Report concept | How to read it |
+| --- | --- |
+| Sample count | Number of recorded values represented by that analysis, not the configured cycle count |
+| Mean | Arithmetic average; a few large observations can pull it upward |
+| Median | Middle of the ordered values (or average of the two central values for an even count) |
+| Standard deviation | Measure of spread around the mean; use the report's actual definition rather than substituting a different estimator |
+| Percentile | A position in the ordered distribution; a high percentile describes the observed upper tail, not a bound for future runs. Use the report's method for the exact value |
+| Minimum and maximum | Smallest and largest observations in the admitted data, not guaranteed limits or WCET |
+| Histogram / box plot | Distribution shape and spread; read the actual bin, axis and box/whisker conventions in the report |
+| Recorded zeros | Preserve them as required by the producer and report; do not remove them to improve a statistic |
+
+**Teaching example — invented RAW values, not Benchmark+ output.** Consider two sets with five observations each:
+
+| | Set A | Set B |
+| --- | --- | --- |
+| Recorded values | 98, 99, 100, 101, 102 | 98, 99, 100, 101, 202 |
+| Mean | 100 | 120 |
+| Median | 100 | 100 |
+| Minimum / maximum | 98 / 102 | 98 / 202 |
+
+The median is the same but Set B has a larger extreme and a larger mean. Reporting only the median would hide that difference. These are dimensionless illustrative numbers, not results from Core or Debug. They cannot establish a debugger overhead, a deadline miss or a physical timing unit. In a separate toy example `[0,100,100,100,100]`, the mean is 80 with the zero retained, rather than 100 after silently deleting it. The original producer's evidence and admission rules always determine how real samples are treated.
+
 ## 10. Comparative Statistics
 
 The normal menu compares **three modes of the same family**. It never falls back to two modes. Use the same scenario parameters, profile, purpose/run count and nominal duration as closely as the underlying contracts permit. For example, the proposed S04 common setup in section 6 or S06 workload A with DEVELOPMENT/MINIMAL and the proposed one-signal ACTIVE plan. These are prospective pairings, not proof of comparable scientific units or capture. The application authenticates actual campaigns; a nominally matched plan may be refused or expose different native windows. Later local tests exercised Concise and Extended for both families using the observed campaigns in sections 6 and 8. Extended reported `PUBLISHED_CONDITIONAL_DESIGN_PREVIEW`, not scientific equivalence. The final display-only technical correction did not republish native comparative reports. Neither S04 nor S06 observed exposure constitutes a matched scientific experiment.
@@ -382,6 +556,25 @@ The normal menu compares **three modes of the same family**. It never falls back
 ### What the numbers mean
 
 Mean and median describe the central observed values; standard deviation and percentiles describe dispersion and the upper tail; minimum/maximum describe observed extremes, not guaranteed worst-case bounds. Histograms/boxplots/timelines describe the recorded distribution. Do not remove zeros or alter the original samples to obtain an appealing chart. Report actual sample counts and retained zeros. Physical RAW unit and common scale are **unverified**. The design-preview overlay assumes a common numeric RAW scale; the red reference assumes 1 RAW unit equals 1 microsecond. Neither assumption is established. The theoretical period `1000/FREQ` in milliseconds is not a certified deadline. SEMANTIC ACTIVE records may extend beyond nominal duration; compare configured, active/native windows and actual exposure/sample counts separately. Missing resource observations are not zeros. Do not infer matched-window timing, causal overhead, qualified deadlines, pooled cross-campaign statistics or real-time determinism from these descriptive reports. A functionally admitted campaign can retain an official scientific FAIL. The guide does not change numerical methods, admissions or plot semantics.
+
+### A practical comparison checklist
+
+Before selecting Comparative Statistics, make a note of each source's actual evidence. The following is a worksheet for the student's own notes; it is not a report field specification or a modification to any original evidence.
+
+| Context to record | Core | Debug IDLE | Debug ACTIVE |
+| --- | --- | --- | --- |
+| Original campaign ID and producer | | | |
+| Profile, purpose and requested run count | | | |
+| Scenario parameters / fixed workload | | | |
+| Frequency and configured duration | | | |
+| Actual native window and recorded samples | | | |
+| Active operation plan / window, if applicable | | | |
+| Functional, semantic, integrity and closeout status | | | |
+| Unit/scale and measurement eligibility | | | |
+
+Use the same three admitted campaigns if viewing both Concise and Extended. A difference in profiles, run counts, actual exposure, signal selection, units or timing eligibility must remain visible. In the 12 December reference, the nominal period at 100 Hz is 10 ms, but neither the numeric RAW scale nor a qualified deadline follows from that number. The conditional Extended preview's common-scale assumption and red nominal reference must be described as assumptions, not as measured overhead. The Central Zoom, where present, is a presentation of the original distribution; it does not redefine or improve the underlying evidence. An exploratory ACTIVE result remains exploratory even if it is admitted for descriptive reporting.
+
+A suitable lab write-up reports the observations, the context differences and the limitations. It does not infer a cause from a descriptive difference. If a source is absent or inadmissible, stop the comparison rather than substituting an unrelated campaign.
 
 ## 11. Results directory and repeat use
 
@@ -456,6 +649,31 @@ To continue in a later terminal, use the actual absolute installed launcher path
 | PDF/GUI viewer unavailable | Verify publication and inspect saved report; install optional viewer only through approved administration. Missing display is not a reason to run another simulation. |
 
 Report a problem by providing the exact package filename/digest, reference host information, menu choices and parameters/profile, original final status/RC, and the smallest relevant excerpt from the original validator/controller log. Include whether evidence was preserved and whether an operation STOP occurred. Keep the complete evidence unchanged for authorized review; remove private path/user/address/credential details from any shared excerpt, not from originals. Never upload raw evidence or private materials publicly without authorization. Known issues and scientific limitations are listed in [R4 known issues](R4_KNOWN_ISSUES.md). No student/public availability statement establishes formal approval, licence clearance or real-time qualification.
+
+### Student glossary
+
+| Term | Meaning in this guide |
+| --- | --- |
+| MARTe2 | Runtime framework executing the configured application |
+| DDB | Data pool / data source used in the configured workload |
+| IOGAM | Function that copies configured inputs to outputs |
+| Counter / Time / CycleTime | Recorded timing-related fields; interpret them under the producer's contract, not as automatically synchronized or qualified measurements |
+| FileWriter | Component used to record the configured output fields to a binary file |
+| Sentinel | Known reference value or vector used to check semantic correctness |
+| SEED | Input that makes the generated wiring reproducible for the same configuration |
+| Profile | MINIMAL, TEST or DIAGNOSTIC, where available; changes observability and output context, not certification |
+| Scenario / run / campaign | Definition / one execution / group of serial executions |
+| TRACE | Requested typed UDP observations; an ACK does not prove complete or same-cycle capture |
+| VALUE | Requested value response; not automatically synchronized with TRACE or binary evidence |
+| MONITOR | Requested periodic observations; a period request is not a certified real-time sampling period |
+| FORCE / UNFORCE | Supported deliberate intervention and its removal; verification of effect and restoration is required |
+| ACK | Acknowledgement of a command; not equivalent to verified effect or experiment PASS |
+| Closeout | Verification of owned native-session termination and required final evidence |
+| Admission | A source-specific read-only check that determines whether saved evidence can be analysed |
+| RAW | Recorded numeric values whose physical unit and common scale must not be assumed |
+| SEMANTIC | The applicable semantic evidence/assessment, including dynamic FORCE-aware checks where required; not a claim of matched-cycle timing |
+| Measurement eligibility | Whether the contract allows a timing measurement to be treated as valid; not implied by functional or semantic PASS |
+| RT qualification | Separate evidence of real-time performance; this documentation does not establish it |
 
 ## 13. Optional source companions and licences
 

@@ -75,7 +75,7 @@ def verify_package():
     require(len(seen) >= 100 and {'S05_DEBUG_ACTIVE/SHA256SUMS.txt','S05_DEBUG_ACTIVE/STUDENT_RUNTIME_SHA256SUMS.txt','S05_DEBUG_ACTIVE/s05_general_run.py','S06_ACTIVE/start.py','S06_ACTIVE/s06_active_engine.py','S06_ACTIVE/s06_active_standalone.py','S06_ACTIVE/s06_active_display.py'} <= seen, 'INCOMPLETE_PACKAGE_MANIFEST')
     application=SOURCE/'SHA256SUMS.txt'
     runtime=SOURCE/'STUDENT_RUNTIME_SHA256SUMS.txt'
-    require(len(application.read_text('ascii').splitlines())==88 and len(runtime.read_text('ascii').splitlines())==59 and digest(runtime)=='c2c2736f4a339b91f754a9891f65372e5b4e9566e0e501456d6d06f4c5ea1e9e','S05_SEMANTIC_MANIFEST_CONTRACT_MISMATCH')
+    require(len(application.read_text('ascii').splitlines())==88 and len(runtime.read_text('ascii').splitlines())==59 and digest(runtime)=='ad03d725168d075379a72d7c961d2cf698b728fe653c8d0d1ba271d414cfc0a2','S05_SEMANTIC_MANIFEST_CONTRACT_MISMATCH')
     require(all('S05_DEBUG_ACTIVE/'+row.split('  ',1)[1] in seen for row in application.read_text('ascii').splitlines()),'S05_APPLICATION_MEMBER_NOT_PINNED')
     for name, expected in REFERENCE_PINS.items():
         path = HERE / 'reference_s04' / name
@@ -327,6 +327,28 @@ def runtime_shutdown(run, expected_duration, expected_scenario):
     return 'CLEAN_PLANNED_TIMEOUT' if rc=='124' else 'CLEAN'
 
 
+def verify_generator_metadata(generated, archived):
+    """Only the Python interpreter version is provenance, not scientific identity.
+
+    Compare every other key/value (including configuration hashes), retaining
+    both original documents. Do not repair or rewrite either one.
+    """
+    require(type(generated) is dict and type(archived) is dict and
+            set(generated)==set(archived), 'S05_PRIVATE_GENERATOR_METADATA_MISMATCH')
+    versions={}
+    for key, info in (('generated',generated),('archived',archived)):
+        value=info.get('python_version')
+        require(type(value) is str and re.fullmatch(r'[0-9]+\.[0-9]+\.[0-9]+(?:[A-Za-z0-9.+-]*)',value,re.ASCII),
+                'S05_PRIVATE_GENERATOR_METADATA_MISMATCH')
+        versions[key]=value
+    def scientific_bytes(info):
+        return json.dumps({k:v for k,v in info.items() if k!='python_version'},
+                          sort_keys=True, separators=(',',':'), allow_nan=False)
+    require(scientific_bytes(generated)==scientific_bytes(archived),
+            'S05_PRIVATE_GENERATOR_METADATA_MISMATCH')
+    return versions
+
+
 def evaluate_closeout(source,work,result,request,plan,catalog,approval):
     """Reassess using S05 validators, never convert a nonzero S05 exit to PASS."""
     rows=sealed_members(work)
@@ -367,8 +389,8 @@ def evaluate_closeout(source,work,result,request,plan,catalog,approval):
     from s05_dag_oracle import build_phase_catalog
     _,oracle=build_phase_catalog(source['s05'],plan,catalog)
     require(read_json(evidence/'dag_observation_oracle.json')==oracle,'S05_DAG_ORACLE_MISMATCH')
-    require(read_json(evidence/'generated_scenario_info.json')==source['s05'].verify(plan['scenario']),
-            'S05_PRIVATE_GENERATOR_METADATA_MISMATCH')
+    generator_versions=verify_generator_metadata(read_json(evidence/'generated_scenario_info.json'),
+                                                 source['s05'].verify(plan['scenario']))
     runs=list((work/'native_runs').iterdir())
     require(len(runs)==1 and runs[0].is_dir() and runs[0].resolve(strict=True)==runs[0],'S05_NATIVE_RUN_NOT_UNIQUE')
     run=runs[0]
@@ -409,6 +431,7 @@ def evaluate_closeout(source,work,result,request,plan,catalog,approval):
     require(rows==sealed_members(work),'S05_GENERAL_EVIDENCE_CHANGED_DURING_REASSESSMENT')
     return dict(s06_classification='FUNCTIONAL_PASS_KNOWN_SHUTDOWN_ANOMALY' if shutdown=='KNOWN_ANOMALY' else 'FUNCTIONAL_PASS_SEMANTIC_EXPLORATORY',
                 official_s05_verdict='NOT_ISSUED_EXPLORATORY',known_shutdown_anomaly=shutdown=='KNOWN_ANOMALY',
+                generator_python_versions=generator_versions,
                 assessed=dict(schema='S06_SEMANTIC_REASSESSMENT_1',scenario=plan['scenario'],plan_sha256=plan['plan_sha256'],
                       original=static,dynamic=dynamic,dynamic_semantic_status=semantic,shutdown_status=shutdown,
                       original_native_run=str(run),rt_qualified=False,official_active_pass=False))
@@ -521,6 +544,10 @@ def execute(source,plan_path,requested,purpose,count,confirmation,display_mode='
                     hashes=capture_run(work,child)
                     new_json(child,'original_file_sha256.json',hashes)
                 checked=evaluate_closeout(source,work,result,fresh,plan,catalog,approval)
+                versions=checked['generator_python_versions']
+                if versions['generated'] != versions['archived']:
+                    print('S06_GENERATOR_PYTHON_PROVENANCE=ARCHIVED:'+versions['archived']+
+                          ';GENERATED:'+versions['generated']+';SCIENTIFIC_METADATA_MATCH=YES',flush=True)
                 new_json(child,'authenticated_active_verdict.json',checked['assessed'])
                 new_json(child,'s06_functional_classification.json',dict(classification=checked['s06_classification'],
                     official_s05_verdict=checked['official_s05_verdict'],known_shutdown_anomaly=checked['known_shutdown_anomaly'],

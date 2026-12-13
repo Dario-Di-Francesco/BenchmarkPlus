@@ -174,6 +174,16 @@ class Integration(unittest.TestCase):
         f=self.fixture();r=engine.evaluate_closeout(self.source,*f);self.assertEqual(r['assessed']['dynamic_semantic_status'],'PASS_BOUNDED_TRANSITIONS');self.assertFalse(r['assessed']['official_active_pass']);self.assertEqual(r['assessed']['original']['SEMANTIC_BINARY_STATUS'],'FAIL')
         out=self.tmp/'capture';out.mkdir();rows=engine.capture_run(f[0],out);self.assertIn('evidence/validation_dynamic.json',rows)
         self.assertEqual(engine.digest(out/'original_s05_evidence/evidence/force_counter_journal.json'),engine.digest(f[0]/'evidence/force_counter_journal.json'))
+    def test_cross_python_generator_provenance(self):
+        f=self.fixture(); ev=f[0]/'evidence/generated_scenario_info.json'
+        info=json.loads(ev.read_text()); info['python_version']='3.10.12' if info['python_version']!='3.10.12' else '3.13.5'
+        write(ev,info);self.reseal(f[0]);r=engine.evaluate_closeout(self.source,*f)
+        self.assertEqual(r['generator_python_versions']['generated'],info['python_version'])
+        self.assertEqual(r['generator_python_versions']['archived'],self.info['python_version'])
+        self.assertFalse(r['assessed']['official_active_pass'])
+        for key,value in [('config_sha256','0'*64),('python_version',None),('nominal_period_us',True)]:
+            bad=dict(info);bad[key]=value;write(ev,bad);self.reseal(f[0])
+            with self.assertRaises(engine.Stop):engine.evaluate_closeout(self.source,*f)
     def test_unforced_static_pass(self):
         r=engine.evaluate_closeout(self.source,*self.fixture(forced=False));self.assertEqual(r['assessed']['dynamic_semantic_status'],'NOT_APPLICABLE_NO_FORCE')
     def test_known_shutdown_is_not_official_pass(self):

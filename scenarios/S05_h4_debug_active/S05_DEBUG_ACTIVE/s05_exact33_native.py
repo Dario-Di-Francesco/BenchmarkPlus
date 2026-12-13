@@ -62,7 +62,7 @@ def map_exact_forcing_and_passive(chunks, plan, *, matrix_mode=False):
     passive = [item for item in plan['selected'] if item['signal'] not in force_values]
     if not matrix_mode and (len(required) != 30 or len(passive) != 3):
         raise ActiveError('Unexpected exact33 target partition')
-    bindings = resolve_discovery(chunks, {'selected': required})
+    bindings = resolve_discovery(chunks, {'selected': required, 'profile': plan.get('profile')})
     if len(bindings) != len(force_values):
         raise ActiveError('Incomplete authenticated FORCE mapping')
     missing = []
@@ -71,7 +71,7 @@ def map_exact_forcing_and_passive(chunks, plan, *, matrix_mode=False):
         try:
             key = (item['source'], item['signal'])
             try:
-                one = resolve_discovery(chunks, {'selected': [item]})
+                one = resolve_discovery(chunks, {'selected': [item], 'profile': plan.get('profile')})
                 name, sid = one[key]
             except ActiveError as exc:
                 # Never try an alias after a type mismatch, incompatible
@@ -89,7 +89,7 @@ def map_exact_forcing_and_passive(chunks, plan, *, matrix_mode=False):
                 real = 'HelloWorldApp.Data.Timings.State1.Thread1_CycleTime'
                 alt = dict(item, signal='State1.Thread1_CycleTime',
                            canonical_candidate=real)
-                mapped = resolve_discovery(chunks, {'selected': [alt]})
+                mapped = resolve_discovery(chunks, {'selected': [alt], 'profile': plan.get('profile')})
                 name, sid = mapped[('Timings', 'State1.Thread1_CycleTime')]
             if sid in used_ids:
                 raise ActiveError('Passive signal overlaps authenticated FORCE ID')

@@ -18,14 +18,14 @@ COUNTER_NAME = 'HelloWorldApp.Data.DDB_0.Counter'
 SCHEMA = 'S05_FORCE_COUNTER_JOURNAL_1'
 
 
-def counter_binding(chunks, ids):
+def counter_binding(chunks, ids, profile=None):
     """A read-only auxiliary probe, even when Counter is not selected by student."""
     if COUNTER_KEY in ids:
         binding = ids[COUNTER_KEY]
     else:
         row = dict(signal='Counter', source='DDB_0', type='uint32', elements=1,
                    canonical_candidate=COUNTER_NAME)
-        binding = resolve_discovery(chunks, {'selected': [row]})[COUNTER_KEY]
+        binding = resolve_discovery(chunks, {'selected': [row], 'profile': profile})[COUNTER_KEY]
         if binding[1] in {v[1] for v in ids.values()}:
             raise ActiveError('Counter probe ID overlaps selected signal')
     if binding[0] != COUNTER_NAME or type(binding[1]) is not int or binding[1] < 0:

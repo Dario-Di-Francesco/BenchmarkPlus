@@ -516,7 +516,7 @@ def _run(root, work, api, original, derived, evidence, plan, catalog, scope, env
             raise ValueError('Authenticated mapping incomplete; no active commands')
         _save(evidence/'mapping.json', {k[0]+'/'+k[1]:{'canonical':v[0],'id':v[1]} for k,v in ids.items()})
         if sets['force']:
-            journal = ForceCycleJournal(plan, counter_binding(outcome.chunks, ids))
+            journal = ForceCycleJournal(plan, counter_binding(outcome.chunks, ids, plan['profile']))
         if not attest():
             raise ValueError('Ownership changed after DISCOVER')
         transport = rt.H4Transport(control, rt.ObservedProcess(proc.pid))

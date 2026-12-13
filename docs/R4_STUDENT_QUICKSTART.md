@@ -1,257 +1,179 @@
-# Benchmark+ — Student quick start (R4 Licensed, consolidated technical revision)
+# Benchmark+ — Student Quick Start
 
-**Start with the [complete student guide](BENCHMARK_PLUS_COMPLETE_USER_GUIDE.md)** for downloads, exact command explanations, and every scenario. This supplementary quick start describes authorized local academic use, not formal release or RT qualification.
-It targets Ubuntu 22.04.5 LTS x86-64/amd64. Read `R4_REQUIREMENTS.md` for the
-full host prerequisites. The archive includes MARTe2 and Statistics, but
-**NumPy/Matplotlib and the optional PDF viewer are supplied by the PC**, not
-by the installer.
+> **Documentation update — 13 December 2026 (R4.1).** The targeted DISCOVER and cross-Python scientific metadata compatibility corrections were validated in the eight native follow-up runs described in the operating-domain section. This evidence is limited to the exercised configurations. Other procedural walkthroughs retain the 12 December technical reference unless stated otherwise. Use the guide matching your installed version. No official ACTIVE PASS or real-time qualification is implied.
 
-## Install once per computer
+**Goal:** start with no Benchmark+ installation, obtain the approved distribution, install it, verify your computer and run one introductory S01 scenario. You do not need to compile MARTe2, use the debugger, or read the whole manual first. The [complete student guide](BENCHMARK_PLUS_COMPLETE_USER_GUIDE.md) covers every later operation.
 
-1. Verify the original distribution ZIP against its separately provided SHA-256
-   and extract to a new, physical folder. The supported F02 path policy is
-   described in `R4_REQUIREMENTS.md`.
-2. Open a terminal in the extracted `benchmark-plus-r4` folder. Read-only source
-   verification: `sha256sum --check SHA256SUMS.txt`.
-3. Run `bash ./install.sh` from that same folder. You may also select a fresh
-   prefix with `--prefix "ABSOLUTE_PATH"`. By default the installer uses
-   `~/Benchmark Suite` and `~/Benchmark Results`. The installer authenticates its source,
-   proposes a user-owned results directory; explicitly enter a distinct new empty results path for this installation, review all destinations, then provide
-   the exact word `yes`. **It never overwrites an existing populated prefix.**
-4. The installer automatically checks reference OS/architecture, required tools,
-   installed NumPy/Matplotlib, bundled ELF library lookup, and optional PDF
-   viewer availability. It neither installs missing packages nor opens a network.
-   Read any `HOST_CHECK_*` warnings before using affected capabilities.
-5. At the end, choose `y` to open Benchmark+ immediately, or press Enter to
-   leave the installation complete and start it later using the exact path
-   printed for `run-benchmark.sh`. Opening the menu never starts MARTe2 itself.
+## 1. Check your computer
 
-For example, from the authenticated extracted source, `bash` runs the installer and `--prefix` sets a fresh user-owned destination. This writes an installation only after consent; never use an existing populated prefix. The complete guide explains how to prepare separate empty results and enter the actual absolute path at the prompt:
+Use a normal, authorized academic Ubuntu 22.04.5 LTS x86-64/amd64 workstation with Bash 5 and Python 3.10+. The runtime is bundled. You need compatible system libraries, GNU/Linux tools and sufficient free space. For charts/PDF later, NumPy and Matplotlib must be available to the menu Python; a PDF viewer is optional. See [requirements](R4_REQUIREMENTS.md) for all host and feature-specific checks.
+
+Open a Bash terminal. From any directory, the following commands only read information: `cat` prints the operating system identification, `uname -m` the architecture, the two `--version` commands the interpreter versions, `df -h` the disk usage in human-readable units and `id -u` your user ID. Do not proceed as root (ID 0) or on an unsupported platform; no files are changed.
 
 ```bash
-bash ./install.sh --prefix "$HOME/Benchmark Suite Student"
+cat /etc/os-release
+uname -m
+python3 --version
+bash --version
+df -h "$HOME"
+id -u
 ```
 
-After installation, from any directory, the first quoted launcher with `--verify-only` checks suite integrity without MARTe2; the second with `--check-host` checks prerequisites without installing software or starting MARTe2; the third opens the main menu, not a simulation. Replace the prefix with the actual installed destination. Stop on integrity or relevant feature-check failure before the next command. Simulations later need their own confirmation:
+If dependencies are missing, have an authorized administrator install only the required tools. For the reference Ubuntu platform, from any directory, `sudo apt update` refreshes system package indexes over the network and modifies system state. Inspect all warnings, especially signature failures; do not continue on a repository verification error.
 
 ```bash
-"$HOME/Benchmark Suite Student/run-benchmark.sh" --verify-only
-"$HOME/Benchmark Suite Student/run-benchmark.sh" --check-host
-"$HOME/Benchmark Suite Student/run-benchmark.sh"
+sudo apt update
 ```
 
-`--verify-only` verifies the installed files without MARTe2; `--check-host`
-rechecks prerequisites after system packages are updated; the third command
-opens the menu. Scripts automatically use the installed suite location and the
-locally registered results directory. No edits to Python files, shell scripts,
-external MARTe paths, or Statistics configuration are needed.
+After a satisfactory index update, an authorized administrator can run the following full-feature example from any directory. `sudo apt install` installs the listed missing packages and their dependencies after interactive consent; it can download software and modify the system. Omit unneeded packages (for example `curl` if you use the browser, or viewer packages if no viewer is needed). Do not use sudo to install or run Benchmark+ itself. Do not bypass repository signature checks.
 
-**Important:** the prebuilt suite is currently tested against Ubuntu 22.04
-amd64 and F02 ASCII paths. Paths containing non-ASCII characters (including a
-non-ASCII home directory) are not supported by the preserved scenario and
-validator code. Do not bypass safety checks or create symbolic-link aliases to
-work around this limit. See `R4_REQUIREMENTS.md`.
+```bash
+sudo apt install curl unzip python3 python3-numpy python3-matplotlib iproute2 util-linux xdg-utils evince poppler-utils
+```
 
-## Benchmark+ menu
+## 2. Download the correct two files
 
-| Selection | Function |
+Open the project's [GitHub Releases](https://github.com/Dario-Di-Francesco/BenchmarkPlus/releases) or the distribution location explicitly approved by the maintainer. Select the executable distribution ZIP and its **matching ZIP SHA-256 receipt** for the approved release. Do not download the automatically generated `Source code (zip)` as a substitute. The MARTe2 and MARTe Debug source companions are optional for inspection; you do not need them for a first run. The R4.1 executable prepared for this guide is `BENCHMARK_PLUS_R41_FINAL_CANDIDATE_20261213.zip` with its matching `.zip.sha256` receipt. Use only a maintainer-approved distribution location; stop if the approved matching pair is unavailable. The earlier `r4-final` release is a different revision.
+
+Keep the installation and evidence private. All relevant physical paths, including HOME, must satisfy F02 (ASCII letters, digits, spaces, dots, underscores and hyphens; no symlink aliases or unsafe path components). Use a fresh workspace for every new installation.
+
+From any directory in the same Bash terminal, `umask 077` makes new files private by default in this shell. `mktemp -d` creates a unique directory under HOME and assigns its absolute path to `TEST_ROOT`; `mkdir` makes Downloads; `cd` enters it; `printf` prints the workspace path. `&&` stops on failure. These commands create only local directories and shell variables. Keep this terminal open.
+
+```bash
+umask 077
+TEST_ROOT=$(mktemp -d "$HOME/BenchmarkPlus-Student-XXXXXX") &&
+mkdir "$TEST_ROOT/Downloads" &&
+cd "$TEST_ROOT/Downloads" &&
+printf '%s\n' "$TEST_ROOT"
+```
+
+Save the two approved files in the newly created Downloads folder (inside the printed workspace). Do not rename them or overwrite another version.
+
+## 3. Verify and extract
+
+From Downloads, in the same terminal, `read -r -p` asks for the literal ZIP basename and stores it in `MAIN_ZIP`; the test requires a nonempty `.zip` filename without a directory or leading dash, naming an existing file. `cat --` prints the matching receipt. These are read-only apart from the variable. Use the exact downloaded filename (including `.zip`); do not type a placeholder. Inspect the receipt: it must contain the digest and that exact archive name as its sole archive entry. The example uses the normal accompanying `<archive>.zip.sha256` name. If the receipt has another name, consult the full guide before proceeding.
+
+```bash
+read -r -p 'Approved executable ZIP filename: ' MAIN_ZIP
+[[ -n "$MAIN_ZIP" && "$MAIN_ZIP" == *.zip && "$MAIN_ZIP" != */* && "$MAIN_ZIP" != -* && -f "$MAIN_ZIP" ]] &&
+cat -- "$MAIN_ZIP.sha256"
+```
+
+Still in Downloads, `sha256sum --check` reads the receipt and compares it with the downloaded archive. It does not modify anything. Require `OK` for the expected ZIP and exit status zero. Stop on any mismatch; a digest checks bytes, not a digital signature or permission to redistribute.
+
+```bash
+sha256sum --check -- "$MAIN_ZIP.sha256"
+```
+
+Only after success, `unzip -qn` extracts quietly without overwriting (`-n`) to a new Source directory (`-d`), `cd` enters the actual package root and `sha256sum --check --quiet` verifies its internal manifest. Run this from Downloads in the same shell. It creates a new source tree, then checks the recorded files without running them. No output from the quiet check is normal on success; any error means stop. Do not extract into an old tree or use an unverified ZIP.
+
+```bash
+unzip -qn "$MAIN_ZIP" -d "$TEST_ROOT/Source" &&
+cd "$TEST_ROOT/Source/benchmark-plus-r4" &&
+sha256sum --check --quiet SHA256SUMS.txt
+```
+
+## 4. Install once in a fresh location
+
+From the authenticated extracted `benchmark-plus-r4` directory, assign new absolute `SUITE` and `RESULTS` paths inside your workspace. The assignments change only shell variables. `mkdir` creates an empty results directory (fails if it exists), `printf` shows its path, and `bash ./install.sh --prefix "$SUITE"` launches the authenticated installer with a fresh prefix. It verifies source/destination and writes a local installation only after consent. It does not fetch packages or start MARTe2. Stop on any error or unexpected destination.
+
+```bash
+SUITE="$TEST_ROOT/Benchmark Suite"
+RESULTS="$TEST_ROOT/Benchmark Results"
+mkdir "$RESULTS" &&
+printf '%s\n' "$RESULTS" &&
+bash ./install.sh --prefix "$SUITE"
+```
+
+**Important: the variable RESULTS does not configure the installer.** At `Results directory [...]`, type the actual absolute results path printed above, without quotes or the literal `$RESULTS`. Do not accept the previous/default directory if it is not your intended new empty folder. Review Source, Prefix and Results. Type the exact word `yes` to install, and press Enter or type `n` when offered to open the menu. The installer refuses a populated prefix. The source, installation and results directories must stay disjoint; do not delete, move or overwrite earlier evidence.
+
+## 5. Verify the installation and open the menu
+
+From any directory in the same shell, the quoted launcher path identifies this installed suite even when it contains spaces. `--verify-only` checks installed integrity; `--check-host` checks prerequisites without installing software or starting MARTe2. A host isolation probe may create a temporary private namespace with its own loopback; it does not change host networking. `&&` requires the integrity check to succeed first. Stop on any integrity or relevant feature-prerequisite failure.
+
+```bash
+"$SUITE/run-benchmark.sh" --verify-only &&
+"$SUITE/run-benchmark.sh" --check-host
+```
+
+On the reference, integrity should report `R4_SUITE_INTEGRITY=PASS` and `MARTe2_EXECUTED=NO`; a fully ready static Host Check includes `HOST_CHECK_FULL_SUITE_STATIC_PREREQUISITES=YES` and `HOST_CHECK_REALTIME_QUALIFICATION=NO`. Per-module gates still apply. Do not interpret `CLEAR_AT_CHECK` or `PASS_WITH_MODULE_GATES_PENDING` as permission to start any scenario. Check the actual result even if the installer succeeded.
+
+From any directory in the same terminal, the following opens the installed menu after startup verification. It does not start a simulation. Later menu choices can write local evidence or launch a confirmed native run.
+
+```bash
+"$SUITE/run-benchmark.sh"
+```
+
+## 6. Your first simulation — S01
+
+The following is a menu walkthrough, not a shell command. On the 12 December reference, S01 is choice 1 and uses a fixed introductory workload. The five-second example was observed in the original 7 December local installation; it is not a new test or a universal PASS guarantee.
+
+| Screen / prompt | Enter |
 | --- | --- |
-| 1 / 2 / 3 | S01 / S02 / S03 |
-| 4 | S03-H3 |
-| 5 | S03-H4 DEBUG_IDLE |
-| 6 | S03-H4 MARTe Debug ACTIVE R4.2-B — isolated single session (DEV) |
-| 7 | S04 Core |
-| 8 | S04 MARTe Debug Idle V2.1.1 |
-| **9** | **S04 MARTe Debug ACTIVE — isolated campaigns (DEV)** |
-| **10** | **S05 Core — generate and run a single academic scenario** |
-| **11** | **S05 MARTe Debug IDLE R1.2.1 — independent standalone (DEV)** |
-| 12 | S05 MARTe Debug ACTIVE (experimental) |
-| 13 | S06 Core |
-| 14 | S06 MARTe Debug IDLE |
-| 15 | S06 MARTe Debug ACTIVE (private DEV) |
-| 16 | Statistics — six single-source entries and Comparative Statistics |
-| 17 | Change registered results directory |
-| 0 | Exit |
+| Main menu selection | `1` (S01) |
+| Simulation duration [seconds] | `5` |
+| Review scenario and duration | Confirm they are correct |
+| `Start execution? [y/N]:` | `y` only if you are ready |
 
-A simulation does not begin until its independent confirmation. S04 Core and IDLE purposes:
-DEVELOPMENT (3 runs, 8 seconds), ACCEPTANCE (10 runs, 8 seconds) and AD_HOC_TEST
-(explicit positive run count and duration). The word **ACCEPTANCE** is only a
-menu preset, not an independent scientific or release authorization. Core and IDLE support MINIMAL/TEST/DIAGNOSTIC; H4 ACTIVE uses MINIMAL/TEST with a separately selected duration and different purpose numbering in option 9. See the complete guide. Use `0` to exit the main menu.
+Read the Counter and CycleTime console output. Find the final launcher result and the printed `RUN_DIR`. Open that directory in your file manager; it contains the run log and original validation/summary files. The observed S01 run produced `PASS_WITH_KNOWN_SHUTDOWN_ANOMALY` (launcher RC 10). That is not clean shutdown or qualified timing. If a gate refuses execution or closeout is unverified, preserve evidence and ask for authorized assistance; do not automatically retry. If the actual menu or verdict differs from the walkthrough, consult the guide for the installed revision rather than guessing.
 
-## Choose the right feature — short student guide
 
-- **S01–S03 (1–3):** Learn the basic timing, file recording and signal checks.
-- **S03-H3 and S03-H4 (4–6):** Explore execution profiles and Debug IDLE/ACTIVE.
-  S03-H4 ACTIVE reuses the S04 R4.2-B controller in a mandatory unprivileged
-  network namespace. One integrated session passed locally on 7 December;
-  do not mistake a VALUE-only PASS for FORCE validation.
-- **S04 Core / Debug IDLE / Debug ACTIVE (7–9):** Run a batch of the same
-  benchmark, using either Core, passive Debug or isolated interactive Debug.
-  The S04 ACTIVE launch requires a permitted, unprivileged network namespace.
-- **S05 Core / Debug IDLE (10–11):** Create **one parameterized scenario**
-  with N, M, P, SEED, frequency, duration and constant value. S05 IDLE has
-  its **own** authenticated runtime and does not share data with S06 IDLE.
-- **S06 Core / Debug IDLE (13–14):** Repeat an S05-derived scenario in a
-  multi-run campaign. The S06 IDLE producer is independently pinned.
-- **Statistics (16):** Analyze existing, eligible campaigns. Use the
-  submenu **1 S04 Core; 2 S04 Debug IDLE; 3 S04 Debug ACTIVE; 4 S06 Core;
-  5 S06 Debug IDLE; 6 S06 Debug ACTIVE; 7 Comparative Statistics; 0 Back**. Statistics cannot create missing campaigns.
-- **Change results directory (17):** Choose the central results directory
-  before any S05/S06 Debug IDLE or ACTIVE producer registers its own results.
-  Existing results and archives stay at their original paths.
-- **Exit (0):** Leave the main menu. The legacy S06 submenus still use
-  **4) Exit**; their code and lifecycle contract remain unchanged.
+## 7. Choose S05/S06 parameters inside the nominal prudential region
 
-### Profile and result glossary
+When you later move from the fixed introductory scenarios to **S05** or **S06**, Benchmark+ lets you choose the workload parameters `N`, `M`, `P`, `SEED`, `CONST_VALUE`, `FREQ` and `DURATION`.
 
-| Term | Student-friendly meaning |
+For the operating-domain chart, the key derived quantity is the total number of recorded signals:
+
+`S = (M + 1) × P + 3`
+
+The extra 3 signals are **Counter**, **Time** and **CycleTime**.
+
+The unchanged documentary prudential boundary is:
+
+`f_max = 189.95 − (199/378) × S`
+
+The exact implemented inside-region condition is:
+
+`3780 × FREQ + 1990 × S ≤ 718011`
+
+### How to use this simply
+
+1. **Choose small `N`, `M` and `P` values first.** For example, N=M=P=5 is a small documented workload. M and P determine how many signals are recorded.
+2. **Compute `S`.** Example: if `M=5` and `P=5`, then `S=(5+1)×5+3=33`.
+3. **Choose `FREQ`.** For `S=33`, the prudential boundary is about **172.6 Hz**, so **20 Hz**, **22 Hz**, **55 Hz** and **100 Hz** are all inside the green region (the largest integer frequency inside at S=33 is 172 Hz).
+4. **Remember that `N` is still important**, because it changes the workload, but it does **not** change the chart coordinate `S` used by this prudential model.
+5. **Prefer the green region for learning.** The yellow region is a documentary margin. The grey region is more exploratory.
+6. **Still read the actual run verdict.** Being inside the green region does not guarantee a PASS. Other technical or protocol issues can still stop a run.
+
+### What the automatic recommendations mean
+
+The S05/S06 ACTIVE workflows use the prudential geometry. In the 12 December reference, S05 ACTIVE can display historical recommendations; S06 ACTIVE refuses outside-region scenarios. Follow the actual menu and never bypass a refused plan.
+
+- If your configuration is **inside** the prudential region, this means it is inside the documentary model. It is a **good starting point**, not a promise.
+- If it is **outside**, the program may propose nearby historical examples or let you revise/cancel the configuration. This is an advisory aid only. It does **not** convert the configuration into an approved or guaranteed run.
+- A **technical stop** such as DISCOVER refusal, metadata refusal, MONITOR incompleteness or closeout verification issues is a separate matter. It does not automatically mean that the operating-domain idea is wrong.
+
+### Safe student advice
+
+For first learning experiments, begin with Core and small values, then use a **MINIMAL** profile and a small observation plan for ACTIVE. One useful coordinate example is N=M=P=5 and FREQ=22 Hz (33 recorded signals). In the R4.1 follow-up, this coordinate was exercised successfully in eight specific ACTIVE runs (two S05 and six S06, across MINIMAL and TEST). The preceding R4 attempts at 22 Hz also included technical stops/refusals; the newer results do not erase them or guarantee other operation plans. The example is not an instruction to reproduce the full 33-signal native validation plan.
+
+Read the [operating-domain chart and interpretation](BENCHMARK_PLUS_COMPLETE_USER_GUIDE.md#nominal-operating-domain-prudential-region-and-temporal-feasibility) before designing your own ACTIVE experiment.
+
+## 8. Learn the next features
+
+| Goal | Main menu (12 December reference) |
 | --- | --- |
-| MINIMAL | Small, low-overhead benchmark output; not an RT certification |
-| TEST | Additional checks or recorded data for testing |
-| DIAGNOSTIC | More detail for investigating behavior; shutdown warnings are possible |
-| AD_HOC_TEST | An explicitly selected number of runs |
-| DEVELOPMENT | A preset three-run campaign |
-| ACCEPTANCE | A preset ten-run campaign; **not** acceptance of a student release |
-| PASS / H4_ACTIVE_PASS | Positive verdict for the specifically validated contract only |
-| FAIL / NO_PASS | A contract was not met; review the actual verifier and logs |
-| CANCELLED | The student returned before the operation; **not a PASS** |
-| NOT_QUALIFIED | No verified real-time performance conclusion |
+| Record and validate binary/semantic signals | 2 S02, 3 S03 |
+| Explore profiles and Debug modes | 4–6 S03-H3/H4 |
+| Repeat fixed workloads | 7–9 S04 |
+| Create one configurable workload | 10–12 S05 |
+| Repeat a configurable workload | 13–15 S06 |
+| Analyse eligible saved campaigns | 16 Statistics |
+| Change the results root before incompatible private registrations | 17 (read full guide first) |
+| Exit | 0 |
 
-### Where your work is stored
+For an optional next learning exercise, read section 6 of the full guide. Main 7 → DEVELOPMENT (1) → MINIMAL (1) → confirm the displayed three-run, eight-second S04 Core campaign. This is the ordinary source-checked route, not a newly validated run for your machine. After an eligible completed campaign exists, open main 16 → source 1 S04 Core → select the correct campaign → whole campaign JSON + PDF (3, when rendering prerequisites are present) → confirm read-only analysis. Inspect the saved report location. S01 by itself does not populate this campaign selector. Statistics never starts a simulation; a listed campaign is not yet admitted. A published report is not a qualified performance measurement.
 
-| Feature | Where to look |
-| --- | --- |
-| S04 Core | Central registered results root: `.s04_academic_campaigns/` |
-| S04 Debug IDLE | Central registered results root: `.s04h4_standalone_v2/` |
-| S04 Debug ACTIVE | Central registered results root: `.s04h4_active_v2/` |
-| S05 Core (10) | Runs in the central results directory. Scenario archives in installed `scenarios/S05_academic/scenarios/` |
-| S05 Debug IDLE (11) | External `<RESULTS_ROOT>/S05_DEBUG_IDLE/` |
-| S05 Debug ACTIVE (12) | External `<RESULTS_ROOT>/S05_DEBUG_ACTIVE/` |
-| S06 Core (13) | Central results directory: `.s04_academic_campaigns/` |
-| S06 Debug IDLE (14) | External `<RESULTS_ROOT>/S06_DEBUG_IDLE/`, with campaigns in `.s06_idle_v1/` |
-| S06 Debug ACTIVE (15) | External `<RESULTS_ROOT>/S06_DEBUG_ACTIVE/`, with campaigns in `.s06_active_r1/` |
-| Statistics (16) | Separate private report directories in HOME. Comparative Concise displays only. |
+For later launches, use the actual absolute launcher path printed by the installer. The shell variables above are not persistent in a new terminal; see section 11 of the [complete guide](BENCHMARK_PLUS_COMPLETE_USER_GUIDE.md#11-results-directory-and-repeat-use). Do not move an installed suite. Keep the original ZIP/receipt, source, installation and results in their original locations.
 
-`<RESULTS_ROOT>` is the central results directory registered at installation.
-S05 Core and S05 Debug routes support descriptive scenario names. Supported
-legacy `S05_<hash12>` names retain their original identifiers. S04 campaign folders include timestamp and profile, while S06
-campaign names also identify their S05 scenario and purpose. See
-`STATISTICS_IN_MENU.md` for report details. Never edit or move authenticated
-campaign files; reinstall the **source ZIP** separately on another computer.
-
-Before using S04 ACTIVE or PDFs, run the quoted launcher with `--check-host` as shown above and
-review **feature-specific readiness**. A failed host check can mean the
-installation is intact but one or more required OS capabilities are missing.
-The optional PDF viewer is not guaranteed to keep the menu waiting until its
-window closes; PDF creation and viewer behavior are separate checks.
-
-## Use S06 Core (option 13)
-
-Option **13** opens the autonomous S06 menu with **1) Create scenario**, **2) Run simulation**, **3) Help**, and **4) Exit**. Select an archived S05 scenario, verify its parameters, then choose **DEVELOPMENT (3 serial runs)**, **ACCEPTANCE (10)** or **AD_HOC_TEST (positive custom run count)**, followed by one of MINIMAL/TEST/DIAGNOSTIC. Each run uses the same unchanged scenario and profile; confirm explicitly before any execution. Enter **4** to exit the S06 submenu; the general Benchmark+ menu uses **0** for exit.
-
-S06 reuses the version-pinned S04 orchestrator and analyzer together with S05's scientific runner and validator. Campaign results are recorded under the student's locally registered results root; shutdown anomalies are retained separately from scientific outcomes. The historical DEV candidate had local evidence for 16 S06 runs. The 7 December R4 Licensed DEVELOPMENT/MINIMAL campaign recorded 3/3 scientific PASS with three known shutdown anomalies, repeatability and integrity PASS, RT not qualified. Read the included S06 guide and the complete guide for parameters and precise markers.
-
-## Use S06 MARTe Debug IDLE (option 14)
-
-Option **14** opens the authenticated, separate S06 Debug IDLE R0.4.1
-student menu (Create scenario / Run simulation / Help / Exit). Its S05 Debug
-IDLE producer, dedicated MARTe2 runtime, verifier and original campaign engine
-remain separately authenticated from S06 Core. An explicit confirmation is
-required for native execution. Its authenticated scenario definitions stay in the installed S06
-bundle; run/campaign data are redirected to the registered external results
-root. Choose the results directory before registering an IDLE producer. For authenticated access and
-scientific limitations, see `S06_DEBUG_IDLE_R041_INTEGRATION.md`.
-
-## Analyze with Statistics (option 16)
-
-For a three-mode comparison, choose **7**, select **S04** or **S06**, then
-choose **Concise** for a summary on screen or in the terminal, or **Extended**
-for the PDF/JSON bundle. Both require an admitted campaign for every mode.
-See [Comparative Statistics](COMPARATIVE_STATISTICS_EN.md). The steps below
-cover single-source Statistics.
-
-1. Enter **16**. Select **1) S04 Core**, **2) S04 MARTe Debug Idle**,
-   **3) S04 MARTe Debug ACTIVE**, **4) S06 Core**, **5) S06 MARTe Debug Idle**, **6) S06 MARTe Debug ACTIVE**,
-   or **0) Back**. Use **7) Comparative Statistics** for the separate
-   comparison workflow above.
-   The original Core path is unchanged, including its informational
-   NumPy/Matplotlib dependency checks; missing imports never install anything.
-2. Choose a completed local campaign. S04 and S06 Core use their central
-   registration. S06 Debug IDLE and ACTIVE each use the separately authenticated
-   external results registration of their installed producer. New
-   names include scenario, UTC start time, seconds per run, run count, and
-   profile: `S04_CORE_20261119T075507Z_8X3_TEST_7ff86ec7` or
-   `S04_DEBUG_IDLE_20261119T075600Z_8X10_TEST_e5a44728`.
-   `8X3` means three runs of eight seconds each. The purpose (DEVELOPMENT,
-   ACCEPTANCE, AD_HOC_TEST) is recorded in metadata, not in the name.
-   Previously created campaign folders retain their original names.
-
-   S04 Core and S04 Debug Idle campaigns appear after their execution, without
-   private copies or any environment configuration. Debug Idle accepts only
-   Standalone V2 campaigns recorded for this installation, and its native
-   validator decides admission after confirmation. Imported/historical data are
-   excluded from this student workflow. S06 Core and S06 Debug IDLE retain
-   their own independently authenticated scientific admissions. Optionally set `STATISTICS_H4_PYTHON`
-   for an existing Python interpreter with Statistics dependencies.
-3. Choose `1` for one RUN (JSON and chart when supported), `2` for a whole
-   CAMPAIGN (JSON and chart when supported), or **`3` for a whole CAMPAIGN
-   (JSON + PDF)**. Confirm with `y`, or cancel with `0`/`n`.
-4. Report locations depend on the selected source. See
-   [Statistics in Benchmark+](STATISTICS_IN_MENU.md) for the report directories.
-   In S04 Debug Idle mode 2, if Poppler, desktop and TTY are available, the
-   unmodified H4 PDF supplies one campaign image and one run image at a time;
-   close the image and press Enter before selecting another run. In mode 3 a
-   successful PDF can request opening through `/usr/bin/xdg-open`.
-5. Benchmark+ returns to its menu regardless of the Statistics CLI outcome;
-   check the actual `STATISTICS_CLI_RC` and PDF status in the output.
-
-NumPy and Matplotlib are required for charts and PDFs, but are **not installed
-by this candidate**. Debug Idle chart previews optionally require Poppler
-(`pdftotext`, `pdftoppm`), `xdg-open`, desktop and an interactive terminal. The preflight is only an import check, not full machine
-qualification. JSON-only analysis can use Python's standard library.
-
-## Safety and scope
-
-The results directory must be physically separate from the extracted source and
-installation. Option 17 can register an existing safe folder for central
-Core/S04 results; it does not migrate
-or modify old runs. Do not edit the registration file manually.
-
-Known MARTe2 `pthread_mutex_destroy`/EventSem/RealTimeApplication shutdown
-warnings remain open. A successful functional analysis does **not** certify
-real-time performance. No REAL/CODAC/Golden target is involved or authorized.
-GitHub access was observed on 7 December; Gitea access and formal redistribution/licensing clearance are separate. Clean-machine and real-time qualification remain open.
-
-## S05 Core student-readable scenario names (local integration)
-
-New S05 scenarios are saved as `S05_CORE_N3_M2_P2_SEED222_C1000_F333_D2_211120261345` (DDMMYYYYHHMM local creation time). The seven actual inputs are always shown. If created again in the same minute, a suffix such as `_01` prevents overwrites. Historical `S05_` hash-named archives remain accessible and are not renamed; the original internal digest continues to identify reproducible scientific parameters. S06 uses the same verified S05 archives.
-
-## Use S05 MARTe Debug IDLE (option 11)
-
-Choose **11** from the main Benchmark+ menu. The authenticated standalone S05
-menu offers **1) Create S05 scenario**, **2) Run S05 scenario**,
-**3) S05 help** and **0) Exit**. Creating a scenario uses the seven parameters
-N, M, P, SEED, FREQ, DURATION and CONST_VALUE, and requires confirmation.
-Running a scenario requires a separate explicit confirmation and a profile:
-MINIMAL, TEST or DIAGNOSTIC. The original R1.2.1 validator evaluates every
-run; an exit code by itself does not prove scientific success.
-
-This is **not** S05 Core (option 10) and **not** S06 Debug IDLE (option 14).
-S05 R1.2.1 uses a private bundled runtime and writes to its own external `S05_DEBUG_IDLE` directory under the registered central results root. Option 17 refuses changes after private results registration. Do not relocate the installed suite after the
-first use. Use the original menu for help and inspect
-`docs/S05_DEBUG_IDLE_R121_INTEGRATION.md` for host restrictions and evidence
-limits. R1.2.1 DIAGNOSTIC has a previous standalone Ubuntu scientific PASS,
-with a known shutdown anomaly. The 7 December integrated DIAGNOSTIC run also passed data verification with a known shutdown anomaly after an existing results namespace collision was resolved with a fresh root. MINIMAL/TEST are not demonstrated by this new observation. Real-time performance is NOT QUALIFIED.
-
-For option **16 → 3**, the three original modes (one run/whole campaign JSON
-plus charts, or whole campaign JSON plus PDF), native R4.2-B authentication,
-RAW BIN/CSV checks and desktop viewer limits are documented in
-`STATISTICS_IN_MENU.md`. Later local integrated tests exercised all six sources and both comparative formats; the 7 December logs alone did not establish those tests. No measurement eligibility or RT qualification.
-
-## S06 MARTe Debug ACTIVE (15)
-
-Exploratory SEMANTIC route, original four-option console. Results are external under `S06_DEBUG_ACTIVE`. See the [complete guide](BENCHMARK_PLUS_COMPLETE_USER_GUIDE.md) and `S06_DEBUG_ACTIVE_R13_INTEGRATION.md`. The later local S06 ACTIVE campaign accepted three of three exploratory runs with zero official S05 passes and three known shutdown anomalies; see the exact example in the complete guide. CycleTime MONITOR remains a known debugger limitation: choose TRACE + VALUE on CycleTime in that exercised plan. The targeted owned-zombie closeout correction does not waive ownership or evidence checks. S06 retains `Start benchmark? [y/N]:`.
-
-## Current ordinary S05 Debug ACTIVE (option 12)
-
-After the plan review select `1` for technical checks, `p` to prepare offline or `0` to cancel. Only explicit `y` at `Start simulation? [y/N]:` after checks authorizes one local run. Historical restricted routes retain separate confirmations. Read the complete guide for the CycleTime limitation, applicable FORCE-aware validation, `NOT REQUESTED` versus `INCOMPLETE`, resource coverage and STOP/closeout rules. Do not retry automatically.
+**Next reading:** [Complete guide](BENCHMARK_PLUS_COMPLETE_USER_GUIDE.md) · [Requirements](R4_REQUIREMENTS.md) · [Known issues](R4_KNOWN_ISSUES.md) · [Statistics](STATISTICS_IN_MENU.md) · [Notices](R4_NOTICES.md).
