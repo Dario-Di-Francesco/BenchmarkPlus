@@ -17,7 +17,7 @@ import sys
 # SHA of the UNMODIFIED R4.2-B source manifest shipped inside the English
 # portable student R1 candidate. A matching user-supplied manifest alone is
 # never trusted: its own bytes must first match this independently pinned SHA.
-R42B_MANIFEST_SHA256 = 'f52b0dd17b90ee8a3e9aad81cd45ba7e53d8460dc9bf56512fd5dc5680ff1669'
+R42B_MANIFEST_SHA256 = '3b2e0c04d8ed6b4555e0be032c8e827bd9f9dffde172d85ba975f76c95e3b6a3'
 REQUIRED = frozenset({
     'S04_ACTIVE/s04h4_active_validator_v2.py',
     'S04_ACTIVE/s04h4_validator_v2.py',
@@ -140,6 +140,84 @@ def _source_snapshot(paths, old):
     return {str(path): sha(old.regular(path)) for path in paths}
 
 
+def _require_absent(path):
+    """An unrequested FORCE file must not exist, including a dangling link."""
+    try:
+        path.lstat()
+    except FileNotFoundError:
+        return
+    raise ActiveError('UNREQUESTED_FORCE_EVIDENCE_PRESENT')
+
+
+def _operation_evidence(plan, official, controller, force_file, old):
+    """Project authenticated native results; absence never excuses requested FORCE.
+
+    Call only after native admission and the saved controller/official digests.
+    The native validator remains the authority for scientific validity.
+    """
+    requested = plan['configuration']['force_values']
+    require(type(requested) is dict, 'ACTIVE_FORCE_PLAN_INVALID')
+    needs_force = bool(requested)
+    features = official.get('requested_features')
+    require(type(features) is dict and features.get('force') is needs_force,
+            'ACTIVE_FORCE_REQUEST_DISAGREES')
+    old_science = controller.get('original_h4_scientific_status')
+    if needs_force:
+        force = old.get_json(force_file)
+        require(type(force) is dict and force == controller.get('force_result'),
+                'ACTIVE_FORCE_EVIDENCE_DISAGREES')
+        require(type(old_science) is dict and type(old_science.get('overall_status')) is str,
+                'LEGACY_SCIENTIFIC_STATUS_MISSING')
+        # Preserve the original FORCE report projection and native checks.
+        monitor = force.get('monitor_observation') or {}
+        trace = force.get('trace_observation') or {}
+        counts = trace.get('counts') or {}
+        restoration_status = force.get('restoration_status', 'UNKNOWN')
+        restoration_verified = force.get('restoration_verified') is True
+        closeout = force.get('private_session_closeout') or {}
+        trace_count_basis = 'FORCE_TRACE_COUNTS' if features.get('trace') else 'NOT_REQUESTED'
+    else:
+        _require_absent(force_file)
+        require(controller.get('force_result') is None and
+                official.get('force_values_verified_in_file') == {},
+                'UNREQUESTED_FORCE_EVIDENCE_PRESENT')
+        force = {}
+        # These fields belong to the baseline (non-FORCE) controller result.
+        monitor = controller.get('monitor_result') or {}
+        trace = controller.get('trace_result') or {}
+        counts = trace.get('udp_entries_after_last_ack') or {}
+        restoration_status = 'NOT_REQUESTED'
+        restoration_verified = None
+        closeout = controller.get('private_session_closeout') or {}
+        trace_count_basis = 'BASELINE_UDP_ENTRIES_AFTER_LAST_ACK' if features.get('trace') else 'NOT_REQUESTED'
+    if old_science is None:
+        # Do not synthesize a legacy scientific verdict from H4_ACTIVE_PASS.
+        legacy_status = legacy_crosscheck = 'NOT_RECORDED'
+    else:
+        require(type(old_science) is dict and type(old_science.get('overall_status')) is str,
+                'LEGACY_SCIENTIFIC_STATUS_INVALID')
+        legacy_status = old_science['overall_status']
+        legacy_crosscheck = old_science.get('crosscheck_status', 'UNKNOWN')
+    return {
+        'force_requested': needs_force,
+        'legacy_scientific_status': legacy_status,
+        'legacy_crosscheck_status': legacy_crosscheck,
+        'restoration_status': restoration_status,
+        'restoration_verified': restoration_verified,
+        'closeout_status': closeout.get('status', 'UNKNOWN'),
+        'force_values': force.get('values_requested') or {},
+        'verified_force_values_in_file': official.get('force_values_verified_in_file') or {},
+        'monitor_samples_by_signal': monitor.get('samples_by_signal') or {},
+        'trace_observations_by_signal': counts,
+        'trace_count_basis': trace_count_basis,
+        'force_ack_count': len(force.get('force_acks') or []),
+        'unforce_ack_count': len(force.get('unforce_acks') or []),
+        'monitor_period_ms': monitor.get('period_ms'),
+        'monitor_period_accuracy_validated': monitor.get('period_accuracy_validated') is True,
+        'trace_real_time_validated': trace.get('real_time_validated') is True,
+    }
+
+
 def acquire(results_root, campaign_id, producer_root):
     root = physical_dir(results_root)
     require(bool(_ID.fullmatch(campaign_id)), 'ACTIVE_CAMPAIGN_ID_INVALID')
@@ -174,6 +252,7 @@ def acquire(results_root, campaign_id, producer_root):
     paths = [campaign / name for name in ('campaign.json', 'prepared_plan.json',
                                           'orchestration_summary.json', 'manifest.sha256')]
     rows = []
+    absent_force_files = []
     for idx in range(1, count + 1):
         base = campaign / f'run_{idx:03d}'
         receipt = old.get_json(base / 'receipt.json')
@@ -184,8 +263,6 @@ def acquire(results_root, campaign_id, producer_root):
         force_file = evidence / 'h4_i12_force_result.json'
         official = module.old.get_json(official_file)
         controller = module.old.get_json(controller_file)
-        force = module.old.get_json(force_file)
-        require(force == controller.get('force_result'), 'ACTIVE_FORCE_EVIDENCE_DISAGREES')
         require(sha(old.regular(official_file)) == saved['official_sha256'] and
                 sha(old.regular(controller_file)) == saved['controller_sha256'],
                 'ACTIVE_REPORT_DIGEST_MISMATCH')
@@ -194,14 +271,9 @@ def acquire(results_root, campaign_id, producer_root):
                 saved.get('verdict') == 'H4_ACTIVE_PASS' and
                 official.get('verdict') == 'H4_ACTIVE_PASS',
                 'ACTIVE_RUN_VERDICT_MISMATCH')
-        old_science = controller.get('original_h4_scientific_status')
-        require(type(old_science) is dict and type(old_science.get('overall_status')) is str,
-                'LEGACY_SCIENTIFIC_STATUS_MISSING')
-        monitor = force.get('monitor_observation') or {}
-        trace = force.get('trace_observation') or {}
-        counts = monitor.get('samples_by_signal') or {}
-        trace_counts = trace.get('counts') or {}
-        for group in (counts, trace_counts):
+        observation = _operation_evidence(plan, official, controller, force_file, old)
+        for group in (observation['monitor_samples_by_signal'],
+                      observation['trace_observations_by_signal']):
             require(type(group) is dict and len(group) <= 64, 'ACTIVE_SIGNAL_MAP_INVALID')
             for signal, samples in group.items():
                 require(type(signal) is str and len(signal) <= 160 and
@@ -211,34 +283,26 @@ def acquire(results_root, campaign_id, producer_root):
             'index': idx,
             'active_verdict': saved['verdict'],
             'active_verification': saved['status'],
-            'legacy_scientific_status': old_science['overall_status'],
-            'legacy_crosscheck_status': old_science.get('crosscheck_status', 'UNKNOWN'),
-            'restoration_status': force.get('restoration_status', 'UNKNOWN'),
-            'restoration_verified': force.get('restoration_verified') is True,
-            'closeout_status': (force.get('private_session_closeout') or {}).get('status', 'UNKNOWN'),
+            **observation,
             'measurement_eligibility': receipt.get('measurement_eligibility'),
             'rt_qualification': official.get('rt_qualification'),
             'same_cycle': official.get('same_cycle'),
-            'force_values': force.get('values_requested') or {},
-            'verified_force_values_in_file': official.get('force_values_verified_in_file') or {},
-            'monitor_samples_by_signal': counts,
-            'trace_observations_by_signal': trace_counts,
-            'force_ack_count': len(force.get('force_acks') or []),
-            'unforce_ack_count': len(force.get('unforce_acks') or []),
-            'monitor_period_ms': monitor.get('period_ms'),
-            'monitor_period_accuracy_validated': monitor.get('period_accuracy_validated') is True,
-            'trace_real_time_validated': trace.get('real_time_validated') is True,
             'binary_records_reported': (official.get('binary') or {}).get('records'),
             'official_sha256': saved['official_sha256'],
             'controller_sha256': saved['controller_sha256'],
         })
         paths.extend([base / 'receipt.json', base / 'validation.json',
-                      official_file, controller_file, force_file])
+                      official_file, controller_file])
+        if observation['force_requested']:
+            paths.append(force_file)
+        else:
+            absent_force_files.append(force_file)
     fingerprints = _source_snapshot(paths, old)
     return {'producer': Path(producer_root).absolute(), 'root': root,
             'campaign': campaign, 'meta': meta, 'summary': summary,
             'plan': plan, 'rows': rows, 'native': native,
             'module': module, 'fingerprints': fingerprints,
+            'absent_force_files': tuple(absent_force_files),
             'manifest_sha256': fingerprints[str(campaign / 'manifest.sha256')],
             'campaign_json_sha256': fingerprints[str(campaign / 'campaign.json')]}
 
@@ -251,5 +315,7 @@ def recheck(context):
     except Exception as exc:
         raise ActiveError('NATIVE_ACTIVE_RECHECK_FAILED') from exc
     require(current == context['native'], 'ACTIVE_VALIDATOR_RESULT_CHANGED')
+    for path in context['absent_force_files']:
+        _require_absent(path)
     if _source_snapshot((Path(path) for path in context['fingerprints']), context['module'].old) != context['fingerprints']:
         raise ActiveError('ACTIVE_INPUT_CHANGED_BEFORE_PUBLICATION')

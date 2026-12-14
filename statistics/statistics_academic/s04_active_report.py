@@ -50,11 +50,13 @@ def build_report(context, raw):
             'csv_sha256': item['csv_sha256'],
             'active_verdict': verified['active_verdict'],
             'legacy_h4_scientific_status': verified['legacy_scientific_status'],
+            'force_requested': verified['force_requested'],
             'restoration_status': verified['restoration_status'],
             'restoration_verified': verified['restoration_verified'],
             'closeout_status': verified['closeout_status'],
             'monitor_counts': verified['monitor_samples_by_signal'],
             'trace_counts': verified['trace_observations_by_signal'],
+            'trace_count_basis': verified['trace_count_basis'],
             'monitor_period_ms_configured': verified['monitor_period_ms'],
             'force_values': verified['force_values'],
             'force_values_verified_in_file': verified['verified_force_values_in_file'],
@@ -69,7 +71,7 @@ def build_report(context, raw):
                    'native_validation': context['native']['status'],
                    'manifest_sha256': context['manifest_sha256'],
                    'producer_manifest_sha256':
-                   'f52b0dd17b90ee8a3e9aad81cd45ba7e53d8460dc9bf56512fd5dc5680ff1669',
+                   '3b2e0c04d8ed6b4555e0be032c8e827bd9f9dffde172d85ba975f76c95e3b6a3',
                    'origin_independently_attested': 'NO'},
         'scope': {'runs_requested': context['native']['runs_requested'],
                   'runs_validated': context['native']['runs_validated'],
@@ -197,12 +199,14 @@ def write_pdf(stream, report, raw, json_sha256):
                 pages.text('Run ' + str(info['index']).zfill(3) + ' | RAW + ACTIVE evidence', [
                     'Original H4 scientific diagnostic: ' + info['legacy_h4_scientific_status'],
                     'Authoritative ACTIVE functional verdict: ' + info['active_verdict'],
-                    'Restoration verified: ' + str(info['restoration_verified']),
+                    'Restoration verified: ' + (str(info['restoration_verified']) if
+                         info['force_requested'] else 'NOT_REQUESTED'),
                     'Closeout: ' + info['closeout_status'],
                     'Monitor configured period (accuracy NOT verified): ' +
                          str(info['monitor_period_ms_configured']) + ' ms',
                     'MONITOR observations: ' + str(info['monitor_counts']),
                     'TRACE observations: ' + str(info['trace_counts']),
+                    'TRACE count basis: ' + info['trace_count_basis'],
                     'FORCE requested: ' + str(info['force_values']),
                     'FORCE verified in file: ' + str(info['force_values_verified_in_file']),
                     'FileWriter BIN SHA-256: ' + info['binary_sha256'],

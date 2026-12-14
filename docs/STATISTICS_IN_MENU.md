@@ -94,6 +94,8 @@ foreign, changed or inconsistent input and compares genuine FileWriter BIN/CSV
 records field by field. No historical RAW fixture is installed or used for
 admitting new local student campaigns.
 
+**R4.2 S04 ACTIVE Statistics:** a valid plan without FORCE does not produce `h4_i12_force_result.json`. The adapter requires consistency with the saved plan and native verdict, and rejects unexpected FORCE evidence; it reads baseline MONITOR/TRACE/closeout results and shows restoration as `NOT_REQUESTED`. For a FORCE plan, the original FORCE evidence remains mandatory and verified. Do not create a dummy journal, move a campaign or weaken an admission gate. Produce and analyse campaigns using their matching registered installation. The same admission applies when these S04 ACTIVE results are used by Comparative Statistics.
+
 The three original Statistics modes are preserved:
 
 1. **One run — JSON + four-panel charts**, including a descriptive raw timeline.

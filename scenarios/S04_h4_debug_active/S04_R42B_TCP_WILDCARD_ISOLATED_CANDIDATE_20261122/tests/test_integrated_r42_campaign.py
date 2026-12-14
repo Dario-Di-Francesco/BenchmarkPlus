@@ -24,6 +24,72 @@ from s04h4_r42_campaign import main, verify_environment
 class FauxTTY:
     def isatty(self): return True
 
+class TraceOffLifecycleTests(unittest.TestCase):
+    """Synthetic protocol tests; no socket, native process or real timer."""
+    def setUp(self):
+        self.h4 = load_owner()
+        self.selected = {f'ddb1.{n}': ('HelloWorldApp.Data.DDB1.' + n, i)
+                         for i, n in enumerate(self.h4.SIGNAL_CATALOG)}
+
+    def exercise(self, count, *, now=0.0, duration=20, early_exit=False, bad_ack=None):
+        from unittest.mock import Mock
+        h4=self.h4
+        capture=Mock(); process=Mock(); control=Mock(); replies=Mock(); view=Mock()
+        keys=tuple(self.selected)[:count]
+        clock=[now]; sent=[]; logged=[]; disarmed=[]
+        process.poll.side_effect=lambda: 0 if early_exit and clock[0]>=0.5 else None
+        capture.runner_done.is_set.return_value=False
+        capture.live_preview.disarm.side_effect=lambda: disarmed.append(clock[0])
+        control.sendall.side_effect=lambda data: sent.append((clock[0], data))
+        def ack():
+            if bad_ack==len(sent): raise h4.ProtocolError('synthetic bad TRACE ACK')
+        replies.trace_ack.side_effect=ack
+        view.show.side_effect=lambda line: logged.append(line)
+        error=None
+        with patch.object(h4.time,'monotonic',side_effect=lambda:clock[0]), \
+             patch.object(h4.time,'sleep',side_effect=lambda s:clock.__setitem__(0,clock[0]+s)):
+            try:
+                h4.i11_finish_trace_without_monitor_or_force(capture,process,control,replies,
+                       self.selected,keys,view,0.0,duration)
+            except h4.ProtocolError as exc: error=str(exc)
+        return keys,sent,logged,disarmed,error
+
+    def test_trace_off_one_two_three_and_all_five(self):
+        for count in (1,2,3,5):
+            with self.subTest(count=count):
+                keys,sent,logged,disarmed,error=self.exercise(count)
+                self.assertIsNone(error)
+                self.assertEqual([x[1] for x in sent],[("TRACE "+self.selected[k][0]+" 0 1\n").encode() for k in keys])
+                self.assertEqual(logged,['TRACE OFF ACK '+k for k in keys])
+                self.assertTrue(all(18.49<=ts<20 for ts,_ in sent))
+                self.assertEqual(len(disarmed),1)
+
+    def test_late_value_phase_stops_immediately_when_live(self):
+        keys,sent,logged,disarmed,error=self.exercise(2,now=19.0)
+        self.assertIsNone(error);self.assertEqual([x[0] for x in sent],[19.0,19.0])
+        self.assertEqual(len(disarmed),1)
+
+    def test_early_native_exit_never_fabricates_ack(self):
+        keys,sent,logged,disarmed,error=self.exercise(2,early_exit=True)
+        self.assertIn('TRACE_OFF_RUNTIME_ENDED',error)
+        self.assertEqual(sent,[]);self.assertEqual(logged,[]);self.assertEqual(len(disarmed),1)
+
+    def test_partial_ack_refusal_is_not_success_or_retry(self):
+        keys,sent,logged,disarmed,error=self.exercise(3,bad_ack=2)
+        self.assertIn('bad TRACE ACK',error);self.assertEqual(len(sent),2)
+        self.assertEqual(logged,['TRACE OFF ACK '+keys[0]])
+        self.assertEqual(len(disarmed),1)
+
+    def test_existing_combined_stop_helper_exact_command_and_ack(self):
+        from unittest.mock import Mock
+        h4=self.h4; control=Mock(); replies=Mock(); view=Mock()
+        keys=tuple(self.selected)[:2]
+        h4.i11_stop_trace(control,replies,self.selected,keys,view)
+        self.assertEqual(replies.trace_ack.call_count,2)
+        self.assertEqual(control.sendall.call_count,2)
+        self.assertEqual([call.args[0] for call in view.show.call_args_list],['TRACE OFF ACK '+k for k in keys])
+
+
 class IntegratedCandidateTests(unittest.TestCase):
     def setUp(self):
         self.tmp=tempfile.TemporaryDirectory(prefix='s04_integrated_offline_')
@@ -40,7 +106,7 @@ class IntegratedCandidateTests(unittest.TestCase):
     def test_r42b_source_hash_is_pinned(self):
         source=HERE/'S03H4_R42/tools/h4_active_student_one_run_R1_7_INTERACTIVE.py'
         self.assertEqual(hashlib.sha256(source.read_bytes()).hexdigest(),
-                         '1be2aaf0cc4837a4c6c51439d7cafe674d5d3b587bce2e9ebd31472cf82d8049')
+                         '151396c33172faa428f8f55177994373b6ba2c88df6a803d47dd920900f44980')
 
     def test_original_five_signals_and_15_operation_choices(self):
         h4=load_owner()

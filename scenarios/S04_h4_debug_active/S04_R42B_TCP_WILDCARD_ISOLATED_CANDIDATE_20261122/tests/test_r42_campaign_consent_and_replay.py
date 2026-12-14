@@ -62,7 +62,7 @@ class OwnerContractTests(unittest.TestCase):
     def test_original_r42_hash_is_preserved(self):
         original = BASE / 'S03H4_R42/tools/h4_active_student_one_run_R1_7_INTERACTIVE.py'
         self.assertEqual(hashlib.sha256(original.read_bytes()).hexdigest(),
-                         '1be2aaf0cc4837a4c6c51439d7cafe674d5d3b587bce2e9ebd31472cf82d8049')
+                         '151396c33172faa428f8f55177994373b6ba2c88df6a803d47dd920900f44980')
 
     def test_existing_one_run_approval_prompt_is_unchanged(self):
         self.guided_menu()

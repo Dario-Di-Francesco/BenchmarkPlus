@@ -29,9 +29,11 @@ MARTe Debug is a separate component. Existing attribution and notices are
 preserved; no new attribution or ownership statement is made. The recovered
 base sources and I12.R1.3 patch map to the ten DebugService/TCPLogger
 libraries. EUPL references in inherited makefiles alone do not establish
-redistribution permission for the entire component. Applicable terms and
-permission to distribute the binaries and corresponding sources remain to
-be confirmed. This notice does not relicense MARTe Debug.
+redistribution permission for the entire component. The maintainer reported on 28 November 2026 that authorization to redistribute
+MARTe Debug had been obtained. This records the maintainer's declaration; it
+is not independent legal verification or a new licence grant. Preserve the
+applicable third-party terms and original notices. This notice does not
+relicense MARTe Debug.
 
 ## External dependencies and other resources
 
@@ -45,12 +47,25 @@ Preserve and review the applicable third-party notices before release.
 Repository: https://git.ferrarinas.it/dario/BenchmarkPlus
 
 The Benchmark+ source code is included in this package. The corresponding
-MARTe2 and MARTe Debug source companions must be made accessible on this
-repository's release page once the applicable redistribution requirements
-are satisfied. The distribution remains a private candidate pending this
-clearance and the final source/notice review. The functional freeze is
-unchanged. No real-time qualification or public redistribution clearance
-is asserted.
+MARTe2 and MARTe Debug source companions were distributed with the original
+R4 Licensed release; retain access to those original source archives and
+receipts on the repositories and preserve applicable source/notice
+obligations. The R4.2 corrections and final documentation packaging do not
+change the 45 packaged ELF files of the tested R4.2 candidate. No replacement
+source companions are included in this update. No independent reproduction
+of the historical builds or legal verification of the authorization is
+claimed. No real-time qualification is asserted.
+
+GitHub repository: https://github.com/Dario-Di-Francesco/BenchmarkPlus
+
+Historical source companion release:
+https://github.com/Dario-Di-Francesco/BenchmarkPlus/releases/tag/r4-licensed
+
+- `BenchmarkPlus_R4_MARTe2_RUNTIME_SOURCES_LICENSED_REVIEW.zip` and receipt
+- `BenchmarkPlus_R4_MARTe_Debug_SOURCE_COMPANION_REVIEW.zip` and receipt
+
+Current availability of those historical assets is not independently checked
+by this documentation update.
 
 Official English licence sources:
 - EUPL 1.2: https://interoperable-europe.ec.europa.eu/sites/default/files/custom-page/attachment/2020-03/EUPL-1.2%20EN.txt

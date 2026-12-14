@@ -1,6 +1,6 @@
 # Benchmark+ — Student Quick Start
 
-> **Documentation update — 13 December 2026 (R4.1).** The targeted DISCOVER and cross-Python scientific metadata compatibility corrections were validated in the eight native follow-up runs described in the operating-domain section. This evidence is limited to the exercised configurations. Other procedural walkthroughs retain the 12 December technical reference unless stated otherwise. Use the guide matching your installed version. No official ACTIVE PASS or real-time qualification is implied.
+> **Documentation update — 14 December 2026 (R4.2).** This revision incorporates the acknowledged TRACE OFF correction in S03-H4/S04 ACTIVE and the S04 ACTIVE Statistics correction for sessions without FORCE. The reported functional test programme completed 295 native runs across two R4.2 candidates (223 on TRACE-only; 72 on TRACE + Statistics), 22 Statistics/Comparative analyses and one expected non-native refusal. The release packaging updates documentation and its integrity pins only. No official ACTIVE PASS or real-time qualification is implied.
 
 **Goal:** start with no Benchmark+ installation, obtain the approved distribution, install it, verify your computer and run one introductory S01 scenario. You do not need to compile MARTe2, use the debugger, or read the whole manual first. The [complete student guide](BENCHMARK_PLUS_COMPLETE_USER_GUIDE.md) covers every later operation.
 
@@ -33,7 +33,7 @@ sudo apt install curl unzip python3 python3-numpy python3-matplotlib iproute2 ut
 
 ## 2. Download the correct two files
 
-Open the project's [GitHub Releases](https://github.com/Dario-Di-Francesco/BenchmarkPlus/releases) or the distribution location explicitly approved by the maintainer. Select the executable distribution ZIP and its **matching ZIP SHA-256 receipt** for the approved release. Do not download the automatically generated `Source code (zip)` as a substitute. The MARTe2 and MARTe Debug source companions are optional for inspection; you do not need them for a first run. The R4.1 executable prepared for this guide is `BENCHMARK_PLUS_R41_FINAL_CANDIDATE_20261213.zip` with its matching `.zip.sha256` receipt. Use only a maintainer-approved distribution location; stop if the approved matching pair is unavailable. The earlier `r4-final` release is a different revision.
+Open the project's [GitHub Releases](https://github.com/Dario-Di-Francesco/BenchmarkPlus/releases) or [GitFerrari Releases](https://git.ferrarinas.it/dario/BenchmarkPlus/releases). Select `BENCHMARK_PLUS_R42_FINAL_CANDIDATE_20261214.zip` and its **matching ZIP SHA-256 receipt** from the maintainer-approved R4.2 release (planned tag `r4.2-final`). Do not download the automatically generated `Source code (zip)` as a substitute. The MARTe2 and MARTe Debug source companions remain optional for student inspection; you do not need them to install and run the benchmark. Stop if the approved matching pair is unavailable.
 
 Keep the installation and evidence private. All relevant physical paths, including HOME, must satisfy F02 (ASCII letters, digits, spaces, dots, underscores and hyphens; no symlink aliases or unsafe path components). Use a fresh workspace for every new installation.
 
@@ -156,6 +156,8 @@ The S05/S06 ACTIVE workflows use the prudential geometry. In the 12 December ref
 ### Safe student advice
 
 For first learning experiments, begin with Core and small values, then use a **MINIMAL** profile and a small observation plan for ACTIVE. One useful coordinate example is N=M=P=5 and FREQ=22 Hz (33 recorded signals). In the R4.1 follow-up, this coordinate was exercised successfully in eight specific ACTIVE runs (two S05 and six S06, across MINIMAL and TEST). The preceding R4 attempts at 22 Hz also included technical stops/refusals; the newer results do not erase them or guarantee other operation plans. The example is not an instruction to reproduce the full 33-signal native validation plan.
+
+The R4.2 STRESS programme also completed both MINIMAL and TEST on S05 and S06 at 33 signals / 170 Hz and 171 signals / 99 Hz. S06 correctly refused 33 signals / 200 Hz without running MARTe2. Start with smaller workloads, keep the same admission rules, and do not infer real-time qualification from these results. CycleTime TRACE + VALUE was exercised; its MONITOR limitation remains.
 
 Read the [operating-domain chart and interpretation](BENCHMARK_PLUS_COMPLETE_USER_GUIDE.md#nominal-operating-domain-prudential-region-and-temporal-feasibility) before designing your own ACTIVE experiment.
 

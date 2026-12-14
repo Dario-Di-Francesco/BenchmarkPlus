@@ -2063,6 +2063,38 @@ def i11_extend_trace_preview(capture, process, run_started_at, duration_s):
     # A UI-only wait: caller retains original scientific evidence checks.
 
 
+def i11_stop_trace(control, replies, selected, trace_keys, student_view):
+    """Use the existing TRACE state=0 command and require the real unique ACK."""
+    for key in trace_keys:
+        control.sendall(("TRACE " + selected[key][0] + " 0 1\n").encode("utf-8"))
+        replies.trace_ack()
+        student_view.show("TRACE OFF ACK " + key)
+
+
+def i11_finish_trace_without_monitor_or_force(capture, process, control, replies,
+                                               selected, trace_keys, student_view,
+                                               run_started_at, duration_s):
+    """Keep the observation open, reserving time before nominal launcher expiry.
+
+    Launcher t0 precedes the native timer, so the deadline is conservative.
+    The reserve is scheduling headroom, not a timing guarantee or new PASS
+    criterion. A missing ACK, premature exit or invalid UDP still fails closed.
+    """
+    reserve_s = max(1.5, 0.5 + len(trace_keys) * IO_TIMEOUT_S)
+    deadline = run_started_at + duration_s - reserve_s
+    try:
+        while not capture.runner_done.is_set() and process.poll() is None:
+            remaining = deadline - time.monotonic()
+            if remaining <= 0:
+                break
+            time.sleep(min(0.05, remaining))
+        if capture.runner_done.is_set() or process.poll() is not None:
+            raise ProtocolError("TRACE_OFF_RUNTIME_ENDED_BEFORE_ACK")
+        i11_stop_trace(control, replies, selected, trace_keys, student_view)
+    finally:
+        capture.live_preview.disarm()
+
+
 def check_value_original_h4_evidence(capture, launcher_rc, runs_root, plan):
     """Separate VALUE-only gate for the *existing* original H4 validator.
 
@@ -2886,10 +2918,7 @@ def run_i10(args):
                     # Disable *before* MONITOR to avoid untagged UDP origins
                     # and to preserve original TRACE scientific semantics.
                     try:
-                        for key in requested["trace"]:
-                            control.sendall(("TRACE " + selected[key][0] + " 0 1\n").encode("utf-8"))
-                            replies.trace_ack()
-                            student_view.show("TRACE OFF ACK " + key)
+                        i11_stop_trace(control, replies, selected, requested["trace"], student_view)
                     finally:
                         trace_stopped_at = time.monotonic()
                         capture.live_preview.disarm()
@@ -3004,6 +3033,13 @@ def run_i10(args):
                     else:
                         value_checks, value_failures = i11_request_values(
                             replies, control, requested["value"], selected, events, student_view)
+                if "trace" in features and not ({"monitor", "force"} & features):
+                    # No later phase will disable TRACE in this branch. Retain the
+                    # TRACE/VALUE ordering and stop before the owned runtime exits.
+                    i11_finish_trace_without_monitor_or_force(
+                        capture, process, control, replies, selected, requested["trace"],
+                        student_view, t0, plan["duration_s"])
+                    trace_stopped_at = time.monotonic()
                 # FORCE is deliberately maintained through all requested
                 # TRACE, VALUE and MONITOR observation phases. Release only
                 # when each phase is complete, before the owned launcher exits.
@@ -3107,6 +3143,9 @@ def run_i10(args):
             else:
                 trace_result = build_result(trace_capture, trace_selected, t0, events, launcher_rc,
                                             runs_root, subset_plans["trace"])
+                if not ({"monitor", "force"} & features):
+                    trace_result["trace_off"] = ("ACKNOWLEDGED" if trace_stopped_at is not None
+                                                 else "NOT_VERIFIED")
         h4_info, h4_failures = check_value_original_h4_evidence(capture, launcher_rc, runs_root, plan)
         monitor_result = None
         if "monitor" in features:

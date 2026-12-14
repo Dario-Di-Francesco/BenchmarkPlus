@@ -1,8 +1,16 @@
 # Benchmark+ — Academic framework for MARTe2
 
-> **Documentation update — 13 December 2026 (R4.1).** The targeted DISCOVER and cross-Python scientific metadata compatibility corrections were validated in the eight native follow-up runs described in the operating-domain section. This evidence is limited to the exercised configurations. Other procedural walkthroughs retain the 12 December technical reference unless stated otherwise. Use the guide matching your installed version. No official ACTIVE PASS or real-time qualification is implied.
+> **Documentation update — 14 December 2026 (R4.2).** This revision incorporates the acknowledged TRACE OFF correction in S03-H4/S04 ACTIVE and the S04 ACTIVE Statistics correction for sessions without FORCE. The reported functional test programme completed 295 native runs across two R4.2 candidates (223 on TRACE-only; 72 on TRACE + Statistics), 22 Statistics/Comparative analyses and one expected non-native refusal. The release packaging updates documentation and its integrity pins only. No official ACTIVE PASS or real-time qualification is implied.
 
 Benchmark+ helps students generate, execute and analyse reproducible MARTe2 workloads on an authorized local Ubuntu workstation. It bundles the runtime and validators, so you can learn the benchmark without compiling or separately installing MARTe2. Functional and semantic results, Debug observations and descriptive statistics are distinct from real-time qualification.
+
+## R4.2 Final — 14 December 2026
+
+- S03-H4/S04 ACTIVE: the existing acknowledged TRACE OFF path also completes when TRACE is requested without MONITOR or FORCE.
+- S04 ACTIVE Statistics and Comparative: no-FORCE campaigns are admitted using the appropriate native evidence; FORCE-specific evidence remains mandatory when requested.
+- Reported functional programme: **295/295 native runs** (223 on the TRACE correction candidate, 72 on TRACE + Statistics), **22/22 Statistics/Comparative analyses**, **24/24 STRESS runs** included in the native total, and **1/1 expected non-native refusal**.
+
+No runtime binaries, functional algorithms, admission rules or scientific validators were changed during final documentation packaging. Known shutdown anomalies remain; real-time performance is not qualified. See the [complete guide](docs/BENCHMARK_PLUS_COMPLETE_USER_GUIDE.md) and [known issues](docs/R4_KNOWN_ISSUES.md).
 
 ## Start here
 
@@ -59,6 +67,8 @@ This figure combines the authenticated historical S05 exploratory catalog (25 ob
 
 **R4.1 targeted native validation — 33 recorded and selected signals, 22 Hz.** The common workload used N=M=P=5, SEED=222, CONST_VALUE=222 and DURATION=20 s. The reported results are S05 ACTIVE MINIMAL 1/1, S05 ACTIVE TEST 1/1, S06 ACTIVE MINIMAL 3/3 and S06 ACTIVE TEST 3/3: **8/8 exploratory completions**, each with `EXPLORATORY_COMPLETE`, `CLEAN` closeout and `PASS_BOUNDED_TRANSITIONS`. In total, 18,322 samples were recorded, 549,660 values checked by the dynamic validator, zero incompatible values reported and 230/230 FORCE/restoration operations verified. Both targeted corrections succeeded in these configurations; all 45 original runtime ELF identities remained unchanged. Earlier R4 DISCOVER stops and campaign metadata refusal remain part of the evidence. See the complete guide for the separate version-specific results and limitations.
 
+**R4.2 STRESS:** S05 and S06 each completed 12 exploratory functional runs, including 33 recorded signals / 170 Hz and 171 recorded signals / 99 Hz in MINIMAL and TEST. S06 correctly refused 33 / 200 Hz without native execution. These are additional reported observations; the historical figure is intentionally unchanged.
+
 The operating-domain figure is an **advisory and documentary tool only**. It is **not** a guarantee of successful execution, scientific qualification, measurement eligibility, or real-time certification. A configuration outside the green region is not automatically impossible to run. Likewise, historical DISCOVER stops and metadata refusal, and the subsequent R4.1 corrections validated for the exercised configurations, do **not** redefine the prudential boundary.
 
 For a step-by-step student explanation of how to choose `N`, `M`, `P` and `FREQ`, read the **[Student Quick Start](docs/R4_STUDENT_QUICKSTART.md)**. For the full mathematical explanation, the experimental methodology, and the interpretation of S05/S06 evidence, read the **[Complete Student User Guide](docs/BENCHMARK_PLUS_COMPLETE_USER_GUIDE.md)**.
@@ -85,7 +95,7 @@ authorship or ownership is attributed to the Benchmark+ author. See
 [Third-party notices](docs/R4_NOTICES.md) and the [original EUPL 1.1 text](licenses/EUPL-1.1-EN.pdf).
 
 The repositories are [Gitea](https://git.ferrarinas.it/dario/BenchmarkPlus) and
-[GitHub](https://github.com/Dario-Di-Francesco/BenchmarkPlus). The original R4 Licensed executable and both source companion ZIPs with their receipts were downloaded from GitHub on 7 December 2026. This is a historical download reference. The consolidated R4 predecessor was released as `r4-final` on both repositories on 12 December 2026. For R4.1, the prepared executable is `BENCHMARK_PLUS_R41_FINAL_CANDIDATE_20261213.zip` with its matching `.zip.sha256` receipt; use it only from a maintainer-approved distribution location. The R4.1 public tag and asset availability are not asserted by this document. Obtain the maintainer-approved executable ZIP and matching receipt; do not use automatically generated tag source archives. See the complete guide and the unchanged notices for redistribution obligations.
+[GitHub](https://github.com/Dario-Di-Francesco/BenchmarkPlus). The original R4 Licensed executable and both source companion ZIPs with their receipts were downloaded from GitHub on 7 December 2026. R4 and R4.1 are historical revisions. For R4.2, use `BENCHMARK_PLUS_R42_FINAL_CANDIDATE_20261214.zip` and its matching `.zip.sha256` receipt from the maintainer-approved release (planned tag `r4.2-final`). Do not use automatically generated tag source archives. The source companions remain the previously distributed R4 companions; see the [notices](docs/R4_NOTICES.md) for attribution and source availability.
 
 ## Status of the 12 December technical reference
 
@@ -178,7 +188,7 @@ Known MARTe2 shutdown warnings remain open, and real-time performance is NOT
 qualified. The menu word ACCEPTANCE is a preset, not release approval.
 
 All 45 bundled ELF files have documented source/artifact traceability, but
-historical builds were not independently reproduced. GitHub source companion access was observed on 7 December; public availability does not establish comprehensive licence or formal redistribution clearance. See `docs/R4_NOTICES.md`. No new publication or release update is implied by this documentation revision.
+historical builds were not independently reproduced. GitHub source companion access was observed on 7 December. See `docs/R4_NOTICES.md` for the maintainer-reported authorization and continuing source/notice obligations. The public release action is separate from preparing this archive.
 
 
 <details>

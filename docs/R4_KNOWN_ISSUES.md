@@ -1,6 +1,14 @@
 # Known issues and qualification limits
 
-## Current limitations and observed outcomes (12 December 2026)
+## R4.2 current status (14 December 2026)
+
+- The acknowledged TRACE OFF correction for S03-H4/S04 ACTIVE and the no-FORCE Statistics correction for S04 ACTIVE are included. Missing acknowledgements, unexpected FORCE evidence and invalid required evidence remain failures.
+- The reported functional programme completed 295/295 native runs across two candidates (223 TRACE-only, 72 TRACE + Statistics), 22/22 Statistics/Comparative analyses and one expected S06 refusal at 33 signals / 200 Hz. STRESS 24/24 is included in the native total. This final package changes documentation and its integrity pins only.
+- All 12 S06 STRESS runs retained `FUNCTIONAL_PASS_KNOWN_SHUTDOWN_ANOMALY` despite CLEAN external closeout. Known internal EventSem / `pthread_mutex_destroy` / RealTimeApplication shutdown messages remain. `campaign.json` may report `native_executed=false` even when native start and run evidence are present; interpret the complete evidence rather than that field alone.
+- The CycleTime MONITOR limitation, unknown RAW timing scale, unverified same-cycle relation and bounded FORCE transitions remain. Static semantic FAIL under intentional FORCE is distinct from dynamic `PASS_BOUNDED_TRANSITIONS`. No official ACTIVE PASS or real-time qualification is claimed.
+- The historical source/notice and publication statements below describe their original checkpoints; refer to [current notices](R4_NOTICES.md).
+
+## Historical limitations and observed outcomes (12 December 2026)
 
 - The original R4 Licensed GitHub download, external/internal integrity checks, installation and Host Check succeeded on 7 December. Gitea access and the final consolidated release assets are not verified; no formal clearance or second-host qualification follows.
 - Reusing a prior results root blocked S05 IDLE (`S05_START_BLOCKED=[Errno 17] File exists`, child RC 3). The operator reported switching to an empty root via option 17; the later DIAGNOSTIC run verified functional/semantic data with a known shutdown anomaly. Choose a distinct empty results root at installation. Option 17 is conditional on no S05/S06 Debug results registration; no migration/deletion.

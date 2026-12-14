@@ -20,7 +20,7 @@ from s04h4_r42_single_verdict_check import json_strict
 
 ORIGINAL = (Path(__file__).resolve().parent.parent / 'S03H4_R42' / 'tools' /
             'h4_active_student_one_run_R1_7_INTERACTIVE.py')
-ORIGINAL_SHA = '1be2aaf0cc4837a4c6c51439d7cafe674d5d3b587bce2e9ebd31472cf82d8049'
+ORIGINAL_SHA = '151396c33172faa428f8f55177994373b6ba2c88df6a803d47dd920900f44980'
 
 
 def load_owner():

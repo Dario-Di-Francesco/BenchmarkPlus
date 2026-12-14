@@ -1,8 +1,8 @@
-# Benchmark+ R4.1 — Complete student user guide
+# Benchmark+ R4.2 — Complete student user guide
 
-**Documentation revision:** 13 December 2026 (R4.1 native validation update) · **Operational walkthrough reference:** 12 December documentary delta, R4 Licensed with consolidated Benchmark+ technical corrections · **Platform:** Ubuntu 22.04.5 LTS, amd64
+**Documentation revision:** 14 December 2026 (R4.2 final documentation) · **Operational walkthrough reference:** 12 December technical reference with the R4.1 and R4.2 targeted corrections · **Platform:** Ubuntu 22.04.5 LTS, amd64
 
-> **Documentation update — 13 December 2026 (R4.1).** The targeted DISCOVER and cross-Python scientific metadata compatibility corrections were validated in the eight native follow-up runs described in the operating-domain section. This evidence is limited to the exercised configurations. Other procedural walkthroughs retain the 12 December technical reference unless stated otherwise. Use the guide matching your installed version. No official ACTIVE PASS or real-time qualification is implied.
+> **Documentation update — 14 December 2026 (R4.2).** This revision incorporates the acknowledged TRACE OFF correction in S03-H4/S04 ACTIVE and the S04 ACTIVE Statistics correction for sessions without FORCE. The reported functional test programme completed 295 native runs across two R4.2 candidates (223 on TRACE-only; 72 on TRACE + Statistics), 22 Statistics/Comparative analyses and one expected non-native refusal. The release packaging updates documentation and its integrity pins only. No official ACTIVE PASS or real-time qualification is implied.
 
 Benchmark+ is an academic framework for generating, executing and analysing MARTe2 workloads. It includes a prebuilt runtime, benchmark scenarios, original validators and Statistics tools. You do not need to compile or separately install MARTe2. The practical route is download → verify → prepare host → install → run selected scenarios → analyse admitted evidence. This guide describes the existing program; it does not extend its functionality or qualify real-time performance.
 
@@ -44,7 +44,7 @@ A **scenario** defines what may be executed. A **run** is one actual execution a
 
 ### Which file?
 
-Obtain the **complete executable distribution ZIP and its matching SHA-256 receipt** from the release or distribution location explicitly approved by the maintainer. The R4.1 executable prepared for this guide is `BENCHMARK_PLUS_R41_FINAL_CANDIDATE_20261213.zip` with its matching `.zip.sha256` receipt. Its public tag and download availability are not asserted here. The earlier `r4-final` release was published on 12 December 2026; it is a separate revision. If you have not received an approved matching pair, stop at this step.
+Obtain the **complete executable distribution ZIP and its matching SHA-256 receipt** from the [GitHub Releases](https://github.com/Dario-Di-Francesco/BenchmarkPlus/releases) or [GitFerrari Releases](https://git.ferrarinas.it/dario/BenchmarkPlus/releases) location approved by the maintainer. The R4.2 executable is `BENCHMARK_PLUS_R42_FINAL_CANDIDATE_20261214.zip` with its matching `.zip.sha256` receipt (planned tag `r4.2-final`). Earlier releases are separate revisions. Stop if the approved matching pair is unavailable.
 
 | Asset | Purpose |
 | --- | --- |
@@ -431,6 +431,33 @@ All eight reported runs achieved `EXPLORATORY_COMPLETE`, `CLEAN` closeout and `P
 
 The earlier R4 individual success, campaign metadata refusal and TEST DISCOVER stop at 33 / 22 Hz are retained with their original classifications. The R4.1 observations establish success of the targeted corrections for the exercised configurations, not universal compatibility, resolution of every DISCOVER failure, an official ACTIVE PASS or real-time qualification. They do not establish native validation for other R4.1 configurations, including the earlier 33 / 55 Hz TEST stops. The historical catalog and prudential frontier are unchanged.
 
+**R4.2 functional validation — 14 December 2026.** The reported test programme completed the following blocks. The first 223 native runs used the TRACE correction candidate; the remaining 72 used the candidate containing both corrections. The final distribution preserves the functional implementation and all 45 ELF files of the latter candidate, updating documentation and its integrity pins only.
+
+| Test block | Native results | Candidate |
+| --- | ---: | --- |
+| REGRESSION | 12/12 | TRACE |
+| LOAD | 12/12 | TRACE |
+| FULL ACTIVE | 160/160 | TRACE |
+| S04 repeated campaigns | 39/39 | TRACE |
+| S04 integrated retest | 9/9 | TRACE + Statistics |
+| S06 repeated campaigns | 39/39 | TRACE + Statistics |
+| S05 STRESS | 12/12 | TRACE + Statistics |
+| S06 STRESS | 12/12 | TRACE + Statistics |
+| **Total** | **295/295** | **223 + 72** |
+
+The programme also reports **22/22 Statistics and Comparative analyses** and the expected non-native S06 refusal at 33 signals / 200 Hz (Q052). The STRESS matrix comprised both MINIMAL and TEST in each family at these six coordinates:
+
+| N | M | P | Recorded signals | Frequency (Hz) | S05 | S06 |
+| ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| 2 | 1 | 2 | 7 | 100 | 2/2 | 2/2 |
+| 5 | 5 | 5 | 33 | 100 | 2/2 | 2/2 |
+| 5 | 5 | 5 | 33 | 170 | 2/2 | 2/2 |
+| 10 | 10 | 10 | 113 | 20 | 2/2 | 2/2 |
+| 20 | 20 | 8 | 171 | 77 | 2/2 | 2/2 |
+| 20 | 20 | 8 | 171 | 99 | 2/2 | 2/2 |
+
+The STRESS plan selected TRACE + VALUE + MONITOR + FORCE on `R_1`, TRACE + VALUE on `S_1` and TRACE + VALUE on `State1_Thread1_CycleTime`. Both compact STRESS evidence exports were checked against their manifests (222/222 and 309/309). Their recorded results show functional success, CLEAN external closeout and dynamic semantic `PASS_BOUNDED_TRANSITIONS`. Static semantic FAIL due to intentional FORCE is retained, and all 12 S06 STRESS runs retain `FUNCTIONAL_PASS_KNOWN_SHUTDOWN_ANOMALY`. Original BINs are not included in the compact exports; the validators were not independently rerun. Earlier test totals are the project record, not new tests of this documentation-only repackaging. These observations supplement the historical figure above; they do not alter its catalog, prudential boundary or any original verdict. They are not a qualified performance envelope, an official ACTIVE PASS or proof of exact intra-cycle order.
+
 The planner separately estimates the time needed by the selected operations, command pacing, restoration and evidence window. A positive temporal margin is only an estimate. A SEMANTIC native window may exceed the nominal duration. Never override a blocked plan.
 
 #### Known CycleTime MONITOR limitation and session closeout
@@ -505,6 +532,8 @@ Choose main `16` then:
 4. Close a directly launched viewer where applicable, or use the printed return prompt. S04 IDLE mode 2 can display a campaign preview and selected run images from the native H4 PDF if Poppler, GUI and TTY are available; close the image and press Enter before choosing another run (Enter at run selection finishes). ACTIVE menus may return to their saved campaign lists; select 0 Back when done. A delegated `xdg-open` viewer request does not guarantee a wait for window closure. Headless output remains saved when publication succeeds. Never change the inputs to make a chart pass.
 
 The original independent verifier is specific to the source: S04 IDLE rechecks complete Standalone V2 native evidence, S04 ACTIVE uses R4.2-B native admission and compares BIN/CSV records, S06 Core and S06 IDLE retain their scientific admissions, S06 ACTIVE preserves native SEMANTIC and functional classifications without asserting official ACTIVE PASS. S04 ACTIVE reports descriptive RAW UINT32, zeros retained, `SAME_CYCLE=NOT_VERIFIED`, no new campaign scientific PASS. The separately identified S06 IDLE dynamic-context/diagram R2 supplement is not included in this suite; do not expect that supplement's features. Later local tests exercised individual Statistics for S04 and S06 (Core/IDLE/ACTIVE); the admitted S06 ACTIVE campaign was also readmitted in a subsequent offline exact-producer check. That does not establish universal compatibility with earlier archived campaigns. S04 ACTIVE uses the current exact producer identity; retain earlier R4 installations/results and analyse them with their corresponding authenticated producer when available. Do not copy, rename, migrate or edit historical evidence or pins to obtain admission.
+
+**R4.2 S04 ACTIVE Statistics:** a valid plan without FORCE does not produce `h4_i12_force_result.json`. The adapter requires consistency with the saved plan and native verdict, and rejects unexpected FORCE evidence; it reads baseline MONITOR/TRACE/closeout results and shows restoration as `NOT_REQUESTED`. For a FORCE plan, the original FORCE evidence remains mandatory and verified. Do not create a dummy journal, move a campaign or weaken an admission gate. Produce and analyse campaigns using their matching registered installation. The same admission applies when these S04 ACTIVE results are used by Comparative Statistics.
 
 Read `STATISTICS_CLI_RC` (S04 Core/IDLE), `STATISTICS_S06_CLI_RC` / `STATISTICS_S06_IDLE_CLI_RC` where applicable, `STATISTICS_S04_ACTIVE_PUBLICATION=PASS` if actually issued, and the published report/receipt. `STATISTICS_PARENT_STATUS=RETURNED_NOT_SCIENTIFIC_PASS` or selection status `RETURNED_RESULT_NOT_SCIENTIFIC_PASS` is an operational return, not a scientific PASS. `NO_CAMPAIGNS`, `CHILD_ERROR` and refusals require diagnosis; check `STATISTICS_SELECTION_STATUS` and the actual source result. The adapter may refuse `REGISTERED_SUITE_ROOT_MISMATCH` when recorded producer/suite identity is not the current installation. Do not edit registration or move authenticated input. See [Statistics in Benchmark+](STATISTICS_IN_MENU.md) for branch-specific detail.
 
@@ -689,7 +718,7 @@ unzip -qn BenchmarkPlus_R4_MARTe_Debug_SOURCE_COMPANION_REVIEW.zip -d "$TEST_ROO
 (cd "$TEST_ROOT/Source Companions/BenchmarkPlus_R4_MARTe_Debug_Sources" && sha256sum --check --quiet SHA256SUMS.txt)
 ```
 
-Read each companion's root README and provenance records. Do not execute historical build scripts or assume portable rebuild instructions; no verified independent rebuild is claimed. Benchmark+-specific original material is licensed under EUPL-1.2 to the extent of the licensor's authority; original third-party attributions and terms remain applicable. MARTe2 source notices refer to EUPL 1.1 or later. No new ownership, authorship or licence grant for MARTe Debug is implied. Applicable comprehensive debugger licence terms and formal redistribution clearance have not been independently established. The package's existing [licence](../LICENSE) and [third-party notices](R4_NOTICES.md) remain authoritative. Public asset access, local functional validation, scientific/RT qualification and any formal approval are distinct matters.
+Read each companion's root README and provenance records. Do not execute historical build scripts or assume portable rebuild instructions; no verified independent rebuild is claimed. Benchmark+-specific original material is licensed under EUPL-1.2 to the extent of the licensor's authority; original third-party attributions and terms remain applicable. MARTe2 source notices refer to EUPL 1.1 or later. No new ownership, authorship or licence grant for MARTe Debug is implied. The maintainer reported on 28 November 2026 that redistribution authorization had been obtained. This does not constitute a new licence grant or independent legal verification. The existing [licence](../LICENSE) and [third-party notices](R4_NOTICES.md) govern the distribution; preserve third-party terms and access to the corresponding source companions. Public asset access, local functional validation, scientific/RT qualification and any formal approval are distinct matters.
 
 ---
 

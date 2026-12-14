@@ -20,5 +20,15 @@
     "scope": "Closeout-only, same correction; original lineage fields are historical",
     "native_validation": "PENDING",
     "elf_change": false
+  },
+  "trace_off_fix_20261214": {
+    "baseline_archive_sha256": "13e87505073d3a749f7f3fa4a274e5b1db48a8c4ee1715212e45c66166b8299e",
+    "original_controller_sha256": "1be2aaf0cc4837a4c6c51439d7cafe674d5d3b587bce2e9ebd31472cf82d8049",
+    "corrected_controller_sha256": "151396c33172faa428f8f55177994373b6ba2c88df6a803d47dd920900f44980",
+    "original_shared_controller_sha256": "eac8585ac9c2eeeb217eaa947886a5b3511e2b023139c422802e13368eb851a5",
+    "corrected_shared_controller_sha256": "dbfdd9f4a01abed809f8b3e552a9a70c99731383b6ee4f18eee8e67b8fbf5313",
+    "scope": "TRACE without MONITOR or FORCE; existing TRACE OFF ACK and validators retained",
+    "native_validation": "PENDING",
+    "elf_change": false
   }
 }

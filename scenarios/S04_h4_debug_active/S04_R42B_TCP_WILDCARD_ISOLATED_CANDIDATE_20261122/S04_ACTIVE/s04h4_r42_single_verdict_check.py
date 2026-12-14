@@ -22,7 +22,7 @@ VALIDATOR_FILE = (Path(__file__).parent.parent / 'S03H4_R42' / 'validator' /
 CONTROLLER_FILE = (Path(__file__).parent.parent / 'S03H4_R42' / 'tools' /
                    'h4_active_student_one_run_R1_7_INTERACTIVE.py')
 VALIDATOR_SHA = 'cf6d7a390ab37a17e83d1ae8849a4bb24093d6d6a84efb4052c41ab0c3d23028'
-CONTROLLER_SHA = '1be2aaf0cc4837a4c6c51439d7cafe674d5d3b587bce2e9ebd31472cf82d8049'
+CONTROLLER_SHA = '151396c33172faa428f8f55177994373b6ba2c88df6a803d47dd920900f44980'
 SCHEMA = 'H4_ACTIVE_SINGLE_VERDICT_V2'
 
 
